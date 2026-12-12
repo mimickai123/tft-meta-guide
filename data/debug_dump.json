@@ -1,0 +1,354 @@
+{
+  "probedAt": "2026-12-12T16:36:23.344929+00:00",
+  "cdragonLatestSet": "18",
+  "cdragonUnitCount": 91,
+  "sites": {
+    "metatft": {
+      "site": "metatft",
+      "url": "https://www.metatft.com/comps",
+      "status": "ok",
+      "title": "Best TFT Meta Comps & Builds - Set 19 [Patch 19.1c]",
+      "all_json_urls": [
+        "https://data.metatft.com/lookups/trait_mapping.json",
+        "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
+        "https://api.metatft.com/tft-usercontent/user",
+        "https://api.metatft.com/public/esports/tournaments",
+        "https://api.metatft.com/tft-usercontent/user",
+        "https://match.adsrvr.org/track/rid?ttd_pid=pubmatic&fmt=json",
+        "https://gum.criteo.com/sid/json?origin=prebid&topUrl=https%3A%2F%2Fwww.metatft.com%2F&domain=www.metatft.com&cw=1&lsw=1",
+        "https://api-hc.metatft.com/tft-stat-api/patch",
+        "https://api-hc.metatft.com/tft-stat-api/games?days=7",
+        "https://api-hc.metatft.com/tft-comps-api/comps_stats?queue=1100&patch=current&days=3&rank=CHALLENGER,DIAMOND,EMERALD,GRANDMASTER,MASTER,PLATINUM&permit_filter_adjustment=true",
+        "https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100",
+        "https://api-hc.metatft.com/tft-comps-api/unit_items_processed",
+        "https://cdn.api.btloader.com/device?orgid=5205627634188288&platformVersion=10.0&fullVersionList=%5B%7B%22brand%22%3A%22Chromium%22%2C%22version%22%3A%22160.0.8195.19%22%7D%2C%7B%22brand%22%3A%22HeadlessChrome%22%2C%22version%22%3A%22160.0.8195.19%22%7D%2C%7B%22brand%22%3A%22Not%29A%3BBrand%22%2C%22version%22%3A%2299.0.0.0%22%7D%5D&upapi=true",
+        "https://user.consent.rocks/api/init?vendorIds=21,28,32,61,69,76,91,97,108,131,333,639,687,755,883,965,1028,1043,1288,1358,1378,1463,1485",
+        "https://api-hc.metatft.com/tft-stat-api/games?days=7",
+        "https://id5-sync.com/api/config/prebid",
+        "https://g2.gumgum.com/hbid/imp?displaymanager=Prebid.js%20-%20gumgum&displaymanagerver=11.46.0&lt=1797093384989&to=0&aun=ad_anchor_0&tdid=81849115-392c-4772-9f31-f46c0a5746a3&gpid=anchor&itype=site&clang=en&t=wbh9i1sc&pi=3&maxw=980&maxh=90&si=1316369&bf=728x90%2C300x50%2C970x90%2C468x60%2C320x100%2C320x50%2C300x100%2C234x60%2C120x60%2C88x31%2C980x90%2C950x90%2C750x100&schain=1.0%2C1!rev.iq%2Css6KOCXNagpJvUwfnQ-fXxjHjb8%2C1%2C%2C%2C&tId=uffe591da-60d8-41fe-b364-371b036417a3&vw=1440&vh=900&sw=1440&sh=900&pu=https%3A%2F%2Fwww.metatft.com%2Fcomps&tpl=https%3A%2F%2Fwww.metatft.com%2Fcomps&ce=true&dpr=1&jcsi=%7B%22t%22%3A0%2C%22rq%22%3A8%2C%22pbv%22%3A%2211.46.0%22%7D&ogu=https%3A%2F%2Fwww.metatft.com%2Fcomps&ns=10240&ua=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F134.0.0.0%20Safari%2F537.36&sua=%7B%22source%22%3A1%2C%22platform%22%3A%7B%22brand%22%3A%22Windows%22%7D%2C%22browsers%22%3A%5B%7B%22brand%22%3A%22Chromium%22%2C%22version%22%3A%5B%22160%22%5D%7D%2C%7B%22brand%22%3A%22HeadlessChrome%22%2C%22version%22%3A%5B%22160%22%5D%7D%2C%7B%22brand%22%3A%22Not)A%3BBrand%22%2C%22version%22%3A%5B%2299%22%5D%7D%5D%2C%22mobile%22%3A0%7D&dnt=0&lang=en",
+        "https://exchange.omni-dex.io/prebid/multi/69f9f327d02a3014e34f8b20",
+        "https://fast.nexx360.io/booster",
+        "https://prebid.trustedstack.com/rtb/trustedstack?cid=TSLRCIJK5",
+        "https://fast.nexx360.io/booster",
+        "https://a.bids.ws/openrtb2/auction",
+        "https://shb.richaudience.com/hb/",
+        "https://bid.sparteo.com/auction?network_id=dabe767f-7226-4ac1-b0a0-7c46363690bd&site_domain=metatft.com",
+        "https://tlx.3lift.com/header/auction?lib=prebid&v=11.46.0&referrer=https%3A%2F%2Fwww.metatft.com%2Fcomps&tmax=800&gzip=1",
+        "https://feed.avplayer.com/backend/api/playlist/6a082b25bba51be8250b3a52?AV_TAGID=69f48c563ae24aac0b0a3e14&pid=693949e47e924c860b08c724&cid=69f337b66f4be522a00a2ea7&AV_TEMPID=6a08cda801e4dbaaee095e65&AV_PUBLISHERID=693949e47e924c860b08c724",
+        "https://analytics.id5-tech.io/v1/config/id5-api-js/1459",
+        "https://serv.vidcrunch.com/api/adserver/tag/?AV_TAGID=69f48c563ae24aac0b0a3e14&AV_PUBLISHERID=693949e47e924c860b08c724&AV_SECURED=1&AV_LANGUAGE=en&AV_URL=https%3A%2F%2Fwww.metatft.com%2Fcomps&AV_CHANNELID=69f337b66f4be522a00a2ea7&tgt=0&AV_SUBID=&AV_CDIM1=&AV_CDIM2=&AV_CDIM3=&AV_ABT=0&TRACK_URL=servt.vidcrunch.com&pce=1&npx=1&AV_DETDOMAIN=www.metatft.com&AV_DADPOS=1&AV_OPLACEMENT=1&AV_TAG=69f48c563ae24aac0b0a3e14&AV_TEMPLATE=6a08cda801e4dbaaee095e65&AV_GPID=%2F693949e47e924c860b08c724%2F69f48c563ae24aac0b0a3e14%2Fwww.metatft.com&d36=6.3.197&responsive=1&sver=7&avtoken=386234&omv=1.0.1&omp=Aniview&AV_OMIDPARTNER=Aniview%2F1.0.1&AV_D65=GlobalConfig_c1&AV_D66=8.12.0&clsid=30771051-8b06-494d-a3a7-5f278a57c653&rando=18&rando1=87&rando2=18&ehe=&scnt=1&AV_WIDTH=400&AV_HEIGHT=225&AV_GPP=DBABL~BVQqAAAAAg&AV_GPP_SID=7&AV_CCPA=1YNN&AV_DNT=0&cb=1797093386237&wfc=1&popt=&plcmt=1",
+        "https://lbs.eu-1-id5-sync.com/lbs/v1",
+        "https://lb.eu-1-id5-sync.com/lb/v1",
+        "https://id5-sync.com/gm/v3",
+        "https://bcp.crwdcntrl.net/6/map?xcid=16589",
+        "https://agen-assets.ftstatic.com/display/10673629/5763226.json",
+        "https://serv.vidcrunch.com/api/adserver/tag/?AV_TAGID=69f48c563ae24aac0b0a3e14&AV_PUBLISHERID=693949e47e924c860b08c724&AV_ABT=0&AV_SECURED=1&d36=1.2.23&d66=8.12.0&clsid=7777d70d-30ca-441e-8fd9-5b998c752b36&tgt=0&pce=1&npx=1&AV_CHANNELID=69f337b66f4be522a00a2ea7&AV_TAG=69f48c563ae24aac0b0a3e14&AV_TEMPLATE=6a08cda801e4dbaaee095e65&AV_CRT=2&AV_WIDTH=400&AV_HEIGHT=225&context=2&d65=GlobalConfig_c1&wfc=1&AV_URL=https%3A%2F%2Fwww.metatft.com%2Fcomps&AV_DETDOMAIN=www.metatft.com&AV_DNT=0&AV_LANGUAGE=en&AV_CCPA=1YNN&avtoken=387200&rando=21&rando1=44&rando2=57&sver=7&cb=1797093387306&AV_GPID=%2F693949e47e924c860b08c724%2F69f48c563ae24aac0b0a3e14%2Fdisplay%2Fwww.metatft.com&AV_CS=%7B%22e%22%3Afalse%2C%22cs%22%3A%5B%7B%22w%22%3A200%2C%22h%22%3A200%7D%2C%7B%22w%22%3A320%2C%22h%22%3A100%7D%2C%7B%22w%22%3A180%2C%22h%22%3A150%7D%2C%7B%22w%22%3A320%2C%22h%22%3A50%7D%2C%7B%22w%22%3A125%2C%22h%22%3A125%7D%2C%7B%22w%22%3A300%2C%22h%22%3A50%7D%2C%7B%22w%22%3A234%2C%22h%22%3A60%7D%2C%7B%22w%22%3A1%2C%22h%22%3A1%7D%5D%7D",
+        "https://serv.vidcrunch.com/api/adserver/tag/?AV_TAGID=69f48c563ae24aac0b0a3e14&AV_PUBLISHERID=693949e47e924c860b08c724&AV_ABT=0&AV_SECURED=1&d36=1.2.23&d66=8.12.0&clsid=7777d70d-30ca-441e-8fd9-5b998c752b36&tgt=0&pce=1&npx=1&AV_CHANNELID=69f337b66f4be522a00a2ea7&AV_TAG=69f48c563ae24aac0b0a3e14&AV_TEMPLATE=6a08cda801e4dbaaee095e65&AV_CRT=2&AV_WIDTH=320&AV_HEIGHT=50&context=4&d65=GlobalConfig_c1&wfc=1&AV_URL=https%3A%2F%2Fwww.metatft.com%2Fcomps&AV_DETDOMAIN=www.metatft.com&AV_DNT=0&AV_LANGUAGE=en&AV_CCPA=1YNN&avtoken=387200&rando=31&rando1=10&rando2=98&sver=7&cb=1797093387309&AV_GPID=%2F693949e47e924c860b08c724%2F69f48c563ae24aac0b0a3e14%2Fdisplay%2Fwww.metatft.com&AV_CS=%7B%22e%22%3Afalse%2C%22cs%22%3A%5B%7B%22w%22%3A320%2C%22h%22%3A50%7D%2C%7B%22w%22%3A300%2C%22h%22%3A50%7D%2C%7B%22w%22%3A1%2C%22h%22%3A1%7D%5D%7D"
+      ],
+      "matched_json_samples": {
+        "https://data.metatft.com/lookups/trait_mapping.json": {
+          "type": "dict",
+          "keys": [
+            "shepherd",
+            "arbiter",
+            "sniper",
+            "replicator",
+            "challenger",
+            "anima",
+            "rogue",
+            "meeple",
+            "nova",
+            "dark-star",
+            "voyager",
+            "galaxy-hunter",
+            "divine-duelist",
+            "gun-goddess",
+            "brawler",
+            "conduit",
+            "mecha",
+            "marauder",
+            "primordian",
+            "timebreaker",
+            "fateweaver",
+            "bastion",
+            "vanguard",
+            "space-groove",
+            "stargazer",
+            "psionic",
+            "commander",
+            "godblessed",
+            "party-animal",
+            "doomer"
+          ],
+          "preview": "{'shepherd': 'TFT17_SummonTrait', 'arbiter': 'TFT17_ADMIN', 'sniper': 'TFT17_RangedTrait', 'replicator': 'TFT17_APTrait', 'challenger': 'TFT17_ASTrait', 'anima': 'TFT17_AnimaSquad', 'rogue': 'TFT17_AssassinTrait', 'meeple': 'TFT17_Astronaut', 'nova': 'TFT17_DRX', 'dark-star': 'TFT17_DarkStar', 'voyager': 'TFT17_FlexTrait', 'galaxy-hunter': 'TFT17_ZedUniqueTrait', 'divine-duelist': 'TFT17_FioraUniqueTrait', 'gun-goddess': 'TFT17_MissFortuneUniqueTrait', 'brawler': 'TFT17_HPTank', 'conduit': 'TFT17_ManaTrait', 'mecha': 'TFT17_Mecha', 'marauder': 'TFT17_MeleeTrait', 'primordian': 'TFT17_Primordian', 'timebreaker': 'TFT17_Timebreaker', 'fateweaver': 'TFT17_Fateweaver', 'bastion': 'TFT17_ResistTank', 'vanguard': 'TFT17_ShieldTank', 'space-groove': 'TFT17_SpaceGroove', 'stargazer': 'TFT17_Stargazer', 'psionic': 'TFT17_PsyOps', 'commander': 'TFT17_SonaUniqueTrait', 'godblessed': 'Set17_CarouselMarket_EmpoweredHexTrait', 'party-animal': 'TFT17_BlitzcrankUniqueTrait', 'doomer': 'TFT17_VexUniqueTrait', 'bulwark': 'TFT17_ShenUniqueTrait', 'factory-new': 'TFT17_GravesTrait', 'redeemer': 'TFT17_RhaastUniqueTrait', 'oracle': 'TFT17_TahmKenchUniqueTrait', 'dark-lady': 'TFT17_MorganaUniqueTrait', 'eradicator': 'TFT17_JhinUniqueTrait', 'choose-trait': 'TFT17_MissFortuneUndeterminedTrait', 'bilgewater': 'TFT16_Bilgewater', 'demacia': 'TFT16_Demacia', 'ixtal': 'TFT16_Explorer', 'freljord': 'TFT16_Freljord', 'ionia': 'TFT16_Ionia', 'noxus': 'TFT16_Noxus', 'piltover': 'TFT16_Piltover', 'targon': 'TFT16_Targon', 'void': 'TFT16_Void', 'yordle': 'TFT16_Yordle', 'zaun': 'TFT16_Zaun', 'bruiser': 'TFT16_Brawler', 'defender': 'TFT16_Defender', 'gunslinger': 'TFT16_Gunslinger', 'invoker': 'TFT16_Invoker', 'juggernaut': 'TFT16_Juggernaut', 'longshot': 'TFT16_Longshot', 'disruptor': 'TFT16_Magus', 'q"
+        },
+        "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json": {
+          "type": "dict",
+          "keys": [
+            "units",
+            "traits",
+            "items",
+            "augments",
+            "armory_items",
+            "charms",
+            "encounters",
+            "unitAssetNames",
+            "extras",
+            "augmentTiers",
+            "roles",
+            "roleData",
+            "_metadata"
+          ],
+          "sample_units_len": 126,
+          "sample_units_first": "{'apiName': 'TFT_GoldenEgg', 'characterName': 'TFT_GoldenEgg', 'assetNames': ['DA_GoldenEggCharacter', 'DA_MagicEggCharacter'], 'name': 'The Golden Egg', 'cost': 0, 'icon': None, 'tileIcon': 'T_TheGoldenEgg_Mobile', 'squareIcon': 'T_TheGoldenEgg_Mobile', 'traits': [], 'traitApiNames': [], 'role': 'DA_Role_MagicTank', 'roleTags': ['Role.Magic.Tank', 'Role.Magic', 'Role.Tank'], 'stats': {'critChance': 0.25, 'critMultiplier': 1.4, 'range': 0, 'initialMana': 0, 'mana': 0, 'hp': 11, 'damage': None}, 'ability': {'name': 'Hatching', 'desc': 'This egg will soon hatch into tons of loot! Victorious play",
+          "preview": "{'units': [{'apiName': 'TFT_GoldenEgg', 'characterName': 'TFT_GoldenEgg', 'assetNames': ['DA_GoldenEggCharacter', 'DA_MagicEggCharacter'], 'name': 'The Golden Egg', 'cost': 0, 'icon': None, 'tileIcon': 'T_TheGoldenEgg_Mobile', 'squareIcon': 'T_TheGoldenEgg_Mobile', 'traits': [], 'traitApiNames': [], 'role': 'DA_Role_MagicTank', 'roleTags': ['Role.Magic.Tank', 'Role.Magic', 'Role.Tank'], 'stats': {'critChance': 0.25, 'critMultiplier': 1.4, 'range': 0, 'initialMana': 0, 'mana': 0, 'hp': 11, 'damage': None}, 'ability': {'name': 'Hatching', 'desc': 'This egg will soon hatch into tons of loot! Victorious player combats accelerate the hatch timer by an additional turn.', 'icon': 'T_TheGoldenEgg_Mobile', 'variables': [], 'attributeValues': {'TFTCalculationAttributes.GenericCalc1': [11, 11, 11, 11]}, 'attributeCalcs': {'TFTCalculationAttributes.GenericCalc1': {'terms': [{'op': 'override', 'type': 'scaled', 'scaling': 'Health', 'coefficient': [1, 1, 1, 1]}], 'values': [11, 11, 11, 11], 'resolved': True}}, 'footer': [{'desc': 'Remaining Rounds: <TFTAttribute style=\"bright\" attributeId=\"TFTCalculationAttributes.GenericCalc1\"/> ', 'row': 'Rounds', 'values': [[1, 11]], 'precision': None, 'show': False, 'en_desc': 'Remaining Rounds: <TFTAttribute style=\"bright\" attributeId=\"TFTCalculationAttributes.GenericCalc1\"/> '}]}, 'shopTier': 0, 'poolCount': None, 'shopUnit': False, 'skin': 'TFT_GoldenEgg_Base', 'recommendedItems': None, 'curve': 'CT_GoldenEgg', 'curveValues': {}, 'curveTable': {'Rounds': [[1, 11]]}, 'attributeValues': {'TFTCalculationAttributes.GenericCalc1': [11, 11, 11, 11]}, 'attributeCalcs': {'TFTCalculationAttributes.GenericCalc1': {'terms': [{'op': 'override', 'type': 'scaled', 'scaling': 'Health', 'coefficient': [1, 1, 1, 1]}], 'values': [11, 11, 11, 11], 'resolved': Tr"
+        },
+        "https://api.metatft.com/tft-usercontent/user": {
+          "type": "dict",
+          "keys": [
+            "id",
+            "patreon",
+            "overwolf",
+            "tebex",
+            "token"
+          ],
+          "preview": "{'id': None, 'patreon': {'error': 'User not linked to Patreon'}, 'overwolf': None, 'tebex': None, 'token': 'eyJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE3OTcwOTMzODQsImlzcyI6Imh0dHBzOi8vYXBpLm1ldGF0ZnQuY29tL3RmdC11c2VyY29udGVudCIsImV4cCI6MTc5NzE3OTc4NCwic3ViIjpudWxsfQ.Oe0ZkCPMqDd2iz5tfgIWmnGwx6tYO-vjH1d_uGNwYTY-uCN-1RZMpgs1_PQA9tsH8NarBQ0Bj1WmGdF9U7j4Dwxz4o0tQvOP5cdkMefvEmjE9ItcGCOTvEDHxDAidEIuFLHdPCtsrp_DMV7v7J-K3xgFQo8byVvBzTqbTOTeAwsYfeZmSYSQcMTAPSbsvzGun5Rtt7cVjnZ9rzk2S6S-gk9BQYPk63rzOCKO5dLvDBPK2cIrRNY00PGUW6JzJEilX8NijoUcTxXb8TWH4D2st7tclgmnlaK62KAliQ9kmU6csBMrlGDLfRGsoq6AK4IrJCIEpIKeaYcUzvXGaJ2s3A'}"
+        },
+        "https://api.metatft.com/public/esports/tournaments": {
+          "type": "dict",
+          "keys": [
+            "data"
+          ],
+          "sample_data_len": 24,
+          "sample_data_first": "{'competition_name': 'FINALS AMER S18', 'stages': [{'name': 'AMER FINALS | Play Ins', 'rounds': ['Game 01', 'Game 02', 'Game 03', 'Game 04', 'Game 05', 'Game 06', 'Game 07'], 'num_matches': 12, 'num_players': 16, 'date_start': '2026-10-23T20:45:38Z', 'date_end': '2026-10-24T01:35:43Z'}, {'name': 'AMER FINALS | WEEK 1 | Day 1 and Day 2', 'rounds': ['Game 01', 'Game 02', 'Game 03', 'Game 04', 'Game 05', 'Game 06', 'Game 07', 'Game 08', 'Game 09', 'Game 10', 'Game 11', 'Game 12'], 'num_matches': 47, 'num_players': 41, 'date_start': '2026-10-24T20:36:27Z', 'date_end': '2026-10-26T00:55:59Z'}, {'na",
+          "preview": "{'data': [{'competition_name': 'FINALS AMER S18', 'stages': [{'name': 'AMER FINALS | Play Ins', 'rounds': ['Game 01', 'Game 02', 'Game 03', 'Game 04', 'Game 05', 'Game 06', 'Game 07'], 'num_matches': 12, 'num_players': 16, 'date_start': '2026-10-23T20:45:38Z', 'date_end': '2026-10-24T01:35:43Z'}, {'name': 'AMER FINALS | WEEK 1 | Day 1 and Day 2', 'rounds': ['Game 01', 'Game 02', 'Game 03', 'Game 04', 'Game 05', 'Game 06', 'Game 07', 'Game 08', 'Game 09', 'Game 10', 'Game 11', 'Game 12'], 'num_matches': 47, 'num_players': 41, 'date_start': '2026-10-24T20:36:27Z', 'date_end': '2026-10-26T00:55:59Z'}, {'name': 'AMER FINALS | WEEK 2 | Day 1 and Day 2', 'rounds': ['Game 01', 'Game 02', 'Game 03', 'Game 04', 'Game 05', 'Game 06', 'Game 07', 'Game 08', 'Game 09', 'Game 10', 'Game 11', 'Game 12', 'Game 13'], 'num_matches': 39, 'num_players': 32, 'date_start': '2026-10-30T20:38:29Z', 'date_end': '2026-11-01T01:06:13Z'}, {'name': 'AMER FINALS | WEEK 2 | GRAND FINALS', 'rounds': ['Game 01', 'Game 02', 'Game 03', 'Game 04', 'Game 05', 'Game 06'], 'num_matches': 6, 'num_players': 8, 'date_start': '2026-11-01T21:40:04Z', 'date_end': '2026-11-02T01:10:35Z'}], 'num_matches': 104, 'num_players': 67, 'date_start': '2026-10-23T20:45:38Z', 'date_end': '2026-11-02T01:10:35Z'}, {'competition_name': 'FINALS APAC S18', 'stages': [{'name': 'APAC FINALS | WEEK 2 | Day 1 and Day 2', 'rounds': ['Game 01', 'Game 02', 'Game 03', 'Game 04', 'Game 05', 'Game 06', 'Game 07', 'Game 08', 'Game 09', 'Game 10', 'Game 11', 'Game 12', 'Game 13'], 'num_matches': 33, 'num_players': 36, 'date_start': '2026-10-30T10:37:28Z', 'date_end': '2026-10-31T15:12:27Z'}, {'name': 'APACFINALS | WEEK 1 | Day 1 and Day 2', 'rounds': ['Game 01', 'Game 02', 'Game 03', 'Game 04', 'Game 05', 'Game 06', 'Game 07', 'Game 08', 'Gam"
+        },
+        "https://api-hc.metatft.com/tft-stat-api/patch": {
+          "type": "dict",
+          "keys": [
+            "patch",
+            "b_patch_version",
+            "full_padded_patch",
+            "count",
+            "start"
+          ],
+          "preview": "{'patch': '19.1', 'b_patch_version': 'c', 'full_padded_patch': '0019.0001c', 'count': 25255804, 'start': '2026-12-09T04:01:30.447Z'}"
+        },
+        "https://gum.criteo.com/sid/json?origin=prebid&topUrl=https%3A%2F%2Fwww.metatft.com%2F&domain=www.metatft.com&cw=1&lsw=1": {
+          "type": "dict",
+          "keys": [
+            "bundle",
+            "bidId",
+            "pixels"
+          ],
+          "preview": "{'bundle': '1B0b918yQVpOSzM5TjFlcVRVdHptTm4yakJnZDBMUGcweE16S0JyNzFNcTBDRlF3NkNqTkh4UFhSNmlHWFB5V0NMbjJRWGEwZmV2TmR3cUk5JTJGbXp3dHZBc1I0Zm1ranZzcHNSVW1kclJMbjJwVVFsQ05oSDlqWWdrWDlwWDZZSkF1VTQ0', 'bidId': 'sBCN8F8zSUxZczRhYjNjVnlEcDROTUdrTXVickhHWVl4ZFo0dFRaUExITmhySCUyRlQ1b3haU2lUQ0lEdWlyZmR2dzc4eDJDU2xWcjRpUDFxeW90MUVyUnhlYWd3JTNEJTNE', 'pixels': []}"
+        },
+        "https://api-hc.metatft.com/tft-comps-api/comps_stats?queue=1100&patch=current&days=3&rank=CHALLENGER,DIAMOND,EMERALD,GRANDMASTER,MASTER,PLATINUM&permit_filter_adjustment=true": {
+          "type": "dict",
+          "keys": [
+            "results",
+            "updated",
+            "tft_set",
+            "queue_id",
+            "cluster_id",
+            "resolved_patch",
+            "filter_adjustment"
+          ],
+          "sample_results_len": 65,
+          "sample_results_first": "{'cluster': '', 'places': [5065287]}",
+          "preview": "{'results': [{'cluster': '', 'places': [5065287]}, {'cluster': '430000', 'places': [80286, 72885, 70546, 69648, 67378, 62983, 56814, 49217, 529757], 'count': 529757}, {'cluster': '430001', 'places': [43509, 44265, 49349, 48206, 45416, 42411, 39737, 35263, 348156], 'count': 348156}, {'cluster': '430002', 'places': [32650, 51994, 53356, 48958, 44233, 39754, 36738, 34198, 341881], 'count': 341881}, {'cluster': '430003', 'places': [1600, 3832, 4941, 4583, 4285, 3700, 2853, 1726, 27520], 'count': 27520}, {'cluster': '430004', 'places': [10842, 13279, 12453, 12248, 12519, 12113, 10972, 8578, 93004], 'count': 93004}, {'cluster': '430005', 'places': [6696, 10071, 10112, 9314, 8642, 8005, 7724, 7646, 68210], 'count': 68210}, {'cluster': '430006', 'places': [1202, 1996, 2054, 1990, 2150, 2172, 2214, 2089, 15867], 'count': 15867}, {'cluster': '430007', 'places': [14872, 20284, 23165, 23282, 22754, 20650, 18021, 14056, 157084], 'count': 157084}, {'cluster': '430008', 'places': [27486, 41933, 45525, 44414, 40204, 34585, 28028, 20182, 282357], 'count': 282357}, {'cluster': '430009', 'places': [8311, 11025, 11494, 11201, 11096, 10630, 10050, 8874, 82681], 'count': 82681}, {'cluster': '430010', 'places': [51208, 36115, 31439, 30776, 31240, 33482, 35495, 34782, 284537], 'count': 284537}, {'cluster': '430011', 'places': [12276, 13060, 13091, 13672, 14268, 14422, 14170, 12265, 107224], 'count': 107224}, {'cluster': '430012', 'places': [42694, 26978, 26537, 26449, 26431, 27428, 28615, 29232, 234364], 'count': 234364}, {'cluster': '430013', 'places': [733, 1740, 2056, 2189, 2013, 1768, 1429, 1048, 12976], 'count': 12976}, {'cluster': '430014', 'places': [2065, 3643, 4635, 5053, 5367, 4924, 4295, 3416, 33398], 'count': 33398}, {'cluster': '430015', 'places': [12494, 24281, 22597, 19370, 1678"
+        },
+        "https://api-hc.metatft.com/tft-stat-api/games?days=7": {
+          "type": "dict",
+          "keys": [
+            "games",
+            "updated",
+            "patch",
+            "current_patch"
+          ],
+          "sample_games_len": 2613,
+          "sample_games_first": "{'day': 0, 'srq': ['BR1', 'BRONZE', '1100'], 'patch': ['19.1', 'c'], 'count': 9568}",
+          "preview": "{'games': [{'day': 0, 'srq': ['BR1', 'BRONZE', '1100'], 'patch': ['19.1', 'c'], 'count': 9568}, {'day': 0, 'srq': ['BR1', 'BRONZE', '1160'], 'patch': ['19.1', 'c'], 'count': 1812}, {'day': 0, 'srq': ['BR1', 'CHALLENGER', '1100'], 'patch': ['19.1', 'c'], 'count': 40}, {'day': 0, 'srq': ['BR1', 'DIAMOND', '1100'], 'patch': ['19.1', 'c'], 'count': 1472}, {'day': 0, 'srq': ['BR1', 'DIAMOND', '1160'], 'patch': ['19.1', 'c'], 'count': 16}, {'day': 0, 'srq': ['BR1', 'EMERALD', '1100'], 'patch': ['19.1', 'c'], 'count': 5640}, {'day': 0, 'srq': ['BR1', 'EMERALD', '1160'], 'patch': ['19.1', 'c'], 'count': 184}, {'day': 0, 'srq': ['BR1', 'GOLD', '1100'], 'patch': ['19.1', 'c'], 'count': 50929}, {'day': 0, 'srq': ['BR1', 'GOLD', '1160'], 'patch': ['19.1', 'c'], 'count': 3770}, {'day': 0, 'srq': ['BR1', 'GRANDMASTER', '1100'], 'patch': ['19.1', 'c'], 'count': 88}, {'day': 0, 'srq': ['BR1', 'IRON', '1100'], 'patch': ['19.1', 'c'], 'count': 402}, {'day': 0, 'srq': ['BR1', 'IRON', '1160'], 'patch': ['19.1', 'c'], 'count': 122}, {'day': 0, 'srq': ['BR1', 'MASTER', '1100'], 'patch': ['19.1', 'c'], 'count': 296}, {'day': 0, 'srq': ['BR1', 'PLATINUM', '1100'], 'patch': ['19.1', 'c'], 'count': 21440}, {'day': 0, 'srq': ['BR1', 'PLATINUM', '1160'], 'patch': ['19.1', 'c'], 'count': 1352}, {'day': 0, 'srq': ['BR1', 'RANKUNKNOWN', '1090'], 'patch': ['19.1', 'c'], 'count': 1771}, {'day': 0, 'srq': ['BR1', 'RANKUNKNOWN', '1100'], 'patch': ['19.1', 'c'], 'count': 1049}, {'day': 0, 'srq': ['BR1', 'RANKUNKNOWN', '1160'], 'patch': ['19.1', 'c'], 'count': 418}, {'day': 0, 'srq': ['BR1', 'RANKUNKNOWN', '1220'], 'patch': ['19.1', 'c'], 'count': 164}, {'day': 0, 'srq': ['BR1', 'SILVER', '1100'], 'patch': ['19.1', 'c'], 'count': 28009}, {'day': 0, 'srq': ['BR1', 'SILVER', '1160'], 'patch': ['19.1', 'c'], "
+        }
+      },
+      "next_data_keys": [],
+      "next_data_preview": "",
+      "dom_text_preview": "MetaTFT\n​\nDownload App\nEN\nComps\nStats\nPlayers\nTools\nInfo\nTeam Builder\nComps\nDouble Up\nEarly Comps\nPro Comps\nNew!\nWant To Win More Games?\nDownload the free MetaTFT in-game App for more features and live insights\nDownload Now! \nAds help to pay our server costs\nTop TFT Team Comps\nA tier list of the best team compositions to play in the current TFT meta, backed by data. Click on a comp to see positioning, levelling, options, early boards and more. More Info\nLast Updated:\n2 minutes ago\nComps Analyzed:\n5,065,287\nRanked\n19.1c\nLast 3 Days\nPlatinum+\nSituational\nSort:\nAvg Placement\n​\nS\nJuggernaut Ashe\nlvl 6\nEasy\n4\n3\n2\n2\n2\n2\nAshe\nAnnie\nLulu\nTaric\nYorick\nZac\nSyndra\nZiggs\nAvg Place\n4.13\nPick Rate\n0.21\nWin Rate\n9.3%\nTop 4 Rate\n58.9%\nS\nClassical Thresh\nFast 8\nEasy\n4\n3\n2\n2\n2\n2\n1\n1\nThresh\nJhin\nVladimir\nMel\nSmeech\nGalio\nK'Sante\nLucian\nNasus\nAvg Place\n4.20\nPick Rate\n0.84\nWin Rate\n15.2%\nTop 4 Rate\n55.4%\nS\nSwiftstriker Kayle\nFast 8\nMedium\n3\n3\n3\n3\n2\n2\n2\n1\nKayle\nYorick\nMel\nLocke\nSmeech\nBard\nGalio\nSwain\nOlaf\nAvg Place\n4.22\nPick Rate\n0.45\nWin Rate\n9.7%\nTop 4 Rate\n56.4%\nA\nBodyguard Jax\nlvl 6\nMedium\n6\n2\n3\n1\n1\nJax\nNasus\nSeraphine\nK'Sante\nVi\nLeona\nKennen\nLillia\nAvg Place\n4.30\nPick Rate\n0.45\nWin Rate\n18.0%\nTop 4 Rate\n52.6%\nA\nHyperpop Kobuko\nlvl 5\nEasy\n5\n2\n2\n2\n1\n1\n1\nKobuko\nSeraphine\nZiggs\nTeemo\nGaren\nSwain\nLulu\nTristana\nAvg Place\n4.32\nPick Rate\n0.37\nWin Rate\n18.2%\nTop 4 Rate\n52.3%\nA\nJuggernaut Vayne\nFast 8\nMedium\n4\n3\n3\n3\n3\n2\n1\nVayne\nZac\nGraves\nPyke\nTwisted Fate\nYorick\nGnar\nOlaf\nTaric\nAvg Place\n4.34\nPick Rate\n0.54\nWin Rate\n9.6%\nTop 4 Rate\n54.7%\nPopular Features\nTFT Meta Comps\nUnit Stats\nAugment Tier List\nTFT Team Builder\nMatch History\nAdvanced Tools\nData Explorer\nTFT Vod Library\nTFT Drop Tables\nMore Features\nDownload Desktop App\nSupport us on Patreon\nSocials\n Join our Discord\n Follow us on X (Twitter)\n\n© 2026 Copyright: MetaTFT.com\n\nMetaTFT isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends."
+    },
+    "tftacademy": {
+      "site": "tftacademy",
+      "url": "https://tftacademy.com/tierlist/comps",
+      "status": "ok",
+      "title": "Best TFT Meta Comps for Set 19 (Patch 19.1c)",
+      "all_json_urls": [
+        "https://tftacademy.com/cdn-cgi/speculation",
+        "https://tftacademy.com/api/assets/items?set=19",
+        "https://tftacademy.com/api/assets/traits?set=19",
+        "https://tftacademy.com/api/assets/augments?set=19",
+        "https://tftacademy.com/api/assets/unlocks?set=19",
+        "https://tftacademy.com/api/assets/champions?set=19",
+        "https://analytics.ahrefs.com/api/event",
+        "https://floors.nitropay.com/f?s=2118&c=US&v=2",
+        "https://gum.criteo.com/sid/json?origin=prebid&topUrl=https%3A%2F%2Ftftacademy.com%2F&domain=tftacademy.com&cw=1&lsw=1",
+        "https://match.adsrvr.org/track/rid?ttd_pid=tpfrvh0&fmt=json",
+        "https://id5-sync.com/api/config/prebid",
+        "https://securepubads.g.doubleclick.net/pagead/ppub_config?ippd=tftacademy.com",
+        "https://geo.privacymanager.io/",
+        "https://analytics.id5-tech.io/v1/config/id5-api-js/482",
+        "https://cdn.api.btloader.com/device?orgid=6278260873756672&platformVersion=10.0&fullVersionList=%5B%7B%22brand%22%3A%22Chromium%22%2C%22version%22%3A%22160.0.8195.19%22%7D%2C%7B%22brand%22%3A%22HeadlessChrome%22%2C%22version%22%3A%22160.0.8195.19%22%7D%2C%7B%22brand%22%3A%22Not%29A%3BBrand%22%2C%22version%22%3A%2299.0.0.0%22%7D%5D&upapi=true",
+        "https://bcp.crwdcntrl.net/6/map?xcid=16576",
+        "https://lexicon.33across.com/v1/envelope?pid=0010b00002VqwyFAAR&src=aps&ver=1.18.0&us_privacy=1---",
+        "https://match.adsrvr.org/track/rid?ttd_pid=0fkciot&fmt=json",
+        "https://ib.adnxs.com/getuidj",
+        "https://seg.ad.gt/api/v2/segments?url=https%253A%252F%252Ftftacademy.com%252Ftierlist%252Fcomps&partner_id=720&tagger_id=41f3092d314191fd0f35c0049c3b420e&au_id=AU1D-0100-001797093393-K6WYXI69-439C",
+        "https://lb.eu-1-id5-sync.com/lb/v1",
+        "https://lbs.eu-1-id5-sync.com/lbs/v1",
+        "https://id5-sync.com/gm/v3",
+        "https://api.tftacademy.com/api/collections/blurbs/records?page=1&perPage=500&skipTotal=1&filter=isPublic%20%3D%20true&sort=displayIndex",
+        "https://api.btloader.com/country?o=6278260873756672"
+      ],
+      "matched_json_samples": {
+        "https://tftacademy.com/api/assets/items?set=19": {
+          "type": "dict",
+          "keys": [
+            "items"
+          ],
+          "sample_items_len": 162,
+          "sample_items_first": "{'apiName': 'DA_IonicSpark19_SmallCritConsumable', 'assetPath': '', 'collectionId': '1anlvpz8mj4vzlr', 'collectionName': 'better_items', 'composition': [], 'created': '2026-11-18 17:28:27.296Z', 'description': 'Use on an Ionic Spark champion to give them 10% Critical Strike Chance.', 'filterType': [], 'id': 'h949o8gk81b78vw', 'name': 'Lucky Charm', 'recommendedChampions': [], 'rules': ['Consumable: This item disappears when used.'], 'set': 19, 'stats': None, 'targetRules': None, 'trait': '', 'type': 'others', 'unique': False, 'updated': '2026-12-10 10:12:58.892Z'}",
+          "preview": "{'items': [{'apiName': 'DA_IonicSpark19_SmallCritConsumable', 'assetPath': '', 'collectionId': '1anlvpz8mj4vzlr', 'collectionName': 'better_items', 'composition': [], 'created': '2026-11-18 17:28:27.296Z', 'description': 'Use on an Ionic Spark champion to give them 10% Critical Strike Chance.', 'filterType': [], 'id': 'h949o8gk81b78vw', 'name': 'Lucky Charm', 'recommendedChampions': [], 'rules': ['Consumable: This item disappears when used.'], 'set': 19, 'stats': None, 'targetRules': None, 'trait': '', 'type': 'others', 'unique': False, 'updated': '2026-12-10 10:12:58.892Z'}, {'apiName': 'DA_IonicSpark19_LargeCritConsumable', 'assetPath': '', 'collectionId': '1anlvpz8mj4vzlr', 'collectionName': 'better_items', 'composition': [], 'created': '2026-11-18 17:28:27.669Z', 'description': 'Use on an Ionic Spark unit to give them 50% Critical Strike Chance.', 'filterType': [], 'id': 'cia6ooehwdw0xqn', 'name': 'Large Purritos Bag', 'recommendedChampions': [], 'rules': ['Consumable: This item disappears when used.'], 'set': 19, 'stats': None, 'targetRules': None, 'trait': '', 'type': 'others', 'unique': False, 'updated': '2026-12-10 10:12:59.281Z'}, {'apiName': 'DA_IonicSpark19_SmallAPConsumable', 'assetPath': '', 'collectionId': '1anlvpz8mj4vzlr', 'collectionName': 'better_items', 'composition': [], 'created': '2026-11-18 17:28:28.044Z', 'description': 'Use on an Ionic Spark champion to give them 15% Ability Power.', 'filterType': [], 'id': 'cz6wrdjfegcvwwc', 'name': 'Passion Charm', 'recommendedChampions': [], 'rules': ['Consumable: This item disappears when used.'], 'set': 19, 'stats': None, 'targetRules': None, 'trait': '', 'type': 'others', 'unique': False, 'updated': '2026-12-10 10:12:59.660Z'}, {'apiName': 'DA_IonicSpark19_LargeAPConsumable', 'assetPath': '', 'collectionId"
+        },
+        "https://tftacademy.com/api/assets/traits?set=19": {
+          "type": "dict",
+          "keys": [
+            "traits"
+          ],
+          "sample_traits_len": 50,
+          "sample_traits_first": "{'apiName': 'DA_Arcanist19', 'breakpoints': [2, 4, 6], 'collectionId': 'bcrxnc9szjrpvhr', 'collectionName': 'better_traits', 'colors': [1, 3, 5], 'created': '2026-11-18 17:24:27.655Z', 'description': 'Your team gains Ability Power, Arcanists gain more.', 'effects': ['(2) <stat type=\"ap\">12%</stat>, <stat type=\"ap\">25%</stat> for Arcanists', '(4) <stat type=\"ap\">18%</stat>, <stat type=\"ap\">50%</stat> for Arcanists', '(6) <stat type=\"ap\">30%</stat>, <stat type=\"ap\">75%</stat> for Arcanists'], 'id': '1zt70zsc7a9bamw', 'name': 'Arcanist', 'rules': [], 'set': 19, 'type': 'class', 'updated': '2026-1",
+          "preview": "{'traits': [{'apiName': 'DA_Arcanist19', 'breakpoints': [2, 4, 6], 'collectionId': 'bcrxnc9szjrpvhr', 'collectionName': 'better_traits', 'colors': [1, 3, 5], 'created': '2026-11-18 17:24:27.655Z', 'description': 'Your team gains Ability Power, Arcanists gain more.', 'effects': ['(2) <stat type=\"ap\">12%</stat>, <stat type=\"ap\">25%</stat> for Arcanists', '(4) <stat type=\"ap\">18%</stat>, <stat type=\"ap\">50%</stat> for Arcanists', '(6) <stat type=\"ap\">30%</stat>, <stat type=\"ap\">75%</stat> for Arcanists'], 'id': '1zt70zsc7a9bamw', 'name': 'Arcanist', 'rules': [], 'set': 19, 'type': 'class', 'updated': '2026-12-10 10:07:55.984Z'}, {'apiName': 'DA_Renegade19', 'breakpoints': [2, 3, 4, 5], 'collectionId': 'bcrxnc9szjrpvhr', 'collectionName': 'better_traits', 'colors': [1, 3, 3, 5], 'created': '2026-11-18 17:24:28.022Z', 'description': 'Renegades gain Precision, Critical Strike Chance, and Critical Strike Damage.', 'effects': ['(2) 15%, 12%', '(3) 20%, 16%', '(4) 25%, 20%', '(5) 35%, 22% Additionally, Renegades gain 10% Durability.'], 'id': 'mz9bl3ra45b588b', 'name': 'Renegade', 'rules': [], 'set': 19, 'type': 'class', 'updated': '2026-12-10 10:07:56.370Z'}, {'apiName': 'DA_Hitmaker19', 'breakpoints': [2, 4], 'collectionId': 'bcrxnc9szjrpvhr', 'collectionName': 'better_traits', 'colors': [1, 5], 'created': '2026-11-18 17:24:28.394Z', 'description': 'Hitmakers gain 12% Attack Damage. The Hitmakers with the most items become Big Shots, gaining even more Attack Damage.', 'effects': ['(2) 1 Big Shot, <stat type=\"ad\">20%</stat> ', '(4) 2 Big Shots, <stat type=\"ad\">40%</stat>'], 'id': 'epit07ifrl4yi8e', 'name': 'Hitmaker', 'rules': [], 'set': 19, 'type': 'class', 'updated': '2026-12-10 10:07:56.747Z'}, {'apiName': 'DA_Bodyguard19', 'breakpoints': [2, 4, 6], 'collectionId': 'bcrxnc9sz"
+        },
+        "https://tftacademy.com/api/assets/augments?set=19": {
+          "type": "dict",
+          "keys": [
+            "augments"
+          ],
+          "sample_augments_len": 361,
+          "sample_augments_first": "{'apiName': 'DA_PandorasItemsIIPlus', 'associatedTraits': None, 'collectionId': 'vnnoc6noebj6365', 'collectionName': 'better_augments', 'created': '2026-11-18 17:25:21.984Z', 'description': 'Round start: items on your bench are randomized.\\n\\nGain 2 random components and 4 gold.', 'disabled': False, 'id': 'avocbmopzarjtx9', 'name': \"Pandora's Items II+\", 'rules': [], 'set': 19, 'stages': ['3-2'], 'tier': 2, 'updated': '2026-12-10 10:09:06.819Z'}",
+          "preview": "{'augments': [{'apiName': 'DA_PandorasItemsIIPlus', 'associatedTraits': None, 'collectionId': 'vnnoc6noebj6365', 'collectionName': 'better_augments', 'created': '2026-11-18 17:25:21.984Z', 'description': 'Round start: items on your bench are randomized.\\n\\nGain 2 random components and 4 gold.', 'disabled': False, 'id': 'avocbmopzarjtx9', 'name': \"Pandora's Items II+\", 'rules': [], 'set': 19, 'stages': ['3-2'], 'tier': 2, 'updated': '2026-12-10 10:09:06.819Z'}, {'apiName': 'DA_ExpectedUnexpectedness', 'associatedTraits': None, 'collectionId': 'vnnoc6noebj6365', 'collectionName': 'better_augments', 'created': '2026-11-18 17:25:56.942Z', 'description': 'Now and at the start of the next 2 stages, roll 3 dice. Gain various rewards based on their total.', 'disabled': False, 'id': 'jt5sw20egr9cd23', 'name': 'Expected Unexpectedness', 'rules': [], 'set': 19, 'stages': ['2-1'], 'tier': 3, 'updated': '2026-12-10 10:09:32.900Z'}, {'apiName': 'DA_Swiftstriker19_DeathByAThousandCuts', 'associatedTraits': None, 'collectionId': 'vnnoc6noebj6365', 'collectionName': 'better_augments', 'created': '2026-11-18 17:26:22.416Z', 'description': 'After 250 and 1000 Swiftstriker attacks, gain a Completed Item Anvil and 12 Gold. Gain a Ziggs and a Yunara.', 'disabled': False, 'id': '1fjye1q19x3reh4', 'name': 'Death by a Thousand Cuts', 'rules': [], 'set': 19, 'stages': ['2-1'], 'tier': 2, 'updated': '2026-12-10 10:10:10.305Z'}, {'apiName': 'DA_Choreographer19_DanceParty', 'associatedTraits': None, 'collectionId': 'vnnoc6noebj6365', 'collectionName': 'better_augments', 'created': '2026-11-18 17:26:22.911Z', 'description': \"When you win combat, each surviving champion has a 5% chance to drop 1 gold. The chance increases by 15% for each Choreographer you're fielding. Gain 2 Choreographers.\", 'disabl"
+        },
+        "https://tftacademy.com/api/assets/unlocks?set=19": {
+          "type": "dict",
+          "keys": [
+            "unlocks"
+          ],
+          "sample_unlocks_len": 38,
+          "sample_unlocks_first": "{'champion': '95q9fe94i22f1qz', 'collectionId': 'jk76c1xy3igiq6s', 'collectionName': 'better_unlocks', 'created': '2026-12-10 10:14:07.542Z', 'description': '4 unique Pentakill or Swiftstriker champions.', 'id': '06ooeogsgipgrnp', 'updated': '2026-12-10 10:14:07.542Z'}",
+          "preview": "{'unlocks': [{'champion': '95q9fe94i22f1qz', 'collectionId': 'jk76c1xy3igiq6s', 'collectionName': 'better_unlocks', 'created': '2026-12-10 10:14:07.542Z', 'description': '4 unique Pentakill or Swiftstriker champions.', 'id': '06ooeogsgipgrnp', 'updated': '2026-12-10 10:14:07.542Z'}, {'champion': 'rhxhzmpybgt46s5', 'collectionId': 'jk76c1xy3igiq6s', 'collectionName': 'better_unlocks', 'created': '2026-12-10 10:14:03.338Z', 'description': '3 unique K/DA or Renegade champions.', 'id': '0t3huc2u390aw6o', 'updated': '2026-12-10 10:14:03.338Z'}, {'champion': 'wwuo5viymijsno8', 'collectionId': 'jk76c1xy3igiq6s', 'collectionName': 'better_unlocks', 'created': '2026-12-10 10:14:14.426Z', 'description': '9 unique star levels of Pentakill.', 'id': '18h6x21h7rlpxu9', 'updated': '2026-12-10 10:14:14.426Z'}, {'champion': 'vd8f037p2tc1k6f', 'collectionId': 'jk76c1xy3igiq6s', 'collectionName': 'better_unlocks', 'created': '2026-12-10 10:14:09.894Z', 'description': '5 unique Beach Pop or Juggernaut champions.', 'id': '1tvt7eq9ki0z8co', 'updated': '2026-12-10 10:14:09.894Z'}, {'champion': 'irx2c8q38zllw47', 'collectionId': 'jk76c1xy3igiq6s', 'collectionName': 'better_unlocks', 'created': '2026-12-10 10:14:06.323Z', 'description': 'A Chain Vest equipped to a Caster or Marksman.', 'id': '29qawleok8o4uqv', 'updated': '2026-12-10 10:14:06.323Z'}, {'champion': '16barbqdbicm81m', 'collectionId': 'jk76c1xy3igiq6s', 'collectionName': 'better_unlocks', 'created': '2026-12-10 10:14:12.072Z', 'description': 'Deal 60000 damage with your strongest Malzahar.', 'id': '46tzmjvtabu3w4t', 'updated': '2026-12-10 10:14:12.072Z'}, {'champion': 'qnxnam86vs1p400', 'collectionId': 'jk76c1xy3igiq6s', 'collectionName': 'better_unlocks', 'created': '2026-12-10 10:13:58.536Z', 'description': 'A Beach Pop champion w"
+        },
+        "https://tftacademy.com/api/assets/champions?set=19": {
+          "type": "dict",
+          "keys": [
+            "champions"
+          ],
+          "sample_champions_len": 105,
+          "sample_champions_first": "{'ability': 'Transform into Spider Form, gaining <stat type=\"heal\">280/330/400</stat> Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing <stat type=\"ap\">90/135/200</stat> magic damage.\\n\\nSubsequent casts heal <stat type=\"heal\">230/300/350</stat>, then fire webbing.', 'abilityEquation': None, 'abilityName': 'Cocoon', 'apiName': 'DA_Elise19', 'collectionId': 'wbtb34uj7d5w580', 'collectionName': 'better_champions', 'cost': 1, 'created': '2026-11-18 17:28:47.121Z', 'hexIndex': '3FD', 'id': 'zdgspske4broero', 'nam",
+          "preview": "{'champions': [{'ability': 'Transform into Spider Form, gaining <stat type=\"heal\">280/330/400</stat> Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing <stat type=\"ap\">90/135/200</stat> magic damage.\\n\\nSubsequent casts heal <stat type=\"heal\">230/300/350</stat>, then fire webbing.', 'abilityEquation': None, 'abilityName': 'Cocoon', 'apiName': 'DA_Elise19', 'collectionId': 'wbtb34uj7d5w580', 'collectionName': 'better_champions', 'cost': 1, 'created': '2026-11-18 17:28:47.121Z', 'hexIndex': '3FD', 'id': 'zdgspske4broero', 'name': 'Elise', 'recommendedItems': ['DA_GargoyleStoneplate', 'DA_WarmogsArmor', 'DA_ProtectorsVow'], 'role': 'Magic Tank', 'rules': [], 'set': 19, 'stats': {'ad': 50, 'ar': 40, 'as': 0.6, 'hp': 700, 'mana': 120, 'manaStart': 60, 'mr': 40}, 'teamSizeContribution': 1, 'traitContributions': {'DA_Frontman19': 1, 'DA_IonicSpark19': 1}, 'traits': ['njr6nyzgx0wx93z', 'qc6szlea1ga7bt0'], 'updated': '2026-12-10 10:13:18.573Z'}, {'ability': 'Passive: Every 3rd attack is replaced with a rock that deals <stat type=\"ad\">120/180/270</stat> physical damage and grants Gnar <stat type=\"ap\">-91%</stat> Attack Speed.', 'abilityEquation': None, 'abilityName': 'Hard Rock', 'apiName': 'DA_Gnar19', 'collectionId': 'wbtb34uj7d5w580', 'collectionName': 'better_champions', 'cost': 1, 'created': '2026-11-18 17:28:47.707Z', 'hexIndex': '402', 'id': '5clcm546f5tmh7p', 'name': 'Gnar', 'recommendedItems': ['DA_GuinsoosRageblade', 'DA_KrakensFury', 'DA_GiantSlayer'], 'role': 'Attack Specialist', 'rules': [], 'set': 19, 'stats': {'ad': 40, 'ar': 25, 'as': 0.7, 'hp': 500, 'mana': 3, 'mr': 25, 'range': 4}, 'teamSizeContribution': 1, 'traitContributions': {'DA_Pentakill19': 1, 'DA_Trickshot19': 1}, 'trai"
+        }
+      },
+      "next_data_keys": [],
+      "next_data_preview": "",
+      "dom_text_preview": "19\nPatch 19.1c\nUpdated 8 hours ago\n\nCOMPS\n\nTIERLIST\n\nComps\nItems\nAugments\nBIS\nComp Style\nSet 19\nS\nS TIER\nNo S Tier Comps\nOur experts have decided that no comp meets the criteria of being ranked S Tier this patch.\nA\nA TIER\nB\nB TIER\nC\nC TIER\nX\nX TIER\n\nSITUATIONAL\n\nExplore Meta\nComp Tierlist\nItem Tierlist\nAugments Tierlist\nTierlist Maker\nComp Builder\nOverlay\nEducational\nMeta Read\nStudy Hall\nGuides\nLegal\nAbout Us\nPrivacy Policy\nTerms of Use\nSocials\nYouTube\nPatreon\nTwitter\nJoin Discord\n\n© 2023 - 2026 TFTAcademy. TFTAcademy isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.\n\nSet 18 Recap\nGet your Set 18: Enchanted Wilds recap here!\nMUTED\n1/7"
+    },
+    "opgg": {
+      "site": "opgg",
+      "url": "https://tft.op.gg/meta-trends/comps",
+      "status": "ok",
+      "title": "Best TFT comps, meta & builds for Set 19 (patch 19.1c) - TFT | OP.GG",
+      "all_json_urls": [
+        "https://s-opgg-kit.op.gg/gnb/config/en-us/tft.ads.json",
+        "https://ekr.zdassets.com/compose/8b7154d5-b1a4-4326-85bf-e549cb4b2be5",
+        "https://opgg.rybbit.com/api/site/tracking-config/f75860742a09",
+        "https://opgg.rybbit.com/api/site/tracking-config/60af20fdf197",
+        "https://opgg.rybbit.com/api/track",
+        "https://opgg.rybbit.com/api/track",
+        "https://cmp.inmobi.com/geoip",
+        "https://opggsupport.zendesk.com/embeddable/config",
+        "https://cmp.inmobi.com/geoip",
+        "https://cmp.inmobi.com/GVL-v3/vendor-list-trimmed-v1.json",
+        "https://targeting.vdo.ai/allowed_url_go.php?test=cache&type=json&mul_type=os+wb&tag=v-op-gg-v138&domain=op.gg&c=US&ua=Mozilla/5.0%20(Windows%20NT%2010.0;%20Win64;%20x64)%20AppleWebKit/537.36%20(KHTML,%20like%20Gecko)%20Chrome/134.0.0.0%20Safari/537.36&cb=1796892005_22_08&url=op.gg%2Ftft%2Fmeta-trends%2Fcomps",
+        "https://securepubads.g.doubleclick.net/pagead/ppub_config?ippd=op.gg",
+        "https://cdn.jsdelivr.net/gh/prebid/currency-file@1/latest.json",
+        "https://ortb.vdo.ai/hb",
+        "https://ortb.vdo.ai/hb",
+        "https://bid.sparteo.com/auction?network_id=384f2455-cbf9-4a07-a8de-332782661e43&site_domain=op.gg",
+        "https://exchange.kueezrtb.com/prebid/multi/682c84e4f19c1eb401373a81",
+        "https://exchange.kueezrtb.com/prebid/multi/682c84e4f19c1eb401373a81",
+        "https://bid.sparteo.com/auction?network_id=384f2455-cbf9-4a07-a8de-332782661e43&site_domain=op.gg",
+        "https://onetag-sys.com/prebid-request",
+        "https://onetag-sys.com/prebid-request",
+        "https://rtb.openx.net/esp?url=https%3A%2F%2Fop.gg%2Ftft%2Fmeta-trends%2Fcomps&rid=esp",
+        "https://bidder.apester.com/prebid/multi/6accc41605e4e4993726ea09"
+      ],
+      "matched_json_samples": {
+        "https://ekr.zdassets.com/compose/8b7154d5-b1a4-4326-85bf-e549cb4b2be5": {
+          "type": "dict",
+          "keys": [
+            "products"
+          ],
+          "sample_products_len": 1,
+          "sample_products_first": "{'name': 'web_widget', 'id': 'opggsupport.zendesk.com', 'bootstrap': {'config': {'features': {'animationStreaming': True, 'articleViewer': True, 'brandFiltering': True, 'commerceAgentSignalsSdk': True, 'composerRedesign': True, 'conversationTicketMetadata': True, 'disableClassicPopupLinkInMessenger': True, 'endUserConversations': True, 'inlineCitationsEnabled': True, 'internalAnalyticsEnabled': True, 'messageStreamingEnabled': True, 'multiConvoEnabled': True, 'proactiveCampaignPeriodicEvaluation': True, 'sourcesCitied': True, 'ticketForms': True}, 'messenger': {'aiDisclaimerEnabled': True, 'ap",
+          "preview": "{'products': [{'name': 'web_widget', 'id': 'opggsupport.zendesk.com', 'bootstrap': {'config': {'features': {'animationStreaming': True, 'articleViewer': True, 'brandFiltering': True, 'commerceAgentSignalsSdk': True, 'composerRedesign': True, 'conversationTicketMetadata': True, 'disableClassicPopupLinkInMessenger': True, 'endUserConversations': True, 'inlineCitationsEnabled': True, 'internalAnalyticsEnabled': True, 'messageStreamingEnabled': True, 'multiConvoEnabled': True, 'proactiveCampaignPeriodicEvaluation': True, 'sourcesCitied': True, 'ticketForms': True}, 'messenger': {'aiDisclaimerEnabled': True, 'appId': '64100ffeb1cb3d011662bb81', 'attachmentsEnabled': True, 'avatar': 'https://opggsupport.zendesk.com/embeddable/avatars/18907086161305', 'baseUrl': 'https://opggsupport.zendesk.com/sc/sdk', 'brandFilteringEnabled': False, 'brandId': 16517902991257.0, 'canUserCreateMoreConversations': True, 'canUserSeeConversationList': True, 'channelLinkingEnabled': False, 'color': {'action': '#030303', 'message': '#4b8bff', 'primary': '#f5f7ff'}, 'commerceAgentConfig': {'enabled': False}, 'conversationHistory': 'remember', 'conversationTranscriptEnabled': False, 'customUi': {'enabled': False}, 'description': '', 'endSessionEnabled': False, 'frameBorderRadius': '0', 'integrationId': '64101003b600e9011625a519', 'launcher': {'shape': 'square', 'shapeSettings': {'borderRadius': '20'}, 'showTextInMobile': True, 'text': ''}, 'multiConvoEnabled': True, 'position': 'right', 'positionOffset': {'mobile': {'horizontal': '16', 'vertical': '112'}, 'web': {'horizontal': '16', 'vertical': '16'}}, 'privacyNoticeEnabled': False, 'privacyNoticeUrl': None, 'proactiveMessagingEnabled': False, 'reopenConversationDisabled': False, 'showZendeskLogo': False, 'soundNotificationEnabled': True, 'ticketSubm"
+        },
+        "https://opgg.rybbit.com/api/site/tracking-config/f75860742a09": {
+          "type": "dict",
+          "keys": [
+            "type",
+            "featureFlagsEnabled",
+            "sessionReplay",
+            "webVitals",
+            "trackErrors",
+            "trackOutbound",
+            "trackUrlParams",
+            "trackUrlFragments",
+            "trackInitialPageView",
+            "trackSpaNavigation",
+            "trackButtonClicks",
+            "trackCopy",
+            "trackFormInteractions",
+            "presence"
+          ],
+          "preview": "{'type': 'web', 'featureFlagsEnabled': False, 'sessionReplay': False, 'webVitals': False, 'trackErrors': False, 'trackOutbound': True, 'trackUrlParams': True, 'trackUrlFragments': False, 'trackInitialPageView': True, 'trackSpaNavigation': True, 'trackButtonClicks': False, 'trackCopy': False, 'trackFormInteractions': False, 'presence': True}"
+        },
+        "https://opgg.rybbit.com/api/site/tracking-config/60af20fdf197": {
+          "type": "dict",
+          "keys": [
+            "type",
+            "featureFlagsEnabled",
+            "sessionReplay",
+            "webVitals",
+            "trackErrors",
+            "trackOutbound",
+            "trackUrlParams",
+            "trackUrlFragments",
+            "trackInitialPageView",
+            "trackSpaNavigation",
+            "trackButtonClicks",
+            "trackCopy",
+            "trackFormInteractions",
+            "presence"
+          ],
+          "preview": "{'type': 'web', 'featureFlagsEnabled': False, 'sessionReplay': False, 'webVitals': False, 'trackErrors': False, 'trackOutbound': True, 'trackUrlParams': True, 'trackUrlFragments': False, 'trackInitialPageView': True, 'trackSpaNavigation': True, 'trackButtonClicks': False, 'trackCopy': False, 'trackFormInteractions': False, 'presence': True}"
+        },
+        "https://opgg.rybbit.com/api/track": {
+          "type": "dict",
+          "keys": [
+            "success"
+          ],
+          "preview": "{'success': True}"
+        }
+      },
+      "next_data_keys": [],
+      "next_data_preview": "",
+      "dom_text_preview": "Stats\nTeamfight Tactics\nDesktop\nDuo\nTalkG\nEsports\nGigs\nStreamer Overlay\nNew\nEN\nSign in\nNA\nNorth America (NA)\nEurope Nordic & East (EUNE)\nEurope West (EUW)\nLatin America North (LAN)\nLatin America South (LAS)\nMiddle East (ME)\nOceania (OCE)\nSoutheast Asia (SEA)\nKorea (KR)\nJapan (JP)\nBrazil (BR)\nRussia (RU)\nTürkiye (TR)\nTaiwan (TW)\nVietnam (VN)\nDownload app\nHome\nComps\nN\nStats\nChallenger picks\nN\nRankings\nTeam builder\nInfo\nSet 19\nSet 19 Music Mixer\nN\n🏆 Rank Up in 3 Days! Challenger Coaching!\nGigs\nBest TFT Set 19 comps, meta & builds (patch 19.1c)\n\nFind the best TFT Set 19 comps, core champions, items and augments with the latest meta stats.\n\nLast updated : Just now\nAnalyzed boards : 2,838,264\nS19 Comps\nS19 Collab Comps\nN\nYouTuber trends\nUser trends\nGlobal\nAll\n19.1c\nPlatinum+\nEmblem\nHero Augment\nSort by\nTier\nImproved data\nThe OP.GG team's work toward more accurate stats\n\nTo provide more reliable data, we improved how comps are classified and worked with TFT experts.\n\nPreviously, only games with exactly the same final units were counted as one comp. Now comps are classified by their carry and core units, and games where the comp was never completed also count toward the comp the player was aiming for.\n\nBefore, only games with the exact same final units were counted as a comp; now variants and games where the comp was never finished count toward the same comp.\nBefore\nCounted only boards with the exact same units\nNow\nVariants and games with an unfinished comp count toward the same comp\nAD\nREMOVE ADS\nAverage placement tiers\nOP Score tiers\n\nOP Score tiers\nPreview\n\nWin rate is weighted most, and average placement, top 4 rate and pick rate are combined into a final score that decides the tier.\n\nJuggernaut Ashe\nReroll 6\nEasy\n2\n2\n2\n4\n4\n2\n1st\nAshe\n2nd\nAnnie\n3rd\nLulu\n4th\nTaric\nZac\nSyndra\nZiggs\nYorick\nAvg. place\n4.13\nPick rate\n0.20\nWin rate\n9.71%\nTop 4 rate\n58.85%\nGames\n69,972\nClassical Jhin\nFast leveling 8\nMedium\n2\n2\n2\n2\n1\n2\n3\n1\n4\n1st\nJhin\n2nd\nThresh\n3rd\nVladimir\nMel\nGalio\nK'Sante\nN"
+    }
+  }
+}
