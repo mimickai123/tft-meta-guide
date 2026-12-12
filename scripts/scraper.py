@@ -4,199 +4,206 @@ from datetime import datetime, timezone
 import requests
 from playwright.sync_api import sync_playwright
 
-OUTPUT_PATH = "data/meta.json"
 DEBUG_PATH = "data/debug_dump.json"
-CDRAGON_ZH_TW = "https://raw.communitydragon.org/latest/cdragon/tft/zh_tw.json"
 
 
-def load_zh_tw_dictionary():
-    """從 CommunityDragon 抓取最新賽季的繁體中文英雄、裝備與海克斯對照表"""
-    mapping = {"units": {}, "items": {}, "augments": {}, "latestSet": None}
-    try:
-        resp = requests.get(CDRAGON_ZH_TW, timeout=25)
-        resp.raise_for_status()
-        raw = resp.json()
-
-        for item in raw.get("items", []):
-            api_name = item.get("apiName", "")
-            name = item.get("name", "")
-            if api_name and name:
-                if "Augment" in api_name:
-                    mapping["augments"][api_name] = name
-                else:
-                    mapping["items"][api_name] = name
-
-        sets = raw.get("sets", {})
-        numeric_keys = [int(k) for k in sets.keys() if k.isdigit()]
-        if numeric_keys:
-            latest_key = str(max(numeric_keys))
-            mapping["latestSet"] = latest_key
-            for champ in sets[latest_key].get("champions", []):
-                api_name = champ.get("apiName", "")
-                name = champ.get("name", "")
-                if api_name and name:
-                    mapping["units"][api_name] = {
-                        "name": name,
-                        "cost": champ.get("cost", 1),
-                    }
-    except Exception as e:
-        print(f"[WARN] CommunityDragon 語系載入失敗: {e}")
-    return mapping
-
-
-def summarize_json(obj, max_chars=1800):
-    """將抓到的 JSON 濃縮成結構與樣本，避免 debug_dump 過大導致手機不好複製"""
-    summary = {}
+def summarize(obj, limit=2200):
     if isinstance(obj, dict):
-        summary["type"] = "dict"
-        summary["keys"] = list(obj.keys())[:30]
-        # 若有 list 欄位，取出第一筆當樣本
+        out = {"type": "dict", "keys": list(obj.keys())[:30]}
         for k, v in obj.items():
-            if isinstance(v, list) and len(v) > 0:
-                summary[f"sample_{k}_len"] = len(v)
-                summary[f"sample_{k}_first"] = str(v[0])[:600]
-                break
-        summary["preview"] = str(obj)[:max_chars]
-    elif isinstance(obj, list):
-        summary["type"] = "list"
-        summary["length"] = len(obj)
-        summary["first_item"] = str(obj[0])[:max_chars] if obj else ""
-    else:
-        summary["preview"] = str(obj)[:max_chars]
-    return summary
+            if isinstance(v, dict) and v:
+                first_k = next(iter(v))
+                out[f"dict_{k}_len"] = len(v)
+                out[f"dict_{k}_first_key"] = str(first_k)
+                out[f"dict_{k}_first_val"] = str(v[first_k])[:limit]
+            elif isinstance(v, list) and v:
+                out[f"list_{k}_len"] = len(v)
+                out[f"list_{k}_first"] = str(v[0])[:limit]
+        out["raw_head"] = str(obj)[:1000]
+        return out
+    if isinstance(obj, list):
+        return {
+            "type": "list",
+            "len": len(obj),
+            "first": str(obj[0])[:limit] if obj else "",
+        }
+    return {"raw": str(obj)[:limit]}
 
 
-def probe_site(page, name, url, keywords):
-    """通用探測函式：攔截網站背景 JSON、檢查 __NEXT_DATA__ 與頁面文字"""
-    result = {
-        "site": name,
-        "url": url,
-        "status": "ok",
-        "title": "",
-        "all_json_urls": [],
-        "matched_json_samples": {},
-        "next_data_keys": [],
-        "next_data_preview": "",
-        "dom_text_preview": "",
-    }
-
-    def handle_response(response):
-        try:
-            r_url = response.url
-            ctype = response.headers.get("content-type", "").lower()
-            if response.status == 200 and ("json" in ctype or r_url.endswith(".json")):
-                result["all_json_urls"].append(r_url)
-                lower_url = r_url.lower()
-                if any(kw in lower_url for kw in keywords):
-                    if len(result["matched_json_samples"]) < 4:
-                        data = response.json()
-                        result["matched_json_samples"][r_url] = summarize_json(data)
-        except Exception:
-            pass
-
-    page.on("response", handle_response)
+def fetch_json_direct(url, timeout=20):
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/134.0.0.0"}
     try:
-        # 改用 domcontentloaded + 固定等待，避免被網站廣告請求卡死逾時
-        page.goto(url, wait_until="domcontentloaded", timeout=45000)
-        page.wait_for_timeout(7000)
-        result["title"] = page.title()
-
-        # 檢查 Next.js 內嵌資料
-        next_data = page.evaluate("""() => {
-            const el = document.getElementById('__NEXT_DATA__');
-            if (!el) return null;
-            try { return JSON.parse(el.textContent); } catch { return null; }
-        }""")
-        if isinstance(next_data, dict):
-            page_props = next_data.get("props", {}).get("pageProps", {})
-            result["next_data_keys"] = list(page_props.keys())[:30]
-            result["next_data_preview"] = str(page_props)[:1800]
-
-        # 抓取可見文字前段，確認是否遇到 Cloudflare 驗證或已正常渲染陣容
-        body_text = page.evaluate("() => (document.body ? document.body.innerText : '').slice(0, 2000)")
-        result["dom_text_preview"] = body_text.strip()
-
+        r = requests.get(url, headers=headers, timeout=timeout)
+        info = {"status": r.status_code, "url": url}
+        if r.status_code == 200:
+            data = r.json()
+            info["summary"] = summarize(data)
+        return info
     except Exception as e:
-        result["status"] = f"error: {e}"
-        print(f"[WARN] {name} 探測異常: {e}")
-    finally:
-        page.remove_listener("response", handle_response)
+        return {"status": "error", "url": url, "error": str(e)}
 
-    # 限制網址清單數量避免檔案過長
-    result["all_json_urls"] = result["all_json_urls"][:35]
-    return result
+
+def probe_tftacademy_deep(page):
+    """深度探測 TFT Academy 陣容列表與單一陣容內頁的海克斯優先級結構"""
+    out = {
+        "list_urls": [],
+        "list_api_samples": {},
+        "list_scripts_hit": [],
+        "comp_links": [],
+        "list_text": "",
+        "detail_url": None,
+        "detail_api_samples": {},
+        "detail_scripts_hit": [],
+        "detail_text": "",
+    }
+    skip_assets = ("/api/assets/items", "/api/assets/traits", "/api/assets/augments",
+                   "/api/assets/unlocks", "/api/assets/champions")
+
+    def make_handler(bucket_urls, bucket_samples):
+        def handler(resp):
+            try:
+                u = resp.url
+                if "tftacademy.com" not in u:
+                    return
+                if any(u.lower().endswith(ext) for ext in (".png", ".jpg", ".webp", ".svg", ".css", ".woff2", ".ico")):
+                    return
+                ct = resp.headers.get("content-type", "").lower()
+                if resp.status == 200 and any(t in ct for t in ("json", "text/plain", "x-component", "javascript")):
+                    if not any(sa in u for sa in skip_assets):
+                        bucket_urls.append(f"{u} [{ct.split(';')[0]}]")
+                        if ("json" in ct or "x-component" in ct or "api." in u or "__data" in u) and len(bucket_samples) < 5:
+                            txt = resp.text()
+                            if any(kw in txt.lower() for kw in ("tier", "augment", "econ", "combat", "comp", "ashe", "jhin", "kayle")):
+                                bucket_samples[u] = txt[:2200]
+            except Exception:
+                pass
+        return handler
+
+    h1 = make_handler(out["list_urls"], out["list_api_samples"])
+    page.on("response", h1)
+    try:
+        page.goto("https://tftacademy.com/tierlist/comps", wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(9000)
+        page.evaluate("window.scrollTo(0, 1200)")
+        page.wait_for_timeout(2000)
+
+        out["comp_links"] = page.evaluate("""() => {
+            return Array.from(document.querySelectorAll('a[href*="/tierlist/comps/"]'))
+                .map(a => ({ href: a.href, text: (a.innerText || '').trim().slice(0, 120) }))
+                .slice(0, 12);
+        }""")
+        out["list_text"] = page.evaluate("() => (document.body ? document.body.innerText : '').slice(0, 3000)")
+        out["list_scripts_hit"] = page.evaluate("""() => {
+            const hits = [];
+            for (const s of document.querySelectorAll('script')) {
+                const t = s.textContent || '';
+                if (t.length > 200 && /augment|priority|tierlist|playstyle|econ/i.test(t) && /set-?19|ashe|kayle|jhin/i.test(t)) {
+                    hits.push(t.slice(0, 2200));
+                    if (hits.length >= 2) break;
+                }
+            }
+            return hits;
+        }""")
+    except Exception as e:
+        out["list_error"] = str(e)
+    finally:
+        page.remove_listener("response", h1)
+
+    # 若找到陣容連結，進入第一套陣容內頁探測海克斯優先級
+    if out["comp_links"]:
+        detail_url = out["comp_links"][0]["href"]
+        out["detail_url"] = detail_url
+        h2 = make_handler([], out["detail_api_samples"])
+        page.on("response", h2)
+        try:
+            page.goto(detail_url, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_timeout(6000)
+            out["detail_text"] = page.evaluate("() => (document.body ? document.body.innerText : '').slice(0, 3000)")
+            out["detail_scripts_hit"] = page.evaluate("""() => {
+                const hits = [];
+                for (const s of document.querySelectorAll('script')) {
+                    const t = s.textContent || '';
+                    if (t.length > 200 && /augment|priority|econ|combat|items/i.test(t)) {
+                        hits.push(t.slice(0, 2200));
+                        if (hits.length >= 2) break;
+                    }
+                }
+                return hits;
+            }""")
+        except Exception as e:
+            out["detail_error"] = str(e)
+        finally:
+            page.remove_listener("response", h2)
+
+    out["list_urls"] = out["list_urls"][:25]
+    return out
+
+
+def probe_opgg_zh(page):
+    """探測 OP.GG 繁體中文頁面，確認數據與 Set 19 繁中翻譯"""
+    out = {"url": "https://tft.op.gg/zh_tw/meta-trends/comps", "scripts_hit": [], "dom_sample": ""}
+    try:
+        page.goto(out["url"], wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(7000)
+        out["dom_sample"] = page.evaluate("""() => {
+            const txt = document.body ? document.body.innerText : '';
+            const idx = txt.search(/平均|Avg|勝率|前四|吃分/);
+            return idx > 0 ? txt.slice(Math.max(0, idx - 400), idx + 2200) : txt.slice(1000, 3500);
+        }""")
+        out["scripts_hit"] = page.evaluate("""() => {
+            const hits = [];
+            for (const s of document.querySelectorAll('script')) {
+                const t = s.textContent || '';
+                if (t.includes('__next_f') && (t.includes('avg_place') || t.includes('top4') || t.includes('Ashe') || t.includes('艾希'))) {
+                    hits.push(t.slice(0, 2000));
+                    if (hits.length >= 2) break;
+                }
+            }
+            return hits;
+        }""")
+    except Exception as e:
+        out["error"] = str(e)
+    return out
 
 
 def main():
     os.makedirs("data", exist_ok=True)
-    zh_dict = load_zh_tw_dictionary()
-    now_iso = datetime.now(timezone.utc).isoformat()
+    result = {
+        "probedAt": datetime.now(timezone.utc).isoformat(),
+        "metatft_comps_data": fetch_json_direct("https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100"),
+        "metatft_unit_items": fetch_json_direct("https://api-hc.metatft.com/tft-comps-api/unit_items_processed"),
+        "metatft_zh_tw_lookup": fetch_json_direct("https://data.metatft.com/lookups/TFTSet19_latest_zh_tw.json"),
+        "cdragon_pbe_zh_tw": None,
+    }
+
+    # 檢查 CommunityDragon PBE 是否已有 Set 19 繁中資料
+    try:
+        r = requests.get("https://raw.communitydragon.org/pbe/cdragon/tft/zh_tw.json", timeout=20)
+        if r.status_code == 200:
+            sets = r.json().get("sets", {})
+            result["cdragon_pbe_zh_tw"] = {"status": 200, "set_keys": list(sets.keys())}
+        else:
+            result["cdragon_pbe_zh_tw"] = {"status": r.status_code}
+    except Exception as e:
+        result["cdragon_pbe_zh_tw"] = {"error": str(e)}
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            args=["--disable-blink-features=AutomationControlled"],
-        )
+        browser = p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled"])
         context = browser.new_context(
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/134.0.0.0 Safari/537.36"
-            ),
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
             viewport={"width": 1440, "height": 900},
-            locale="en-US",
-            extra_http_headers={"Accept-Language": "en-US,en;q=0.9"},
+            locale="zh-TW",
         )
-        # 隱藏 webdriver 旗標降低被反爬蟲攔截機率
         context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
         page = context.new_page()
 
-        metatft_probe = probe_site(
-            page,
-            "metatft",
-            "https://www.metatft.com/comps",
-            ["comp", "stat", "cluster", "meta", "tier", "data"],
-        )
-        academy_probe = probe_site(
-            page,
-            "tftacademy",
-            "https://tftacademy.com/tierlist/comps",
-            ["comp", "tier", "guide", "meta", "augment", "api", "data"],
-        )
-        opgg_probe = probe_site(
-            page,
-            "opgg",
-            "https://tft.op.gg/meta-trends/comps",
-            ["comp", "meta", "deck", "trend", "tier", "api"],
-        )
-
+        result["tftacademy_deep"] = probe_tftacademy_deep(page)
+        result["opgg_zh"] = probe_opgg_zh(page)
         browser.close()
 
-    # 寫入雲端探測檔供手機複製回傳
-    debug_dump = {
-        "probedAt": now_iso,
-        "cdragonLatestSet": zh_dict.get("latestSet"),
-        "cdragonUnitCount": len(zh_dict.get("units", {})),
-        "sites": {
-            "metatft": metatft_probe,
-            "tftacademy": academy_probe,
-            "opgg": opgg_probe,
-        },
-    }
     with open(DEBUG_PATH, "w", encoding="utf-8") as f:
-        json.dump(debug_dump, f, ensure_ascii=False, indent=2)
-    print(f"[OK] 已產出雲端探測檔: {DEBUG_PATH}")
-
-    # 若尚未存在 meta.json，先建立初始結構避免前端 404
-    if not os.path.exists(OUTPUT_PATH):
-        init_meta = {
-            "updatedAt": now_iso,
-            "status": "probe_mode",
-            "comps": [],
-        }
-        with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-            json.dump(init_meta, f, ensure_ascii=False, indent=2)
-        print(f"[OK] 已建立初始 {OUTPUT_PATH}")
+        json.dump(result, f, ensure_ascii=False, indent=2)
+    print(f"[OK] 第二階段精準探測完成: {DEBUG_PATH}")
 
 
 if __name__ == "__main__":
