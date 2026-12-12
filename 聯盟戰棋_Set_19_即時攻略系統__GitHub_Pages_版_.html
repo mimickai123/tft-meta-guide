@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>聯盟戰棋 Set 19 · 即時攻略與海克斯優先級系統</title>
+  <style>
+    /* ==========================================================================
+       HEXTECH DARK GLASSMORPHIC THEME & DESIGN TOKENS
+    ========================================================================== */
+    :root {
+      --bg-outer: #060913;
+      --bg-main: #0b1020;
+      --bg-card: rgba(20, 28, 51, 0.88);
+      --bg-card-solid: #141c33;
+      --bg-elevated: #1b2542;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(245, 185, 66, 0.42);
+      --gold: #f5b942;
+      --gold-soft: #fde68a;
+      --cyan: #38bdf8;
+      --coral: #fb7185;
+      --violet: #a78bfa;
+      --emerald: #10b981;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      /* Augment Category Tokens */
+      --cat-econ-bg: rgba(245, 185, 66, 0.16);
+      --cat-econ-bd: rgba(245, 185, 66, 0.55);
+      --cat-econ-tx: #fde68a;
+
+      --cat-items-bg: rgba(56, 189, 248, 0.16);
+      --cat-items-bd: rgba(56, 189, 248, 0.55);
+      --cat-items-tx: #bae6fd;
+
+      --cat-combat-bg: rgba(251, 113, 133, 0.16);
+      --cat-combat-bd: rgba(251, 113, 133, 0.55);
+      --cat-combat-tx: #fecdd3;
+
+      --cat-emblem-bg: rgba(167, 139, 250, 0.18);
+      --cat-emblem-bd: rgba(167, 139, 250, 0.55);
+      --cat-emblem-tx: #ede9fe;
+
+      /* Unit Cost Border Colors */
+      --cost-1: #94a3b8;
+      --cost-2: #22c55e;
+      --cost-3: #3b82f6;
+      --cost-4: #a855f7;
+      --cost-5: #f5b942;
+
+      --nav-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Roboto, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Mobile-First 520px Centered App Shell */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.09), transparent 42%),
+        radial-gradient(circle at 90% 6%, rgba(245, 185, 66, 0.09), transparent 38%),
+        var(--bg-main);
+      position: relative;
+      padding-bottom: calc(var(--nav-height) + 28px);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    }
+
+    /* ==========================================================================
+       STICKY TOP STATUS BAR
+    ========================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 16, 32, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 12px 9px;
+    }
+
+    .header-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f5b942, #925f11);
+      color: #0b1020;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(245, 185, 66, 0.32);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .mode-pill.live {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+    .mode-pill.preview {
+      background: rgba(245, 185, 66, 0.16);
+      border-color: rgba(245, 185, 66, 0.5);
+      color: var(--gold-soft);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .refresh-btn {
+      background: rgba(245, 185, 66, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
+    }
+    .refresh-btn:active { transform: scale(0.95); }
+    .refresh-btn.spinning .spin-icon {
+      display: inline-block;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .header-row-2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .source-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .src-dot-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #475569;
+    }
+    .dot.on {
+      background: var(--emerald);
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
+    }
+
+    .preview-banner {
+      display: none;
+      margin: 10px 12px 0;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(245, 185, 66, 0.11);
+      border: 1px solid rgba(245, 185, 66, 0.38);
+      color: var(--gold-soft);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .preview-banner.show { display: block; }
+
+    /* ==========================================================================
+       TAB VIEWS & COMMON CARDS
+    ========================================================================== */
+    .tab-view {
+      display: none;
+      padding: 12px;
+      animation: fadeIn 0.16s ease;
+    }
+    .tab-view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 11px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-mini {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 28px;
+    }
+    .btn-mini:active { background: rgba(255, 255, 255, 0.14); }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+
+    /* ==========================================================================
+       COMPONENT PICKER & CRAFTABLE CHIPS
+    ========================================================================== */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .comp-tile {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 8px 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      min-height: 44px;
+      user-select: none;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .comp-tile:active { transform: scale(0.96); }
+    .comp-tile.selected {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.22), rgba(27, 37, 66, 0.95));
+      box-shadow: 0 0 10px rgba(245, 185, 66, 0.2);
+    }
+
+    .comp-icon { font-size: 17px; line-height: 1; flex-shrink: 0; }
+    .comp-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .comp-tile.selected .comp-label { color: var(--gold-soft); }
+
+    .qty-badge {
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #0b1020;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .minus-badge {
+      position: absolute;
+      top: -6px;
+      left: -5px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #fff;
+      border: 2px solid var(--bg-main);
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      line-height: 1;
+    }
+
+    .craftable-strip {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .craftable-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 6px;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .craft-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    /* ==========================================================================
+       EMBLEM PICKER (EXPANDABLE + SEARCHABLE)
+    ========================================================================== */
+    .emblem-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 30px;
+      transition: all 0.12s ease;
+    }
+    .emblem-chip.selected {
+      background: var(--cat-emblem-bg);
+      border-color: var(--violet);
+      color: var(--cat-emblem-tx);
+    }
+
+    /* ==========================================================================
+       HORIZONTAL FILTER & SORT PILLS
+    ========================================================================== */
+    .scroll-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 9px;
+      scrollbar-width: none;
+    }
+    .scroll-row::-webkit-scrollbar { display: none; }
+
+    .pill-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      min-height: 34px;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn.active[data-dir="ALL"]    { background: rgba(56, 189, 248, 0.18); border-color: var(--cyan); color: #e0f2fe; }
+    .pill-btn.active[data-dir="econ"]   { background: var(--cat-econ-bg); border-color: var(--gold); color: var(--cat-econ-tx); }
+    .pill-btn.active[data-dir="items"]  { background: var(--cat-items-bg); border-color: var(--cyan); color: var(--cat-items-tx); }
+    .pill-btn.active[data-dir="combat"] { background: var(--cat-combat-bg); border-color: var(--coral); color: var(--cat-combat-tx); }
+    .pill-btn.active[data-dir="emblem"] { background: var(--cat-emblem-bg); border-color: var(--violet); color: var(--cat-emblem-tx); }
+
+    .sort-btn.active {
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.24), rgba(56, 189, 248, 0.16));
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+    }
+
+    /* ==========================================================================
+       AUGMENT PRIORITY TAGS
+    ========================================================================== */
+    .prio-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: rgba(6, 9, 19, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 9px;
+      padding: 6px 8px;
+      margin-bottom: 9px;
+    }
+    .prio-prefix {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .cat-tag.lg { font-size: 13px; padding: 5px 10px; border-radius: 8px; }
+    .cat-econ   { background: var(--cat-econ-bg);   border-color: var(--cat-econ-bd);   color: var(--cat-econ-tx); }
+    .cat-items  { background: var(--cat-items-bg);  border-color: var(--cat-items-bd);  color: var(--cat-items-tx); }
+    .cat-combat { background: var(--cat-combat-bg); border-color: var(--cat-combat-bd); color: var(--cat-combat-tx); }
+    .cat-emblem { background: var(--cat-emblem-bg); border-color: var(--cat-emblem-bd); color: var(--cat-emblem-tx); }
+
+    .prio-op {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--gold);
+      padding: 0 2px;
+    }
+
+    /* ==========================================================================
+       COMP CARDS
+    ========================================================================== */
+    .comp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 11px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+    .comp-card:active { transform: scale(0.985); border-color: var(--gold); }
+    .comp-card.hot-match {
+      border-color: rgba(16, 185, 129, 0.58);
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.12);
+    }
+
+    .comp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tier-badge {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .tier-S { background: linear-gradient(135deg, #f5b942, #ea580c); color: #0b1020; }
+    .tier-A { background: linear-gradient(135deg, #a78bfa, #6366f1); color: #fff; }
+    .tier-B { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #0b1020; }
+    .tier-C { background: #475569; color: #f1f5f9; }
+
+    .comp-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .style-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+    }
+
+    .match-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .match-score {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--emerald);
+      line-height: 1.1;
+    }
+    .match-lbl { font-size: 10px; color: var(--text-muted); }
+
+    .match-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .hl-craft {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+    .hl-emblem {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--cat-emblem-bg);
+      border: 1px solid var(--violet);
+      color: var(--cat-emblem-tx);
+    }
+
+    /* Core Units Row */
+    .units-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+    .unit-pill {
+      position: relative;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--cost-1);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .unit-pill.cost-1 { border-color: var(--cost-1); }
+    .unit-pill.cost-2 { border-color: var(--cost-2); }
+    .unit-pill.cost-3 { border-color: var(--cost-3); }
+    .unit-pill.cost-4 { border-color: var(--cost-4); }
+    .unit-pill.cost-5 { border-color: var(--cost-5); }
+    .carry-star { color: var(--gold); font-size: 10px; }
+
+    /* Quick Stats & Source Availability */
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .stats-metrics {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .stat-chip strong { color: var(--gold-soft); }
+
+    .src-tags {
+      display: flex;
+      gap: 4px;
+    }
+    .src-tag {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+    }
+    .src-tag.acad { background: rgba(245, 185, 66, 0.16); color: var(--gold-soft); }
+    .src-tag.opgg { background: rgba(167, 139, 250, 0.16); color: var(--cat-emblem-tx); }
+
+    /* ==========================================================================
+       BOTTOM-SHEET MODAL (COMP DETAILS)
+    ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      background: #0e1529;
+      border-top: 2px solid var(--gold);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-body {
+      padding: 13px 15px 30px;
+      overflow-y: auto;
+    }
+
+    .detail-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 11px;
+    }
+    .detail-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 3-Platform Compare Grid */
+    .plat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .plat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .plat-name { font-size: 10px; font-weight: 800; color: var(--text-muted); }
+    .plat-val { font-size: 15px; font-weight: 900; color: var(--cyan); margin: 3px 0; }
+    .plat-sub { font-size: 10px; color: var(--text-secondary); line-height: 1.3; }
+    .plat-link {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* 2-1 / 3-2 / 4-2 Stage Advice */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .stage-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 7px 5px;
+      text-align: center;
+    }
+    .stage-lbl { font-size: 10px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+    .stage-desc { font-size: 10px; color: var(--text-secondary); margin-top: 4px; line-height: 1.3; }
+
+    /* Segmented Augment Tabs */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: rgba(6, 9, 19, 0.7);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 9px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .seg-btn.active[data-tier="prismatic"] { background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4); color: #fff; }
+    .seg-btn.active[data-tier="gold"]      { background: linear-gradient(135deg, #d97706, #facc15); color: #0b1020; }
+    .seg-btn.active[data-tier="silver"]    { background: linear-gradient(135deg, #64748b, #cbd5e1); color: #0b1020; }
+
+    .aug-item {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .aug-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Unit BIS Cards */
+    .unit-bis-block {
+      margin-bottom: 9px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .unit-bis-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .bis-cards { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .bis-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 11px;
+    }
+    .bis-card.craftable {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.16);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.22);
+    }
+
+    /* Tips Cards */
+    .tip-row {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 7px;
+      align-items: flex-start;
+    }
+    .tip-row:last-child { margin-bottom: 0; }
+    .tip-badge {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       TAB 2 (RECIPES), TAB 3 (UNLOCKS), TAB 4 (ROLL CALC)
+    ========================================================================== */
+    .recipe-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .recipe-row.craftable {
+      border-color: rgba(16, 185, 129, 0.6);
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    .unlock-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+
+    .cost-pill {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #0b1020;
+    }
+    .cost-bg-1 { background: var(--cost-1); }
+    .cost-bg-2 { background: var(--cost-2); }
+    .cost-bg-3 { background: var(--cost-3); color: #fff; }
+    .cost-bg-4 { background: var(--cost-4); color: #fff; }
+    .cost-bg-5 { background: var(--cost-5); }
+
+    /* Roll Calculator */
+    .calc-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .calc-cost-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .calc-opt-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .calc-opt-btn.active {
+      background: rgba(245, 185, 66, 0.22);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      margin-bottom: 12px;
+      height: 6px;
+    }
+
+    .prob-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .prob-box {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 11px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .prob-num { font-size: 19px; font-weight: 900; color: var(--cyan); }
+    .prob-lbl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+    .odds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      text-align: center;
+    }
+    .odds-table th, .odds-table td {
+      padding: 6px 3px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .odds-table th { color: var(--gold-soft); font-weight: 800; }
+    .odds-table tr.active-row {
+      background: rgba(245, 185, 66, 0.18);
+      font-weight: 800;
+      color: var(--gold-soft);
+    }
+
+    /* ==========================================================================
+       FIXED BOTTOM NAVIGATION & TOAST
+    ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: var(--nav-height);
+      background: rgba(11, 16, 32, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--gold-soft); }
+    .nav-icon { font-size: 19px; line-height: 1; }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: #1b2542;
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- STICKY TOP STATUS BAR -->
+    <header class="top-header">
+      <div class="header-row-1">
+        <div class="brand">
+          <div class="brand-badge" id="setBadge">S19</div>
+          <div style="min-width:0;">
+            <div class="brand-title">
+              <span id="patchLabel">Set 19 · Patch 19.1c</span>
+              <span class="mode-pill preview" id="modePill">預覽資料</span>
+            </div>
+            <div class="brand-sub" id="timeStatusText">更新時間：--/-- --:-- · 下次同步 08:00:00</div>
+          </div>
+        </div>
+        <button class="refresh-btn" id="refreshBtn" onclick="loadMetaData(true)">
+          <span class="spin-icon">⟳</span><span>更新</span>
+        </button>
+      </div>
+      <div class="header-row-2">
+        <div class="source-dots">
+          <span class="src-dot-item"><span class="dot" id="dot-metatft"></span>MetaTFT</span>
+          <span class="src-dot-item"><span class="dot" id="dot-tftacademy"></span>TFT Academy</span>
+          <span class="src-dot-item"><span class="dot" id="dot-opgg"></span>OP.GG</span>
+        </div>
+        <span id="totalBoardsText">樣本數：—</span>
+      </div>
+    </header>
+
+    <!-- STANDALONE PREVIEW BANNER -->
+    <div class="preview-banner" id="previewBanner">
+      目前顯示內建預覽資料 · 上傳至 GitHub Pages 並執行 Actions 後將自動切換即時數據
+    </div>
+
+    <div class="toast" id="toast">訊息</div>
+
+    <!-- ========================================================================
+         TAB 1: 陣容推薦
+    ======================================================================== -->
+    <main id="tab-comps" class="tab-view active">
+      <!-- Component Picker -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">⚔️ 我的散件 <span id="compCountLabel" style="color:var(--cyan);">(0)</span></div>
+          <button class="btn-mini" onclick="clearComponents()">清空</button>
+        </div>
+        <div class="comp-grid" id="componentGrid"></div>
+        <div class="craftable-strip" id="craftableStrip" style="display:none;">
+          <div class="craftable-label">✨ 目前散件可立即合成：</div>
+          <div class="chip-wrap" id="craftableChips"></div>
+        </div>
+      </section>
+
+      <!-- Expandable & Searchable Emblem Picker -->
+      <section class="card">
+        <div class="card-header" style="margin-bottom:0;">
+          <div class="card-title">🟣 轉職紋章 <span id="emblemCountLabel" style="color:var(--violet);">(0)</span></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-mini" id="clearEmblemBtn" style="display:none;" onclick="clearEmblems()">清空</button>
+            <button class="btn-mini" id="toggleEmblemBtn" onclick="toggleEmblemPanel()">展開選擇 ▾</button>
+          </div>
+        </div>
+        <div id="selectedEmblemPreview" class="chip-wrap" style="margin-top:8px;display:none;"></div>
+        <div id="emblemPanel" style="display:none;margin-top:9px;">
+          <input type="text" class="search-input" id="emblemSearch" placeholder="搜尋轉職名稱或羈絆（例如：衝撞、重裝）..." style="margin-bottom:8px;" />
+          <div class="chip-wrap" id="emblemGrid"></div>
+        </div>
+      </section>
+
+      <!-- TFT Academy Augment Priority Filter -->
+      <div style="font-size:11px;font-weight:800;color:var(--gold-soft);margin:0 0 6px 2px;">
+        🧭 TFT Academy 海克斯方向快篩：
+      </div>
+      <div class="scroll-row" id="dirFilterRow">
+        <button class="pill-btn active" data-dir="ALL">全部</button>
+        <button class="pill-btn" data-dir="econ">🪙 經濟優先</button>
+        <button class="pill-btn" data-dir="items">⚔️ 裝備優先</button>
+        <button class="pill-btn" data-dir="combat">🔥 戰力優先</button>
+        <button class="pill-btn" data-dir="emblem">🟣 轉職優先</button>
+      </div>
+
+      <!-- Sort Pills -->
+      <div class="scroll-row" id="sortRow">
+        <button class="pill-btn sort-btn active" data-sort="consensus">綜合推薦</button>
+        <button class="pill-btn sort-btn" data-sort="metatft">MetaTFT 均名</button>
+        <button class="pill-btn sort-btn" data-sort="opgg">OP.GG 吃分</button>
+        <button class="pill-btn sort-btn" data-sort="academy">TFT Academy 分級</button>
+        <button class="pill-btn sort-btn" data-sort="items">裝備契合度</button>
+      </div>
+
+      <!-- Ranked Comp List -->
+      <div id="compList"></div>
+    </main>
+
+    <!-- ========================================================================
+         TAB 2: 裝備配方
+    ======================================================================== -->
+    <main id="tab-recipes" class="tab-view">
+      <section class="card">
+        <input type="text" class="search-input" id="recipeSearch" placeholder="搜尋裝備名稱或效果..." style="margin-bottom:9px;" />
+        <div class="scroll-row" id="recipeFilterRow" style="margin-bottom:0;"></div>
+      </section>
+      <div id="recipeList"></div>
+    </main>
+
+    <!-- ========================================================================
+         TAB 3: 英雄解鎖
+    ======================================================================== -->
+    <main id="tab-unlocks" class="tab-view">
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🔓 Set 19 英雄解鎖條件圖鑑</div>
+          <span id="unlockCountBadge" style="font-size:11px;color:var(--cyan);font-weight:700;"></span>
+        </div>
+        <input type="text" class="search-input" id="unlockSearch" placeholder="搜尋英雄名稱或解鎖條件（例如：汎、Juggernaut）..." />
+      </section>
+      <div id="unlockList"></div>
+    </main>
+
+    <!-- ========================================================================
+         TAB 4: D牌計算
+    ======================================================================== -->
+    <main id="tab-calc" class="tab-view">
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🎲 D 牌機率計算機</div>
+        </div>
+
+        <div style="font-size:11px;color:var(--text-secondary);margin-bottom:5px;">選擇當前等級</div>
+        <div class="calc-btn-grid" id="calcLvlGrid"></div>
+
+        <div style="font-size:11px;color:var(--text-secondary);margin-bottom:5px;">選擇目標英雄費用</div>
+        <div class="calc-cost-grid" id="calcCostGrid"></div>
+
+        <div class="slider-row">
+          <span style="color:var(--text-secondary);">場上已被抽走 / 自己已持有張數</span>
+          <strong style="color:var(--gold-soft);" id="calcTakenVal">2 張</strong>
+        </div>
+        <input type="range" id="calcTakenSlider" min="0" max="25" value="2" />
+
+        <div class="slider-row">
+          <span style="color:var(--text-secondary);">預計投入 D 牌金幣</span>
+          <strong style="color:var(--cyan);" id="calcGoldVal">40 G (20次)</strong>
+        </div>
+        <input type="range" id="calcGoldSlider" min="0" max="100" step="2" value="40" />
+
+        <div class="prob-grid" id="probGrid"></div>
+        <div id="expectedGoldBox" style="text-align:center;font-size:12px;color:var(--gold-soft);font-weight:700;padding:7px;background:rgba(245,185,66,0.09);border-radius:9px;"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📊 官方商店各等級刷新機率</div>
+        </div>
+        <table class="odds-table" id="oddsTable"></table>
+      </section>
+    </main>
+
+    <!-- ========================================================================
+         COMP DETAIL BOTTOM-SHEET MODAL
+    ======================================================================== -->
+    <div class="modal-backdrop" id="compModal">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div id="modalHeaderContent"></div>
+          <button class="modal-close" onclick="closeCompModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- FIXED 4-TAB BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="comps" onclick="switchTab('comps')">
+        <span class="nav-icon">🏆</span><span>陣容推薦</span>
+      </button>
+      <button class="nav-btn" data-tab="recipes" onclick="switchTab('recipes')">
+        <span class="nav-icon">⚒️</span><span>裝備配方</span>
+      </button>
+      <button class="nav-btn" data-tab="unlocks" onclick="switchTab('unlocks')">
+        <span class="nav-icon">🔓</span><span>英雄解鎖</span>
+      </button>
+      <button class="nav-btn" data-tab="calc" onclick="switchTab('calc')">
+        <span class="nav-icon">🎲</span><span>D牌計算</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. CONSTANTS & FALLBACK SET 19 PATCH 19.1c DATA
+    ========================================================================== */
+    const CACHE_KEY = 'tft_meta_cache_v3';
+    const SYNC_INTERVAL_MS = 8 * 60 * 60 * 1000; // 8 hours
+
+    const CAT_META = {
+      econ:   { label: '經濟', icon: '🪙', cls: 'cat-econ' },
+      items:  { label: '裝備', icon: '⚔️', cls: 'cat-items' },
+      combat: { label: '戰力', icon: '🔥', cls: 'cat-combat' },
+      emblem: { label: '轉職', icon: '🟣', cls: 'cat-emblem' }
+    };
+
+    const TIER_WEIGHT = { 'S+': 5, 'S': 4, 'A': 3, 'B': 2, 'C': 1, 'X': 0.5 };
+
+    const SHOP_ODDS = {
+      3:  [75, 25, 0,  0,  0],
+      4:  [55, 30, 15, 0,  0],
+      5:  [45, 33, 20, 2,  0],
+      6:  [30, 40, 25, 5,  0],
+      7:  [19, 30, 40, 10, 1],
+      8:  [17, 24, 32, 24, 3],
+      9:  [15, 18, 25, 30, 12],
+      10: [5,  10, 20, 40, 25]
+    };
+    const POOL_SIZES = { 1: 29, 2: 22, 3: 18, 4: 10, 5: 9 };
+    const UNIQUE_CHAMPS = { 1: 13, 2: 13, 3: 13, 4: 12, 5: 8 };
+
+    // Realistic Set 19 Patch 19.1c fallback matching exact meta.json schema
+    const FALLBACK_META = {
+      updatedAt: '2026-12-12T16:40:00.000Z',
+      patch: '19.1c',
+      set: 'TFTSet19',
+      setNumber: 19,
+      totalBoards: 5065287,
+      sourceStatus: { metatft: true, tftacademy: true, opgg: true },
+      components: [
+        { id: 'DA_Component_BFSword',      name: '暴風大劍', en: 'B.F. Sword',      short: '大劍', icon: '⚔️' },
+        { id: 'DA_Component_RecurveBow',   name: '反曲弓',   en: 'Recurve Bow',     short: '反曲弓', icon: '🏹' },
+        { id: 'DA_Component_NeedlesslyLargeRod', name: '無用大棒', en: 'Needlessly Large Rod', short: '大棒', icon: '🪄' },
+        { id: 'DA_Component_TearOfTheGoddess', name: '女神之淚', en: 'Tear of the Goddess', short: '水滴', icon: '💧' },
+        { id: 'DA_Component_ChainVest',    name: '鎖子甲',   en: 'Chain Vest',      short: '鎖甲', icon: '🛡️' },
+        { id: 'DA_Component_NegatronCloak',name: '負極斗篷', en: 'Negatron Cloak',  short: '斗篷', icon: '🧥' },
+        { id: 'DA_Component_GiantsBelt',   name: '巨人腰帶', en: "Giant's Belt",    short: '腰帶', icon: '🎗️' },
+        { id: 'DA_Component_SparringGloves', name: '拳套',   en: 'Sparring Gloves', short: '拳套', icon: '🥊' },
+        { id: 'DA_Component_Spatula',      name: '金鍋鏟',   en: 'Spatula',         short: '鍋鏟', icon: '🍳' }
+      ],
+      emblems: [
+        { id: 'DA_Juggernaut19_Emblem', name: '重裝戰士紋章', traitApi: 'DA_Juggernaut19', traitName: '重裝戰士', craftable: true, recipe: ['DA_Component_Spatula', 'DA_Component_ChainVest'] },
+        { id: 'DA_Mosher19_Emblem',     name: '衝撞者紋章',   traitApi: 'DA_Mosher19',     traitName: '衝撞者',   craftable: true, recipe: ['DA_Component_Spatula', 'DA_Component_GiantsBelt'] },
+        { id: 'DA_Pentakill19_Emblem',  name: '殺五社紋章',   traitApi: 'DA_Pentakill19',  traitName: '殺五社',   craftable: true, recipe: ['DA_Component_Spatula', 'DA_Component_BFSword'] },
+        { id: 'DA_Jazz19_Emblem',       name: '爵士樂紋章',   traitApi: 'DA_Jazz19',       traitName: '爵士樂',   craftable: false, recipe: [] },
+        { id: 'DA_Virtuosos19_Emblem',  name: '古典樂紋章',   traitApi: 'DA_Virtuosos19',  traitName: '古典樂',   craftable: false, recipe: [] }
+      ],
+      recipes: [
+        { id: 'DA_InfinityEdge',     name: '無盡之刃',       en: 'Infinity Edge',     components: ['DA_Component_BFSword', 'DA_Component_SparringGloves'], desc: '技能可造成物理暴擊並提升暴擊傷害。' },
+        { id: 'DA_LastWhisper',      name: '最後耳語',       en: 'Last Whisper',      components: ['DA_Component_RecurveBow', 'DA_Component_SparringGloves'], desc: '物理傷害會削減目標物理防禦。' },
+        { id: 'DA_GuinsoosRageblade',name: '鬼索的狂暴之刃', en: "Guinsoo's Rageblade", components: ['DA_Component_RecurveBow', 'DA_Component_NeedlesslyLargeRod'], desc: '普攻無限疊加攻速。' },
+        { id: 'DA_SpearOfShojin',    name: '精進之矛',       en: 'Spear of Shojin',   components: ['DA_Component_BFSword', 'DA_Component_TearOfTheGoddess'], desc: '每次普攻額外回復魔力。' },
+        { id: 'DA_JeweledGauntlet',  name: '寶石手套',       en: 'Jeweled Gauntlet',  components: ['DA_Component_NeedlesslyLargeRod', 'DA_Component_SparringGloves'], desc: '技能可造成魔法暴擊。' },
+        { id: 'DA_NashorsTooth',     name: '納什之牙',       en: "Nashor's Tooth",    components: ['DA_Component_RecurveBow', 'DA_Component_GiantsBelt'], desc: '施放技能後獲得高額攻速加成。' },
+        { id: 'DA_GargoyleStoneplate', name: '石像鬼磐核',   en: 'Gargoyle Stoneplate', components: ['DA_Component_ChainVest', 'DA_Component_NegatronCloak'], desc: '每多一名敵軍鎖定自身即增加雙防。' },
+        { id: 'DA_WarmogsArmor',     name: '好戰者鎧甲',     en: "Warmog's Armor",    components: ['DA_Component_GiantsBelt', 'DA_Component_GiantsBelt'], desc: '提供大量最大生命值。' },
+        { id: 'DA_SpiritVisage',     name: '振奮盔甲',       en: 'Spirit Visage',     components: ['DA_Component_NegatronCloak', 'DA_Component_GiantsBelt'], desc: '持續回復已損失生命並獲得減傷。' },
+        { id: 'DA_Bloodthirster',    name: '嗜血者',         en: 'Bloodthirster',     components: ['DA_Component_BFSword', 'DA_Component_NegatronCloak'], desc: '提供全能吸血與低血量護盾。' },
+        { id: 'DA_TitansResolve',    name: '泰坦的決意',     en: "Titan's Resolve",   components: ['DA_Component_RecurveBow', 'DA_Component_ChainVest'], desc: '攻擊或受擊疊加雙攻，疊滿獲得雙防。' },
+        { id: 'DA_GiantSlayer',      name: '巨人殺手',       en: 'Giant Slayer',      components: ['DA_Component_BFSword', 'DA_Component_RecurveBow'], desc: '對高最大生命敵軍造成額外傷害。' },
+        { id: 'DA_RedBuff',          name: '紅霸符',         en: 'Red Buff',          components: ['DA_Component_RecurveBow', 'DA_Component_RecurveBow'], desc: '高額攻速並附加燃燒與重傷。' }
+      ],
+      unlocks: [
+        { unitApi: 'DA_Vayne19', unitName: '汎', cost: 4, condition: '5 unique Beach Pop or Juggernaut champions.' },
+        { unitApi: 'DA_Kayle19', unitName: '凱爾', cost: 4, condition: '4 unique Pentakill or Swiftstriker champions.' },
+        { unitApi: 'DA_Akali19', unitName: '阿卡莉', cost: 4, condition: '3 unique K/DA or Renegade champions.' },
+        { unitApi: 'DA_Yorick19', unitName: '約瑞科', cost: 5, condition: '9 unique star levels of Pentakill.' }
+      ],
+      comps: [
+        {
+          id: '430001',
+          name: '重裝 艾希',
+          enName: 'Juggernaut Ashe',
+          tier: 'S',
+          playstyle: '6等賭狗',
+          difficulty: 'Easy',
+          stats: { avgPlace: 4.13, top4Rate: 58.9, winRate: 9.3, pickRate: 0.21, games: 69972 },
+          sources: {
+            metatft: { avgPlace: 4.13, top4Rate: 58.9, winRate: 9.3, pickRate: 0.21, games: 69972 },
+            opgg: { name: 'Juggernaut Ashe', avgPlace: 4.13, top4Rate: 58.85, winRate: 9.71, pickRate: 0.20, games: 69972 },
+            tftacademy: { name: 'Ashe Lulu', tier: 'A', url: 'https://tftacademy.com/tierlist/comps/set-19-ashe-lulu', playstyle: 'REROLL 6' }
+          },
+          traits: [{ apiName: 'DA_Juggernaut19', name: '重裝戰士', count: 4 }],
+          units: [
+            { apiName: 'DA_Ashe19', name: '艾希', cost: 2, carry: true, items: ['DA_GuinsoosRageblade', 'DA_InfinityEdge', 'DA_LastWhisper'] },
+            { apiName: 'DA_Zac19', name: '札克', cost: 4, carry: false, items: ['DA_WarmogsArmor', 'DA_GargoyleStoneplate'] },
+            { apiName: 'DA_Yorick19', name: '約瑞科', cost: 5, carry: false, items: [] },
+            { apiName: 'DA_Annie19', name: '安妮', cost: 2, carry: false, items: [] },
+            { apiName: 'DA_Lulu19', name: '露璐', cost: 3, carry: false, items: ['DA_SpearOfShojin'] },
+            { apiName: 'DA_Taric19', name: '塔里克', cost: 3, carry: false, items: [] }
+          ],
+          coreItems: ['DA_GuinsoosRageblade', 'DA_InfinityEdge', 'DA_LastWhisper', 'DA_WarmogsArmor', 'DA_GargoyleStoneplate'],
+          emblemApis: ['DA_Juggernaut19_Emblem'],
+          augmentPriority: {
+            order: ['items', 'combat', 'econ'],
+            operators: ['>', '>'],
+            source: 'tftacademy',
+            reason: '艾希極度依賴羊刀與物理暴擊裝，裝備成型後搭配戰力海克斯即可穩定吃分。'
+          },
+          augments: {
+            prismatic: [{ apiName: 'DA_PandorasItemsIII', name: '潘朵拉的裝備 III', cat: 'items', desc: '回合開始時隨機化備戰區裝備，確保完美三神裝。' }],
+            gold: [{ apiName: 'DA_BigGrabBag', name: '裝備百寶袋', cat: 'items', desc: '獲得隨機散件與重鑄器。' }],
+            silver: [{ apiName: 'DA_HealingOrbs', name: '治療法球', cat: 'combat', desc: '敵軍陣亡時為附近友軍回復生命。' }]
+          },
+          tips: {
+            general: '6 等卡利息慢 D 三星艾希與前排，裝備優先做羊刀與石像鬼。',
+            stage2: '用重裝前排搭配艾希打工保血量。',
+            stage3: '3-2 上 6 等開始慢 D 追三星艾希。',
+            stage4: '三星後存錢拉 8 等補約瑞科與高費重裝。'
+          }
+        },
+        {
+          id: '430000',
+          name: '古典 瑟雷西',
+          enName: 'Classical Thresh',
+          tier: 'S',
+          playstyle: 'Fast 8',
+          difficulty: 'Easy',
+          stats: { avgPlace: 4.20, top4Rate: 55.4, winRate: 15.2, pickRate: 0.84, games: 529757 },
+          sources: {
+            metatft: { avgPlace: 4.20, top4Rate: 55.4, winRate: 15.2, pickRate: 0.84, games: 529757 },
+            opgg: { name: 'Classical Jhin', avgPlace: 4.18, top4Rate: 55.8, winRate: 14.9, pickRate: 0.78, games: 68400 },
+            tftacademy: { name: 'Jhin Flex', tier: 'A', url: 'https://tftacademy.com/tierlist/comps/set-19-jhin-flex', playstyle: '4-COST FAST 8' }
+          },
+          traits: [{ apiName: 'DA_Virtuosos19', name: '古典樂', count: 4 }],
+          units: [
+            { apiName: 'DA_Jhin19', name: '燼', cost: 4, carry: true, items: ['DA_InfinityEdge', 'DA_LastWhisper', 'DA_GiantSlayer'] },
+            { apiName: 'DA_Thresh19', name: '瑟雷西', cost: 4, carry: true, items: ['DA_GargoyleStoneplate', 'DA_SpiritVisage', 'DA_WarmogsArmor'] },
+            { apiName: 'DA_Mel19', name: '梅爾', cost: 5, carry: false, items: ['DA_SpearOfShojin'] },
+            { apiName: 'DA_Lucian19', name: '路西恩', cost: 5, carry: false, items: [] },
+            { apiName: 'DA_Vladimir19', name: '弗拉迪米爾', cost: 2, carry: false, items: [] },
+            { apiName: 'DA_Galio19', name: '加里歐', cost: 3, carry: false, items: [] }
+          ],
+          coreItems: ['DA_InfinityEdge', 'DA_LastWhisper', 'DA_GargoyleStoneplate', 'DA_SpiritVisage'],
+          emblemApis: ['DA_Virtuosos19_Emblem', 'DA_Mosher19_Emblem'],
+          augmentPriority: {
+            order: ['econ', 'items', 'combat'],
+            operators: ['>', '>'],
+            source: 'tftacademy',
+            reason: '標準 Fast 8 運營陣容，2-1 拿經濟海克斯確保 4-2 有充足金幣 D 出二星燼與瑟雷西。'
+          },
+          augments: {
+            prismatic: [{ apiName: 'DA_HedgeFund', name: '對沖基金', cat: 'econ', desc: '大幅提升最大利息上限，速衝 8/9 等。' }],
+            gold: [{ apiName: 'DA_AdvancedLoan', name: '進階貸款', cat: 'econ', desc: '立即獲得大量金錢加速拉人口。' }],
+            silver: [{ apiName: 'DA_ComponentBuffet', name: '組件自助餐', cat: 'items', desc: '穩定拿到大劍與拳套合成無盡。' }]
+          },
+          tips: {
+            general: '靈活運用古典與爵士前排，4-2 升 8 等找齊雙四費鎖血，後期上 9 補五費上限。',
+            stage2: '前期用低費物理射手帶燼裝備打連勝。',
+            stage3: '維持 50 金幣吃滿利息，3-5 或 4-1 準備上 8。',
+            stage4: '4-2 大 D 找二星燼與瑟雷西穩住血量。'
+          }
+        },
+        {
+          id: '430005',
+          name: '重裝 汎葛雷夫',
+          enName: 'Juggernaut Vayne',
+          tier: 'A',
+          playstyle: 'Fast 8',
+          difficulty: 'Medium',
+          stats: { avgPlace: 4.34, top4Rate: 54.7, winRate: 9.6, pickRate: 0.54, games: 68210 },
+          sources: {
+            metatft: { avgPlace: 4.34, top4Rate: 54.7, winRate: 9.6, pickRate: 0.54, games: 68210 },
+            opgg: null,
+            tftacademy: { name: 'Vayne Graves', tier: 'A', url: 'https://tftacademy.com/tierlist/comps/set-19-vayne-graves', playstyle: '4-COST FAST 8 (MEDIUM)' }
+          },
+          traits: [{ apiName: 'DA_Juggernaut19', name: '重裝戰士', count: 4 }],
+          units: [
+            { apiName: 'DA_Vayne19', name: '汎', cost: 4, carry: true, items: ['DA_GuinsoosRageblade', 'DA_RedBuff', 'DA_GiantSlayer'] },
+            { apiName: 'DA_Graves19', name: '葛雷夫', cost: 4, carry: true, items: ['DA_Bloodthirster', 'DA_TitansResolve'] },
+            { apiName: 'DA_Yorick19', name: '約瑞科', cost: 5, carry: false, items: ['DA_WarmogsArmor'] },
+            { apiName: 'DA_Pyke19', name: '派克', cost: 4, carry: false, items: [] },
+            { apiName: 'DA_Zac19', name: '札克', cost: 4, carry: false, items: [] }
+          ],
+          coreItems: ['DA_GuinsoosRageblade', 'DA_RedBuff', 'DA_Bloodthirster', 'DA_TitansResolve'],
+          emblemApis: ['DA_Juggernaut19_Emblem', 'DA_Pentakill19_Emblem'],
+          augmentPriority: {
+            order: ['econ', 'items', 'combat'],
+            operators: ['>', '>'],
+            source: 'tftacademy',
+            reason: '裝備非常靈活可直接合裝打連勝；陣容上限偏中期壓制，若經濟較差可補經濟海克斯上 8/9 解鎖派克。'
+          },
+          augments: {
+            prismatic: [{ apiName: 'DA_ExpectedUnexpectedness', name: '意料之外的驚喜', cat: 'econ', desc: '擲骰獲得大量經濟與戰利品。' }],
+            gold: [{ apiName: 'DA_DeathByAThousandCuts', name: '千刀萬剮', cat: 'items', desc: '達成攻擊次數後獲得成裝鐵砧與金幣。' }],
+            silver: [{ apiName: 'DA_SilverSpoon', name: '銀湯匙', cat: 'econ', desc: '獲得額外經驗值提早上 7 解鎖汎。' }]
+          },
+          tips: {
+            general: '裝備非常靈活，前期直接合通用物理與坦裝打 Stage 3 + 4 連勝保分。',
+            stage2: '用吶兒搭配重裝戰士開局，直接合成物理裝與肉裝打連勝。',
+            stage3: '多留重裝戰士或殺五社，領先時可提早上 7 解鎖汎。',
+            stage4: '升 8 D 出二星汎與 4 奇襲射手，多餘物理裝給派克。'
+          }
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       2. APPLICATION STATE
+    ========================================================================== */
+    const state = {
+      meta: null,
+      isLive: false,
+      lastFetchTs: Date.now(),
+      ownedComponents: {}, // { compId: count }
+      ownedEmblems: new Set(),
+      emblemPanelOpen: false,
+      emblemSearch: '',
+      dirFilter: 'ALL',
+      sortBy: 'consensus',
+      recipeSearch: '',
+      recipeCompFilter: 'ALL',
+      unlockSearch: '',
+      calcLvl: 8,
+      calcCost: 4,
+      calcTaken: 2,
+      calcGold: 40,
+      modalCompId: null,
+      modalAugTier: 'prismatic'
+    };
+
+    let compMap = {};
+    let recipeMap = {};
+    let emblemMap = {};
+
+    function rebuildIndexes() {
+      const m = state.meta || FALLBACK_META;
+      compMap = Object.fromEntries((m.components || []).map(c => [c.id, c]));
+      recipeMap = Object.fromEntries((m.recipes || []).map(r => [r.id, r]));
+      emblemMap = Object.fromEntries((m.emblems || []).map(e => [e.id, e]));
+    }
+
+    /* ==========================================================================
+       3. DATA LOADING, LOCALSTORAGE CACHE & ANTI-CACHE FETCH
+    ========================================================================== */
+    function loadCachedMeta() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.data && Array.isArray(parsed.data.comps) && parsed.data.comps.length > 0) {
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function loadMetaData(forceRefresh = false) {
+      const btn = document.getElementById('refreshBtn');
+      btn.classList.add('spinning');
+
+      const cached = loadCachedMeta();
+      const now = Date.now();
+
+      // Instant render from localStorage if available
+      if (cached && !state.meta) {
+        state.meta = cached.data;
+        state.isLive = true;
+        state.lastFetchTs = cached.fetchedAt || now;
+        rebuildIndexes();
+        renderAll();
+      }
+
+      // Skip network if fresh (< 8 hours) and not forced
+      if (!forceRefresh && cached && (now - (cached.fetchedAt || 0)) < SYNC_INTERVAL_MS) {
+        btn.classList.remove('spinning');
+        return;
+      }
+
+      try {
+        const res = await fetch(`./data/meta.json?t=${now}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (!json || !Array.isArray(json.comps) || json.comps.length === 0) {
+          throw new Error('Empty comps');
+        }
+        state.meta = json;
+        state.isLive = true;
+        state.lastFetchTs = now;
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ fetchedAt: now, data: json }));
+        } catch (e) {}
+        rebuildIndexes();
+        renderAll();
+        if (forceRefresh) showToast('已同步最新即時數據！');
+      } catch (err) {
+        if (!state.meta) {
+          state.meta = FALLBACK_META;
+          state.isLive = false;
+          state.lastFetchTs = now;
+          rebuildIndexes();
+          renderAll();
+        }
+        if (forceRefresh) {
+          showToast(state.isLive ? '暫時無法連線，保留最新快取資料' : '目前為單機預覽模式，使用內建資料');
+        }
+      } finally {
+        btn.classList.remove('spinning');
+      }
+    }
+
+    /* ==========================================================================
+       4. HEADER & TIME HELPERS (TAIPEI TIME + 8H COUNTDOWN)
+    ========================================================================== */
+    function formatTaipeiTime(isoStr) {
+      if (!isoStr) return '--/-- --:--';
+      try {
+        const d = new Date(isoStr);
+        if (isNaN(d.getTime())) return '--/-- --:--';
+        return new Intl.DateTimeFormat('zh-TW', {
+          timeZone: 'Asia/Taipei',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).format(d);
+      } catch (e) {
+        return '--/-- --:--';
+      }
+    }
+
+    function updateHeaderStatus() {
+      const m = state.meta || FALLBACK_META;
+      document.getElementById('setBadge').textContent = `S${m.setNumber || 19}`;
+      document.getElementById('patchLabel').textContent = `Set ${m.setNumber || 19} · Patch ${m.patch || '19.1c'}`;
+
+      const pill = document.getElementById('modePill');
+      const banner = document.getElementById('previewBanner');
+      if (state.isLive) {
+        pill.textContent = '即時數據';
+        pill.className = 'mode-pill live';
+        banner.classList.remove('show');
+      } else {
+        pill.textContent = '預覽資料';
+        pill.className = 'mode-pill preview';
+        banner.classList.add('show');
+      }
+
+      const ss = m.sourceStatus || {};
+      document.getElementById('dot-metatft').classList.toggle('on', !!ss.metatft);
+      document.getElementById('dot-tftacademy').classList.toggle('on', !!ss.tftacademy);
+      document.getElementById('dot-opgg').classList.toggle('on', !!ss.opgg);
+
+      const boards = m.totalBoards ? Number(m.totalBoards).toLocaleString() : '—';
+      document.getElementById('totalBoardsText').textContent = `分析場次：${boards}`;
+      updateCountdown();
+    }
+
+    function updateCountdown() {
+      const m = state.meta || FALLBACK_META;
+      const updatedMs = m.updatedAt ? new Date(m.updatedAt).getTime() : state.lastFetchTs;
+      const baseMs = isNaN(updatedMs) ? state.lastFetchTs : updatedMs;
+      const nextSyncMs = baseMs + SYNC_INTERVAL_MS;
+      const diff = Math.max(0, nextSyncMs - Date.now());
+      const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+      const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      document.getElementById('timeStatusText').textContent =
+        `更新 ${formatTaipeiTime(m.updatedAt)} · 下次同步 ${h}:${mins}:${s}`;
+    }
+
+    /* ==========================================================================
+       5. CRAFTING & MATCH SCORING ENGINE
+    ========================================================================== */
+    function canCraftItem(recipeComps, pool) {
+      if (!Array.isArray(recipeComps) || recipeComps.length !== 2) return false;
+      const [a, b] = recipeComps;
+      if (a === b) return (pool[a] || 0) >= 2;
+      return (pool[a] || 0) >= 1 && (pool[b] || 0) >= 1;
+    }
+
+    function getAllCraftableRecipes() {
+      const recipes = (state.meta && state.meta.recipes) || [];
+      return recipes.filter(r => canCraftItem(r.components, state.ownedComponents));
+    }
+
+    function evaluateComp(comp) {
+      const pool = { ...state.ownedComponents };
+      const totalOwned = Object.values(pool).reduce((acc, n) => acc + n, 0);
+
+      // Collect core BIS items (deduplicated priority list)
+      const bisIds = Array.isArray(comp.coreItems) && comp.coreItems.length
+        ? comp.coreItems
+        : (comp.units || []).flatMap(u => u.items || []);
+
+      const craftableBis = [];
+      for (const itemId of bisIds) {
+        const rec = recipeMap[itemId];
+        if (rec && canCraftItem(rec.components, pool)) {
+          pool[rec.components[0]] -= 1;
+          pool[rec.components[1]] -= 1;
+          craftableBis.push(rec.name);
+        }
+      }
+
+      const compEmblems = Array.isArray(comp.emblemApis) ? comp.emblemApis : [];
+      const matchedEmblems = compEmblems.filter(id => state.ownedEmblems.has(id));
+
+      const avgPlace = Number(comp.stats?.avgPlace ?? comp.sources?.metatft?.avgPlace ?? 4.5);
+      const acadTier = comp.sources?.tftacademy?.tier || comp.tier || 'B';
+      const tierBonus = (TIER_WEIGHT[acadTier] || 2) * 4;
+      const basePower = Math.max(40, (5.2 - avgPlace) * 55 + tierBonus);
+
+      const itemScore = craftableBis.length * 22;
+      const emblemScore = matchedEmblems.length * 34;
+      const hasInput = totalOwned > 0 || state.ownedEmblems.size > 0;
+
+      const matchScore = hasInput
+        ? Math.min(99, Math.round(basePower * 0.45 + itemScore + emblemScore))
+        : Math.min(99, Math.round(basePower));
+
+      return {
+        comp,
+        matchScore,
+        craftableBis,
+        matchedEmblems,
+        itemFit: craftableBis.length * 100 + matchedEmblems.length * 150
+      };
+    }
+
+    function renderPriorityStrip(ap, large = false) {
+      if (!ap || !Array.isArray(ap.order) || ap.order.length === 0) {
+        return '<span style="font-size:11px;color:var(--text-muted);">暫無方向資料</span>';
+      }
+      const ops = Array.isArray(ap.operators) ? ap.operators : [];
+      return ap.order.map((cat, idx) => {
+        const meta = CAT_META[cat] || { label: cat, icon: '✦', cls: 'cat-econ' };
+        const tag = `<span class="cat-tag ${meta.cls} ${large ? 'lg' : ''}">${meta.icon} ${meta.label}</span>`;
+        const op = idx < ap.order.length - 1 ? `<span class="prio-op">${ops[idx] || '>'}</span>` : '';
+        return tag + op;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       6. TAB 1 RENDERING (COMPONENTS, EMBLEMS, COMP CARDS)
+    ========================================================================== */
+    function renderComponentPicker() {
+      const comps = (state.meta && state.meta.components) || [];
+      const total = Object.values(state.ownedComponents).reduce((s, v) => s + v, 0);
+      document.getElementById('compCountLabel').textContent = `(${total})`;
+
+      document.getElementById('componentGrid').innerHTML = comps.map(c => {
+        const qty = state.ownedComponents[c.id] || 0;
+        return `
+          <div class="comp-tile ${qty > 0 ? 'selected' : ''}" onclick="addComponent('${c.id}')">
+            ${qty > 0 ? `<button class="minus-badge" onclick="event.stopPropagation(); removeComponent('${c.id}')">−</button>` : ''}
+            ${qty > 0 ? `<span class="qty-badge">${qty}</span>` : ''}
+            <span class="comp-icon">${c.icon || '◆'}</span>
+            <span class="comp-label">${c.short || c.name}</span>
+          </div>
+        `;
+      }).join('');
+
+      const craftable = getAllCraftableRecipes();
+      const strip = document.getElementById('craftableStrip');
+      if (craftable.length > 0) {
+        strip.style.display = 'block';
+        document.getElementById('craftableChips').innerHTML = craftable
+          .map(r => `<span class="craft-chip">✓ ${r.name}</span>`)
+          .join('');
+      } else {
+        strip.style.display = 'none';
+      }
+    }
+
+    function renderEmblemPicker() {
+      const emblems = (state.meta && state.meta.emblems) || [];
+      const count = state.ownedEmblems.size;
+      document.getElementById('emblemCountLabel').textContent = `(${count})`;
+      document.getElementById('clearEmblemBtn').style.display = count > 0 ? 'inline-block' : 'none';
+      document.getElementById('toggleEmblemBtn').textContent = state.emblemPanelOpen ? '收合 ▴' : '展開選擇 ▾';
+      document.getElementById('emblemPanel').style.display = state.emblemPanelOpen ? 'block' : 'none';
+
+      // Preview selected emblems when collapsed
+      const preview = document.getElementById('selectedEmblemPreview');
+      if (count > 0 && !state.emblemPanelOpen) {
+        preview.style.display = 'flex';
+        preview.innerHTML = Array.from(state.ownedEmblems).map(id => {
+          const e = emblemMap[id];
+          return `<span class="emblem-chip selected" onclick="toggleEmblem('${id}')">✦ ${e ? e.name : id} ✕</span>`;
+        }).join('');
+      } else {
+        preview.style.display = 'none';
+      }
+
+      const q = state.emblemSearch.trim().toLowerCase();
+      const filtered = emblems.filter(e =>
+        !q || (e.name || '').toLowerCase().includes(q) || (e.traitName || '').toLowerCase().includes(q)
+      );
+
+      document.getElementById('emblemGrid').innerHTML = filtered.length
+        ? filtered.map(e => {
+            const active = state.ownedEmblems.has(e.id);
+            return `<button class="emblem-chip ${active ? 'selected' : ''}" onclick="toggleEmblem('${e.id}')">${active ? '✦ ' : ''}${e.name}</button>`;
+          }).join('')
+        : '<span style="font-size:12px;color:var(--text-muted);">找不到符合的轉職紋章</span>';
+    }
+
+    function renderCompList() {
+      const comps = (state.meta && state.meta.comps) || [];
+      const container = document.getElementById('compList');
+
+      // Filter by TFT Academy Augment Priority
+      const filtered = comps.filter(c => {
+        if (state.dirFilter === 'ALL') return true;
+        const ap = c.augmentPriority;
+        if (!ap || !Array.isArray(ap.order) || ap.order.length === 0) return false;
+        if (ap.order[0] === state.dirFilter) return true;
+        if (ap.operators && ap.operators[0] === '=' && ap.order[1] === state.dirFilter) return true;
+        return false;
+      });
+
+      const evaluated = filtered.map(evaluateComp);
+
+      // Sort
+      evaluated.sort((a, b) => {
+        if (state.sortBy === 'metatft') {
+          const av = a.comp.sources?.metatft?.avgPlace ?? a.comp.stats?.avgPlace ?? 9;
+          const bv = b.comp.sources?.metatft?.avgPlace ?? b.comp.stats?.avgPlace ?? 9;
+          return av - bv;
+        }
+        if (state.sortBy === 'opgg') {
+          const av = a.comp.sources?.opgg?.top4Rate ?? -1;
+          const bv = b.comp.sources?.opgg?.top4Rate ?? -1;
+          return bv - av;
+        }
+        if (state.sortBy === 'academy') {
+          const av = TIER_WEIGHT[a.comp.sources?.tftacademy?.tier] || 0;
+          const bv = TIER_WEIGHT[b.comp.sources?.tftacademy?.tier] || 0;
+          if (bv !== av) return bv - av;
+          return (a.comp.stats?.avgPlace ?? 9) - (b.comp.stats?.avgPlace ?? 9);
+        }
+        if (state.sortBy === 'items') {
+          if (b.itemFit !== a.itemFit) return b.itemFit - a.itemFit;
+          return b.matchScore - a.matchScore;
+        }
+        return b.matchScore - a.matchScore;
+      });
+
+      if (evaluated.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-secondary);font-size:13px;">此篩選條件目前沒有符合的陣容，請切換「全部」方向。</div>`;
+        return;
+      }
+
+      container.innerHTML = evaluated.map((ev, idx) => {
+        const c = ev.comp;
+        const st = c.stats || {};
+        const tierKey = (c.tier || 'B').replace('+', '');
+        const hasMatch = ev.craftableBis.length > 0 || ev.matchedEmblems.length > 0;
+
+        const unitsHtml = (c.units || []).slice(0, 8).map(u => `
+          <span class="unit-pill cost-${u.cost || 1}">
+            ${u.carry ? '<span class="carry-star">★</span>' : ''}${u.name || u.apiName}
+          </span>
+        `).join('');
+
+        return `
+          <article class="comp-card ${idx < 2 && hasMatch ? 'hot-match' : ''}" onclick="openCompModal('${c.id}')">
+            <div class="comp-top">
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="tier-badge tier-${tierKey}">${c.tier || 'B'}</span>
+                  <span class="comp-title">${c.name || c.enName || '未命名陣容'}</span>
+                  ${c.playstyle ? `<span class="style-badge">${c.playstyle}</span>` : ''}
+                </div>
+              </div>
+              <div class="match-box">
+                <div class="match-score">${ev.matchScore}%</div>
+                <div class="match-lbl">推薦度</div>
+              </div>
+            </div>
+
+            <div class="prio-strip">
+              <span class="prio-prefix">海克斯方向：</span>
+              ${renderPriorityStrip(c.augmentPriority, false)}
+            </div>
+
+            ${hasMatch ? `
+              <div class="match-highlights">
+                ${ev.craftableBis.length > 0 ? `<span class="hl-craft">🔥 立即可合 ${ev.craftableBis.length} 件核心裝</span>` : ''}
+                ${ev.matchedEmblems.map(id => `<span class="hl-emblem">🟣 ${emblemMap[id]?.name || '轉職'}契合</span>`).join('')}
+              </div>
+            ` : ''}
+
+            <div class="units-row">${unitsHtml}</div>
+
+            <div class="stats-bar">
+              <div class="stats-metrics">
+                <span class="stat-chip">均名 <strong>${st.avgPlace != null ? Number(st.avgPlace).toFixed(2) : '—'}</strong></span>
+                <span class="stat-chip">前四 <strong>${st.top4Rate != null ? Number(st.top4Rate).toFixed(1) + '%' : '—'}</strong></span>
+                <span class="stat-chip">吃雞 <strong>${st.winRate != null ? Number(st.winRate).toFixed(1) + '%' : '—'}</strong></span>
+                <span class="stat-chip">登場 <strong>${st.pickRate != null ? Number(st.pickRate).toFixed(2) : '—'}</strong></span>
+              </div>
+              <div class="src-tags">
+                ${c.sources?.metatft ? '<span class="src-tag">MetaTFT</span>' : ''}
+                ${c.sources?.tftacademy ? '<span class="src-tag acad">Academy</span>' : ''}
+                ${c.sources?.opgg ? '<span class="src-tag opgg">OP.GG</span>' : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       7. COMP DETAIL BOTTOM-SHEET MODAL
+    ========================================================================== */
+    function openCompModal(compId) {
+      const comp = ((state.meta && state.meta.comps) || []).find(c => String(c.id) === String(compId));
+      if (!comp) return;
+      state.modalCompId = comp.id;
+      state.modalAugTier = 'prismatic';
+
+      const tierKey = (comp.tier || 'B').replace('+', '');
+      document.getElementById('modalHeaderContent').innerHTML = `
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="tier-badge tier-${tierKey}">${comp.tier || 'B'}</span>
+          <span style="font-size:16px;font-weight:800;">${comp.name || comp.enName}</span>
+          ${comp.playstyle ? `<span class="style-badge">${comp.playstyle}</span>` : ''}
+        </div>
+        <div style="font-size:11px;color:var(--text-secondary);margin-top:3px;">
+          ${(comp.traits || []).map(t => `${t.count} ${t.name}`).join(' · ') || (comp.enName || '')}
+        </div>
+      `;
+
+      const mt = comp.sources?.metatft || null;
+      const op = comp.sources?.opgg || null;
+      const ac = comp.sources?.tftacademy || null;
+
+      // Stage 2-1 / 3-2 / 4-2 derived cleanly from priority order
+      const order = comp.augmentPriority?.order || ['econ', 'items', 'combat'];
+      const stageCats = [
+        { st: '2-1 階段', cat: order[0] || 'econ',   hint: order[0] === 'econ' ? '優先拉高經濟/節奏' : order[0] === 'items' ? '鎖定主C核心散件' : '直接拿戰力保連勝' },
+        { st: '3-2 階段', cat: order[1] || 'items',  hint: order[1] === 'items' ? '補齊主C或主坦神裝' : order[1] === 'combat' ? '強化中期團戰強度' : '補經濟確保8等啟動' },
+        { st: '4-2 階段', cat: order[2] || 'combat', hint: order[2] === 'combat' ? '全隊戰力收尾吃雞' : '依當下缺口彈性補強' }
+      ];
+
+      // Units with BIS items
+      const unitsWithItems = (comp.units || []).filter(u => (u.items && u.items.length > 0) || u.carry);
+      const bisHtml = unitsWithItems.map(u => `
+        <div class="unit-bis-block">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="unit-pill cost-${u.cost || 1}">${u.carry ? '<span class="carry-star">★</span>' : ''}${u.name}</span>
+            <span style="font-size:11px;color:var(--text-muted);">${u.carry ? '核心主C / 關鍵卡' : '前排 / 功能卡'}</span>
+          </div>
+          <div class="bis-cards">
+            ${(u.items || []).map(itemId => {
+              const rec = recipeMap[itemId];
+              const craftable = rec ? canCraftItem(rec.components, state.ownedComponents) : false;
+              const formula = rec && Array.isArray(rec.components) && rec.components.length === 2
+                ? `${compMap[rec.components[0]]?.icon || ''}${compMap[rec.components[0]]?.short || ''} + ${compMap[rec.components[1]]?.icon || ''}${compMap[rec.components[1]]?.short || ''}`
+                : '特殊 / 紋章裝備';
+              return `
+                <div class="bis-card ${craftable ? 'craftable' : ''}">
+                  <div style="font-weight:800;color:${craftable ? '#6ee7b7' : '#f1f5f9'};">
+                    ${craftable ? '✓ 可合成 · ' : ''}${rec ? rec.name : itemId}
+                  </div>
+                  <div style="font-size:10px;color:var(--text-secondary);margin-top:2px;">${formula}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const tips = comp.tips || {};
+      const hasTips = tips.general || tips.stage2 || tips.stage3 || tips.stage4;
+
+      document.getElementById('modalBody').innerHTML = `
+        <!-- 3-Platform Comparison -->
+        <div class="detail-box">
+          <div class="detail-title">📊 三平台即時數據對比</div>
+          <div class="plat-grid">
+            <div class="plat-card">
+              <div class="plat-name">MetaTFT</div>
+              <div class="plat-val">${mt && mt.avgPlace != null ? Number(mt.avgPlace).toFixed(2) : '—'}</div>
+              <div class="plat-sub">
+                ${mt ? `前四 ${Number(mt.top4Rate || 0).toFixed(1)}%<br/>吃雞 ${Number(mt.winRate || 0).toFixed(1)}%` : '暫無對應'}
+              </div>
+            </div>
+            <div class="plat-card">
+              <div class="plat-name">OP.GG</div>
+              <div class="plat-val">${op && op.avgPlace != null ? Number(op.avgPlace).toFixed(2) : '—'}</div>
+              <div class="plat-sub">
+                ${op ? `前四 ${Number(op.top4Rate || 0).toFixed(1)}%<br/>吃雞 ${Number(op.winRate || 0).toFixed(1)}%` : '暫無對應'}
+              </div>
+            </div>
+            <div class="plat-card">
+              <div class="plat-name">TFT Academy</div>
+              <div class="plat-val" style="color:var(--gold);">${ac ? (ac.tier || '—') : '—'}</div>
+              <div class="plat-sub">
+                ${ac ? `${ac.playstyle || ac.name || ''}` : '暫無對應'}
+              </div>
+              ${ac && ac.url ? `<a class="plat-link" href="${ac.url}" target="_blank" rel="noopener">查看原文攻略 ↗</a>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <!-- TFT Academy Augment Priority Guide -->
+        <div class="detail-box" style="border-color:var(--border-gold);background:rgba(245,185,66,0.05);">
+          <div class="detail-title">🧭 TFT Academy 海克斯方向指南</div>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+            ${renderPriorityStrip(comp.augmentPriority, true)}
+          </div>
+          <p style="font-size:12px;color:var(--text-primary);line-height:1.5;">
+            ${comp.augmentPriority?.reason || '依目前對局節奏與散件契合度，照上方優先級選擇海克斯方向。'}
+          </p>
+          <div class="stage-grid">
+            ${stageCats.map(s => {
+              const cm = CAT_META[s.cat] || CAT_META.econ;
+              return `
+                <div class="stage-box">
+                  <div class="stage-lbl">${s.st}</div>
+                  <span class="cat-tag ${cm.cls}">${cm.icon} ${cm.label}</span>
+                  <div class="stage-desc">${s.hint}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Recommended Augments (Segmented Tabs) -->
+        <div class="detail-box">
+          <div class="detail-title">✨ 推薦海克斯清單</div>
+          <div class="seg-tabs" id="modalAugTabs">
+            <button class="seg-btn active" data-tier="prismatic" onclick="switchModalAugTier('prismatic')">稜彩</button>
+            <button class="seg-btn" data-tier="gold" onclick="switchModalAugTier('gold')">金色</button>
+            <button class="seg-btn" data-tier="silver" onclick="switchModalAugTier('silver')">銀色</button>
+          </div>
+          <div id="modalAugList"></div>
+        </div>
+
+        <!-- Core Units & Craftable BIS Status -->
+        <div class="detail-box">
+          <div class="detail-title">⚔️ 核心陣容與神裝合成狀態</div>
+          ${bisHtml || '<div style="font-size:12px;color:var(--text-muted);">暫無推薦裝備資料</div>'}
+        </div>
+
+        <!-- TFT Academy Practical Tips -->
+        ${hasTips ? `
+          <div class="detail-box">
+            <div class="detail-title">📘 實戰運營攻略</div>
+            ${tips.general ? `<div class="tip-row"><span class="tip-badge">總覽</span><span>${tips.general}</span></div>` : ''}
+            ${tips.stage2 ? `<div class="tip-row"><span class="tip-badge">Stage 2</span><span>${tips.stage2}</span></div>` : ''}
+            ${tips.stage3 ? `<div class="tip-row"><span class="tip-badge">Stage 3</span><span>${tips.stage3}</span></div>` : ''}
+            ${tips.stage4 ? `<div class="tip-row"><span class="tip-badge">Stage 4</span><span>${tips.stage4}</span></div>` : ''}
+          </div>
+        ` : ''}
+      `;
+
+      renderModalAugments();
+      document.getElementById('compModal').classList.add('open');
+    }
+
+    function switchModalAugTier(tier) {
+      state.modalAugTier = tier;
+      document.querySelectorAll('#modalAugTabs .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tier === tier);
+      });
+      renderModalAugments();
+    }
+
+    function renderModalAugments() {
+      const comp = ((state.meta && state.meta.comps) || []).find(c => String(c.id) === String(state.modalCompId));
+      const list = comp?.augments?.[state.modalAugTier] || [];
+      const container = document.getElementById('modalAugList');
+      if (!list.length) {
+        container.innerHTML = '<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:8px 0;">此階級暫無特定推薦海克斯，請依上方方向優先級挑選。</div>';
+        return;
+      }
+      container.innerHTML = list.map(a => {
+        const cm = CAT_META[a.cat] || { label: '通用', icon: '✦', cls: 'cat-econ' };
+        return `
+          <div class="aug-item">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+              <strong style="font-size:13px;color:var(--text-primary);">${a.name}</strong>
+              <span class="cat-tag ${cm.cls}" style="font-size:10px;padding:1px 6px;">${cm.icon} ${cm.label}</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-secondary);line-height:1.45;">${a.desc || ''}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function closeCompModal() {
+      document.getElementById('compModal').classList.remove('open');
+    }
+
+    /* ==========================================================================
+       8. TAB 2: ITEM RECIPES
+    ========================================================================== */
+    function renderRecipesTab() {
+      const comps = (state.meta && state.meta.components) || [];
+      document.getElementById('recipeFilterRow').innerHTML = `
+        <button class="pill-btn ${state.recipeCompFilter === 'ALL' ? 'active' : ''}" data-dir="ALL" onclick="setRecipeFilter('ALL')">全部散件</button>
+        ${comps.map(c => `
+          <button class="pill-btn ${state.recipeCompFilter === c.id ? 'active' : ''}" data-dir="ALL" onclick="setRecipeFilter('${c.id}')">
+            ${c.icon || ''} ${c.short || c.name}
+          </button>
+        `).join('')}
+      `;
+
+      const q = state.recipeSearch.trim().toLowerCase();
+      const recipes = ((state.meta && state.meta.recipes) || []).filter(r => {
+        if (state.recipeCompFilter !== 'ALL' && !(r.components || []).includes(state.recipeCompFilter)) return false;
+        if (q && !(r.name || '').toLowerCase().includes(q) && !(r.en || '').toLowerCase().includes(q) && !(r.desc || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('recipeList').innerHTML = recipes.length
+        ? recipes.map(r => {
+            const craftable = canCraftItem(r.components, state.ownedComponents);
+            const c1 = compMap[r.components?.[0]];
+            const c2 = compMap[r.components?.[1]];
+            return `
+              <div class="recipe-row ${craftable ? 'craftable' : ''}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                  <strong style="font-size:13px;color:${craftable ? '#6ee7b7' : 'var(--gold-soft)'};">
+                    ${craftable ? '✓ 可合成 · ' : ''}${r.name}
+                  </strong>
+                  <span style="font-size:11px;color:var(--text-primary);white-space:nowrap;">
+                    ${c1 ? `${c1.icon || ''}${c1.short || c1.name}` : '?'} + ${c2 ? `${c2.icon || ''}${c2.short || c2.name}` : '?'}
+                  </span>
+                </div>
+                <div style="font-size:11px;color:var(--text-secondary);">${r.desc || ''}</div>
+              </div>
+            `;
+          }).join('')
+        : '<div class="card" style="text-align:center;color:var(--text-muted);font-size:12px;">找不到符合的裝備配方</div>';
+    }
+
+    function setRecipeFilter(id) {
+      state.recipeCompFilter = id;
+      renderRecipesTab();
+    }
+
+    /* ==========================================================================
+       9. TAB 3: SET 19 HERO UNLOCKS
+    ========================================================================== */
+    function renderUnlocksTab() {
+      const all = (state.meta && state.meta.unlocks) || [];
+      const q = state.unlockSearch.trim().toLowerCase();
+      const filtered = all.filter(u =>
+        !q || (u.unitName || '').toLowerCase().includes(q) || (u.condition || '').toLowerCase().includes(q)
+      );
+      document.getElementById('unlockCountBadge').textContent = `共 ${filtered.length} 位`;
+
+      document.getElementById('unlockList').innerHTML = filtered.length
+        ? filtered.map(u => `
+            <div class="unlock-card">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+                <span class="cost-pill cost-bg-${u.cost || 1}">${u.cost || 1} 費</span>
+                <strong style="font-size:14px;color:var(--gold-soft);">${u.unitName || u.unitApi}</strong>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.45;">🔑 ${u.condition || '無特殊條件'}</div>
+            </div>
+          `).join('')
+        : '<div class="card" style="text-align:center;color:var(--text-muted);font-size:12px;">找不到符合的解鎖條件</div>';
+    }
+
+    /* ==========================================================================
+       10. TAB 4: ROLL ODDS CALCULATOR
+    ========================================================================== */
+    function renderCalcTab() {
+      document.getElementById('calcLvlGrid').innerHTML = [3, 4, 5, 6, 7, 8, 9, 10].map(l => `
+        <button class="calc-opt-btn ${state.calcLvl === l ? 'active' : ''}" onclick="setCalcLvl(${l})">Lv ${l}</button>
+      `).join('');
+
+      document.getElementById('calcCostGrid').innerHTML = [1, 2, 3, 4, 5].map(c => `
+        <button class="calc-opt-btn ${state.calcCost === c ? 'active' : ''}" onclick="setCalcCost(${c})">${c} 費</button>
+      `).join('');
+
+      const maxTaken = Math.max(0, POOL_SIZES[state.calcCost] - 1);
+      const takenSlider = document.getElementById('calcTakenSlider');
+      takenSlider.max = maxTaken;
+      if (state.calcTaken > maxTaken) state.calcTaken = maxTaken;
+      takenSlider.value = state.calcTaken;
+
+      document.getElementById('calcTakenVal').textContent = `${state.calcTaken} 張`;
+      document.getElementById('calcGoldVal').textContent = `${state.calcGold} G (${Math.floor(state.calcGold / 2)}次)`;
+
+      const tierProb = SHOP_ODDS[state.calcLvl][state.calcCost - 1] / 100;
+      const poolLeft = Math.max(0, POOL_SIZES[state.calcCost] - state.calcTaken);
+      const totalTierPool = Math.max(1, POOL_SIZES[state.calcCost] * UNIQUE_CHAMPS[state.calcCost] - state.calcTaken);
+      const pSlot = tierProb * (poolLeft / totalTierPool);
+      const nSlots = Math.floor(state.calcGold / 2) * 5;
+
+      function binom(n, k, p) {
+        if (k > n) return 0;
+        if (p <= 0) return k === 0 ? 1 : 0;
+        if (p >= 1) return k === n ? 1 : 0;
+        let coeff = 1;
+        for (let i = 1; i <= k; i++) coeff = (coeff * (n - i + 1)) / i;
+        return coeff * Math.pow(p, k) * Math.pow(1 - p, n - k);
+      }
+
+      const p0 = binom(nSlots, 0, pSlot);
+      const p1 = binom(nSlots, 1, pSlot);
+      const p2 = binom(nSlots, 2, pSlot);
+
+      const ge1 = Math.max(0, Math.min(100, (1 - p0) * 100));
+      const ge2 = Math.max(0, Math.min(100, (1 - p0 - p1) * 100));
+      const ge3 = Math.max(0, Math.min(100, (1 - p0 - p1 - p2) * 100));
+      const expGold = pSlot > 0 ? (2 / (5 * pSlot)).toFixed(1) : '∞';
+
+      document.getElementById('probGrid').innerHTML = `
+        <div class="prob-box"><div class="prob-num">${ge1.toFixed(1)}%</div><div class="prob-lbl">至少 1 張</div></div>
+        <div class="prob-box"><div class="prob-num">${ge2.toFixed(1)}%</div><div class="prob-lbl">至少 2 張</div></div>
+        <div class="prob-box"><div class="prob-num">${ge3.toFixed(1)}%</div><div class="prob-lbl">至少 3 張</div></div>
+      `;
+      document.getElementById('expectedGoldBox').textContent =
+        `每抽到 1 張目標卡期望花費：約 ${expGold} G（牌庫剩餘 ${poolLeft} 張）`;
+
+      let rows = '<tr><th>等級</th><th>1費</th><th>2費</th><th>3費</th><th>4費</th><th>5費</th></tr>';
+      for (let l = 3; l <= 10; l++) {
+        const o = SHOP_ODDS[l];
+        rows += `<tr class="${l === state.calcLvl ? 'active-row' : ''}"><td>Lv ${l}</td><td>${o[0]}%</td><td>${o[1]}%</td><td>${o[2]}%</td><td>${o[3]}%</td><td>${o[4]}%</td></tr>`;
+      }
+      document.getElementById('oddsTable').innerHTML = rows;
+    }
+
+    function setCalcLvl(l) { state.calcLvl = l; renderCalcTab(); }
+    function setCalcCost(c) { state.calcCost = c; renderCalcTab(); }
+
+    /* ==========================================================================
+       11. USER ACTIONS & NAVIGATION
+    ========================================================================== */
+    function addComponent(id) {
+      state.ownedComponents[id] = (state.ownedComponents[id] || 0) + 1;
+      renderComponentPicker();
+      renderCompList();
+    }
+
+    function removeComponent(id) {
+      if ((state.ownedComponents[id] || 0) > 1) state.ownedComponents[id] -= 1;
+      else delete state.ownedComponents[id];
+      renderComponentPicker();
+      renderCompList();
+    }
+
+    function clearComponents() {
+      state.ownedComponents = {};
+      renderComponentPicker();
+      renderCompList();
+    }
+
+    function toggleEmblemPanel() {
+      state.emblemPanelOpen = !state.emblemPanelOpen;
+      renderEmblemPicker();
+    }
+
+    function toggleEmblem(id) {
+      if (state.ownedEmblems.has(id)) state.ownedEmblems.delete(id);
+      else state.ownedEmblems.add(id);
+      renderEmblemPicker();
+      renderCompList();
+    }
+
+    function clearEmblems() {
+      state.ownedEmblems.clear();
+      renderEmblemPicker();
+      renderCompList();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.getElementById(`tab-${tab}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'recipes') renderRecipesTab();
+      if (tab === 'unlocks') renderUnlocksTab();
+      if (tab === 'calc') renderCalcTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    function renderAll() {
+      updateHeaderStatus();
+      renderComponentPicker();
+      renderEmblemPicker();
+      renderCompList();
+      renderRecipesTab();
+      renderUnlocksTab();
+      renderCalcTab();
+    }
+
+    /* ==========================================================================
+       12. EVENT LISTENERS & INIT
+    ========================================================================== */
+    document.getElementById('dirFilterRow').addEventListener('click', e => {
+      const btn = e.target.closest('.pill-btn');
+      if (!btn) return;
+      state.dirFilter = btn.dataset.dir;
+      document.querySelectorAll('#dirFilterRow .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCompList();
+    });
+
+    document.getElementById('sortRow').addEventListener('click', e => {
+      const btn = e.target.closest('.sort-btn');
+      if (!btn) return;
+      state.sortBy = btn.dataset.sort;
+      document.querySelectorAll('#sortRow .sort-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCompList();
+    });
+
+    document.getElementById('emblemSearch').addEventListener('input', e => {
+      state.emblemSearch = e.target.value;
+      renderEmblemPicker();
+    });
+
+    document.getElementById('recipeSearch').addEventListener('input', e => {
+      state.recipeSearch = e.target.value;
+      renderRecipesTab();
+    });
+
+    document.getElementById('unlockSearch').addEventListener('input', e => {
+      state.unlockSearch = e.target.value;
+      renderUnlocksTab();
+    });
+
+    document.getElementById('calcTakenSlider').addEventListener('input', e => {
+      state.calcTaken = parseInt(e.target.value, 10) || 0;
+      renderCalcTab();
+    });
+
+    document.getElementById('calcGoldSlider').addEventListener('input', e => {
+      state.calcGold = parseInt(e.target.value, 10) || 0;
+      renderCalcTab();
+    });
+
+    document.getElementById('compModal').addEventListener('click', e => {
+      if (e.target.id === 'compModal') closeCompModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadMetaData(false);
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
