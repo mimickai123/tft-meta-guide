@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T20:15:15.587239+00:00",
+  "updatedAt": "2026-12-28T03:44:02.681445+00:00",
   "set": 19,
   "patch": "19.2b",
-  "totalBoards": 9145680,
+  "totalBoards": 9215768,
   "sourceStatus": {
     "metatft": true,
     "tftacademy": true,
@@ -12,7 +12,7 @@
   "sourceCounts": {
     "metatft": 30,
     "tftacademy": 26,
-    "opgg": 28
+    "opgg": 29
   },
   "components": [
     {
@@ -1252,7 +1252,7 @@
         "top4Rate": 58.1,
         "winRate": 9.3,
         "pickRate": 0.21,
-        "games": 241099,
+        "games": 242280,
         "combinedAvgPlace": 4.17
       },
       "platformStats": {
@@ -1262,7 +1262,7 @@
           "top4Rate": 58.1,
           "winRate": 9.3,
           "pickRate": 0.21,
-          "games": 241099
+          "games": 242280
         },
         "opgg": null,
         "tftacademy": {
@@ -1332,22 +1332,22 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_Deathblade",
-              "name": "死神之刃",
-              "enName": "Deathblade",
+              "apiName": "DA_InfinityEdge",
+              "name": "無盡之刃",
+              "enName": "Infinity Edge",
               "components": [
                 "sword",
-                "sword"
+                "glove"
               ],
               "isEmblem": false
             },
             {
-              "apiName": "DA_Deathblade",
-              "name": "死神之刃",
-              "enName": "Deathblade",
+              "apiName": "DA_LastWhisper",
+              "name": "最後耳語",
+              "enName": "Last Whisper",
               "components": [
-                "sword",
-                "sword"
+                "bow",
+                "glove"
               ],
               "isEmblem": false
             }
@@ -1550,6 +1550,26 @@
           "isEmblem": false
         },
         {
+          "apiName": "DA_InfinityEdge",
+          "name": "無盡之刃",
+          "enName": "Infinity Edge",
+          "components": [
+            "sword",
+            "glove"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_LastWhisper",
+          "name": "最後耳語",
+          "enName": "Last Whisper",
+          "components": [
+            "bow",
+            "glove"
+          ],
+          "isEmblem": false
+        },
+        {
           "apiName": "DA_ArchangelsStaff",
           "name": "大天使之杖",
           "enName": "Archangel's Staff",
@@ -1594,8 +1614,9 @@
         "rod": 2,
         "vest": 4,
         "cloak": 2,
-        "bow": 1,
-        "sword": 8,
+        "bow": 2,
+        "sword": 5,
+        "glove": 2,
         "tear": 4,
         "belt": 3
       },
@@ -1815,8 +1836,8 @@
         "top4Rate": 56.8,
         "winRate": 13.7,
         "pickRate": 0.46,
-        "games": 524273,
-        "combinedAvgPlace": 4.62
+        "games": 530298,
+        "combinedAvgPlace": 4.17
       },
       "platformStats": {
         "metatft": {
@@ -1825,16 +1846,9 @@
           "top4Rate": 56.8,
           "winRate": 13.7,
           "pickRate": 0.46,
-          "games": 524273
+          "games": 530298
         },
-        "opgg": {
-          "name": "Renegade Graves",
-          "avgPlace": 5.08,
-          "top4Rate": 39.1,
-          "winRate": 8.7,
-          "pickRate": 0.01,
-          "games": 8841
-        },
+        "opgg": null,
         "tftacademy": {
           "tier": "A",
           "title": "Renegade Reroll",
@@ -2384,28 +2398,28 @@
       "playstyle": "速 8 營運",
       "stats": {
         "avgPlace": 4.21,
-        "top4Rate": 55.2,
+        "top4Rate": 55.1,
         "winRate": 15.4,
-        "pickRate": 0.58,
-        "games": 667148,
-        "combinedAvgPlace": 4.62
+        "pickRate": 0.59,
+        "games": 675048,
+        "combinedAvgPlace": 4.67
       },
       "platformStats": {
         "metatft": {
           "tier": "S",
           "avgPlace": 4.21,
-          "top4Rate": 55.2,
+          "top4Rate": 55.1,
           "winRate": 15.4,
-          "pickRate": 0.58,
-          "games": 667148
+          "pickRate": 0.59,
+          "games": 675048
         },
         "opgg": {
           "name": "Encore Ezreal",
-          "avgPlace": 5.03,
-          "top4Rate": 39.9,
-          "winRate": 4.7,
+          "avgPlace": 5.13,
+          "top4Rate": 38.3,
+          "winRate": 4.8,
           "pickRate": 0.02,
-          "games": 10868
+          "games": 12995
         },
         "tftacademy": {
           "tier": "A",
@@ -2984,7 +2998,7 @@
         "top4Rate": 54.4,
         "winRate": 15.9,
         "pickRate": 0.52,
-        "games": 594800,
+        "games": 601460,
         "combinedAvgPlace": 4.21
       },
       "platformStats": {
@@ -2994,7 +3008,7 @@
           "top4Rate": 54.4,
           "winRate": 15.9,
           "pickRate": 0.52,
-          "games": 594800
+          "games": 601460
         },
         "opgg": null,
         "tftacademy": {
@@ -3551,20 +3565,20 @@
       "playstyle": "速 8 營運",
       "stats": {
         "avgPlace": 4.24,
-        "top4Rate": 54.4,
+        "top4Rate": 54.3,
         "winRate": 14.5,
         "pickRate": 0.24,
-        "games": 277860,
+        "games": 279013,
         "combinedAvgPlace": 4.24
       },
       "platformStats": {
         "metatft": {
           "tier": "S",
           "avgPlace": 4.24,
-          "top4Rate": 54.4,
+          "top4Rate": 54.3,
           "winRate": 14.5,
           "pickRate": 0.24,
-          "games": 277860
+          "games": 279013
         },
         "opgg": null,
         "tftacademy": {
@@ -4121,20 +4135,20 @@
       "playstyle": "賭狗陣容",
       "stats": {
         "avgPlace": 4.24,
-        "top4Rate": 54.5,
+        "top4Rate": 54.6,
         "winRate": 17.8,
         "pickRate": 0.43,
-        "games": 496153,
+        "games": 500065,
         "combinedAvgPlace": 4.24
       },
       "platformStats": {
         "metatft": {
           "tier": "S",
           "avgPlace": 4.24,
-          "top4Rate": 54.5,
+          "top4Rate": 54.6,
           "winRate": 17.8,
           "pickRate": 0.43,
-          "games": 496153
+          "games": 500065
         },
         "opgg": null,
         "tftacademy": {
@@ -4329,12 +4343,12 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_SpiritVisage",
-              "name": "振奮盔甲",
-              "enName": "Spirit Visage",
+              "apiName": "DA_Evenshroud",
+              "name": "均等法衣",
+              "enName": "Evenshroud",
               "components": [
-                "belt",
-                "tear"
+                "cloak",
+                "belt"
               ],
               "isEmblem": false
             }
@@ -4686,24 +4700,24 @@
       "clusterId": "431003",
       "name": "保鑣 凱能",
       "enName": "Bodyguard Kennen",
-      "tier": "A",
+      "tier": "S",
       "playstyle": "賭狗陣容",
       "stats": {
-        "avgPlace": 4.26,
-        "top4Rate": 54.0,
-        "winRate": 14.8,
+        "avgPlace": 4.25,
+        "top4Rate": 54.5,
+        "winRate": 15.1,
         "pickRate": 0.01,
-        "games": 10042,
-        "combinedAvgPlace": 4.26
+        "games": 10076,
+        "combinedAvgPlace": 4.25
       },
       "platformStats": {
         "metatft": {
-          "tier": "A",
-          "avgPlace": 4.26,
-          "top4Rate": 54.0,
-          "winRate": 14.8,
+          "tier": "S",
+          "avgPlace": 4.25,
+          "top4Rate": 54.5,
+          "winRate": 15.1,
           "pickRate": 0.01,
-          "games": 10042
+          "games": 10076
         },
         "opgg": null,
         "tftacademy": {
@@ -4723,12 +4737,12 @@
           "threeStar": true,
           "items": [
             {
-              "apiName": "DA_ArchangelsStaff",
-              "name": "大天使之杖",
-              "enName": "Archangel's Staff",
+              "apiName": "DA_HextechGunblade",
+              "name": "海克斯科技槍刃",
+              "enName": "Hextech Gunblade",
               "components": [
-                "rod",
-                "tear"
+                "sword",
+                "rod"
               ],
               "isEmblem": false
             },
@@ -4763,12 +4777,12 @@
           "threeStar": true,
           "items": [
             {
-              "apiName": "DA_GargoyleStoneplate",
-              "name": "石像鬼磐核",
-              "enName": "Gargoyle Stoneplate",
+              "apiName": "DA_ProtectorsVow",
+              "name": "保衛者之誓",
+              "enName": "Protector's Vow",
               "components": [
                 "vest",
-                "cloak"
+                "tear"
               ],
               "isEmblem": false
             },
@@ -4921,12 +4935,12 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_SpiritVisage",
-              "name": "振奮盔甲",
-              "enName": "Spirit Visage",
+              "apiName": "DA_Evenshroud",
+              "name": "均等法衣",
+              "enName": "Evenshroud",
               "components": [
-                "belt",
-                "tear"
+                "cloak",
+                "belt"
               ],
               "isEmblem": false
             }
@@ -5026,12 +5040,12 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_GargoyleStoneplate",
-          "name": "石像鬼磐核",
-          "enName": "Gargoyle Stoneplate",
+          "apiName": "DA_ProtectorsVow",
+          "name": "保衛者之誓",
+          "enName": "Protector's Vow",
           "components": [
             "vest",
-            "cloak"
+            "tear"
           ],
           "isEmblem": false
         },
@@ -5056,12 +5070,12 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_ArchangelsStaff",
-          "name": "大天使之杖",
-          "enName": "Archangel's Staff",
+          "apiName": "DA_HextechGunblade",
+          "name": "海克斯科技槍刃",
+          "enName": "Hextech Gunblade",
           "components": [
-            "rod",
-            "tear"
+            "sword",
+            "rod"
           ],
           "isEmblem": false
         },
@@ -5087,8 +5101,8 @@
         }
       ],
       "requiredComponents": {
-        "sword": 3,
-        "cloak": 3,
+        "sword": 4,
+        "cloak": 2,
         "tear": 4,
         "bow": 3,
         "vest": 2,
@@ -5316,28 +5330,28 @@
       "playstyle": "速 8 營運",
       "stats": {
         "avgPlace": 4.26,
-        "top4Rate": 55.8,
-        "winRate": 9.5,
-        "pickRate": 0.32,
-        "games": 371149,
-        "combinedAvgPlace": 4.44
+        "top4Rate": 55.9,
+        "winRate": 9.6,
+        "pickRate": 0.33,
+        "games": 374542,
+        "combinedAvgPlace": 4.45
       },
       "platformStats": {
         "metatft": {
           "tier": "A",
           "avgPlace": 4.26,
-          "top4Rate": 55.8,
-          "winRate": 9.5,
-          "pickRate": 0.32,
-          "games": 371149
+          "top4Rate": 55.9,
+          "winRate": 9.6,
+          "pickRate": 0.33,
+          "games": 374542
         },
         "opgg": {
           "name": "Arcanist Aurora",
-          "avgPlace": 4.62,
-          "top4Rate": 49.3,
-          "winRate": 10.0,
+          "avgPlace": 4.63,
+          "top4Rate": 49.2,
+          "winRate": 9.9,
           "pickRate": 0.2,
-          "games": 122401
+          "games": 126196
         },
         "tftacademy": {
           "tier": "A",
@@ -5446,21 +5460,21 @@
               "isEmblem": false
             },
             {
+              "apiName": "DA_HandOfJustice",
+              "name": "正義手套",
+              "enName": "Hand Of Justice",
+              "components": [
+                "tear",
+                "glove"
+              ],
+              "isEmblem": false
+            },
+            {
               "apiName": "DA_JeweledGauntlet",
               "name": "寶石手套",
               "enName": "Jeweled Gauntlet",
               "components": [
                 "glove",
-                "rod"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_RabadonsDeathcap",
-              "name": "死亡之帽",
-              "enName": "Rabadon's Deathcap",
-              "components": [
-                "rod",
                 "rod"
               ],
               "isEmblem": false
@@ -5707,12 +5721,12 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_RabadonsDeathcap",
-          "name": "死亡之帽",
-          "enName": "Rabadon's Deathcap",
+          "apiName": "DA_HandOfJustice",
+          "name": "正義手套",
+          "enName": "Hand Of Justice",
           "components": [
-            "rod",
-            "rod"
+            "tear",
+            "glove"
           ],
           "isEmblem": false
         },
@@ -5779,14 +5793,14 @@
       ],
       "requiredComponents": {
         "bow": 2,
-        "rod": 6,
-        "glove": 2,
+        "rod": 4,
+        "glove": 3,
         "pan": 1,
         "cloak": 2,
         "sword": 2,
         "vest": 2,
-        "belt": 4,
-        "tear": 3
+        "tear": 4,
+        "belt": 4
       },
       "emblems": [
         {
@@ -5959,20 +5973,20 @@
       "playstyle": "賭狗陣容",
       "stats": {
         "avgPlace": 4.3,
-        "top4Rate": 53.7,
-        "winRate": 11.9,
+        "top4Rate": 53.8,
+        "winRate": 11.8,
         "pickRate": 0.1,
-        "games": 118655,
+        "games": 120068,
         "combinedAvgPlace": 4.3
       },
       "platformStats": {
         "metatft": {
           "tier": "A",
           "avgPlace": 4.3,
-          "top4Rate": 53.7,
-          "winRate": 11.9,
+          "top4Rate": 53.8,
+          "winRate": 11.8,
           "pickRate": 0.1,
-          "games": 118655
+          "games": 120068
         },
         "opgg": null,
         "tftacademy": {
@@ -6032,22 +6046,22 @@
           "threeStar": true,
           "items": [
             {
+              "apiName": "DA_Deathblade",
+              "name": "死神之刃",
+              "enName": "Deathblade",
+              "components": [
+                "sword",
+                "sword"
+              ],
+              "isEmblem": false
+            },
+            {
               "apiName": "DA_SteraksGage",
               "name": "史特拉克手套",
               "enName": "Sterak's Gage",
               "components": [
                 "sword",
                 "belt"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_TitansResolve",
-              "name": "泰坦的決意",
-              "enName": "Titan's Resolve",
-              "components": [
-                "bow",
-                "vest"
               ],
               "isEmblem": false
             },
@@ -6223,6 +6237,16 @@
           "isEmblem": false
         },
         {
+          "apiName": "DA_Deathblade",
+          "name": "死神之刃",
+          "enName": "Deathblade",
+          "components": [
+            "sword",
+            "sword"
+          ],
+          "isEmblem": false
+        },
+        {
           "apiName": "DA_SteraksGage",
           "name": "史特拉克手套",
           "enName": "Sterak's Gage",
@@ -6275,11 +6299,11 @@
       ],
       "requiredComponents": {
         "rod": 1,
-        "vest": 4,
+        "vest": 3,
         "cloak": 2,
         "belt": 4,
-        "sword": 4,
-        "bow": 2,
+        "sword": 6,
+        "bow": 1,
         "tear": 2,
         "glove": 5
       },
@@ -6504,7 +6528,7 @@
         "top4Rate": 54.3,
         "winRate": 10.7,
         "pickRate": 0.25,
-        "games": 289156,
+        "games": 289142,
         "combinedAvgPlace": 4.31
       },
       "platformStats": {
@@ -6514,7 +6538,7 @@
           "top4Rate": 54.3,
           "winRate": 10.7,
           "pickRate": 0.25,
-          "games": 289156
+          "games": 289142
         },
         "opgg": null,
         "tftacademy": {
@@ -7077,29 +7101,29 @@
       "tier": "A",
       "playstyle": "速 8 營運",
       "stats": {
-        "avgPlace": 4.35,
+        "avgPlace": 4.36,
         "top4Rate": 53.9,
         "winRate": 10.9,
         "pickRate": 0.12,
-        "games": 137287,
-        "combinedAvgPlace": 4.43
+        "games": 136640,
+        "combinedAvgPlace": 4.44
       },
       "platformStats": {
         "metatft": {
           "tier": "A",
-          "avgPlace": 4.35,
+          "avgPlace": 4.36,
           "top4Rate": 53.9,
           "winRate": 10.9,
           "pickRate": 0.12,
-          "games": 137287
+          "games": 136640
         },
         "opgg": {
           "name": "Juggernaut Vayne",
-          "avgPlace": 4.52,
-          "top4Rate": 51.0,
-          "winRate": 8.9,
+          "avgPlace": 4.51,
+          "top4Rate": 51.2,
+          "winRate": 9.0,
           "pickRate": 0.38,
-          "games": 238208
+          "games": 240930
         },
         "tftacademy": {
           "tier": "A",
@@ -7705,8 +7729,8 @@
         "top4Rate": 52.0,
         "winRate": 12.5,
         "pickRate": 0.18,
-        "games": 205158,
-        "combinedAvgPlace": 4.47
+        "games": 206557,
+        "combinedAvgPlace": 4.46
       },
       "platformStats": {
         "metatft": {
@@ -7715,15 +7739,15 @@
           "top4Rate": 52.0,
           "winRate": 12.5,
           "pickRate": 0.18,
-          "games": 205158
+          "games": 206557
         },
         "opgg": {
           "name": "Prodigy Malzahar",
-          "avgPlace": 4.57,
-          "top4Rate": 48.4,
+          "avgPlace": 4.56,
+          "top4Rate": 48.7,
           "winRate": 12.7,
           "pickRate": 0.01,
-          "games": 9089
+          "games": 9321
         },
         "tftacademy": {
           "tier": "A",
@@ -7742,21 +7766,21 @@
           "threeStar": false,
           "items": [
             {
+              "apiName": "DA_ArchangelsStaff",
+              "name": "大天使之杖",
+              "enName": "Archangel's Staff",
+              "components": [
+                "rod",
+                "tear"
+              ],
+              "isEmblem": false
+            },
+            {
               "apiName": "DA_Morellonomicon",
               "name": "黑魔禁書",
               "enName": "Morellonomicon",
               "components": [
                 "belt",
-                "rod"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_RabadonsDeathcap",
-              "name": "死亡之帽",
-              "enName": "Rabadon's Deathcap",
-              "components": [
-                "rod",
                 "rod"
               ],
               "isEmblem": false
@@ -7859,12 +7883,12 @@
           "threeStar": true,
           "items": [
             {
-              "apiName": "DA_ArchangelsStaff",
-              "name": "大天使之杖",
-              "enName": "Archangel's Staff",
+              "apiName": "DA_HextechGunblade",
+              "name": "海克斯科技槍刃",
+              "enName": "Hextech Gunblade",
               "components": [
-                "rod",
-                "tear"
+                "sword",
+                "rod"
               ],
               "isEmblem": false
             },
@@ -7952,21 +7976,21 @@
       ],
       "coreItems": [
         {
+          "apiName": "DA_ArchangelsStaff",
+          "name": "大天使之杖",
+          "enName": "Archangel's Staff",
+          "components": [
+            "rod",
+            "tear"
+          ],
+          "isEmblem": false
+        },
+        {
           "apiName": "DA_Morellonomicon",
           "name": "黑魔禁書",
           "enName": "Morellonomicon",
           "components": [
             "belt",
-            "rod"
-          ],
-          "isEmblem": false
-        },
-        {
-          "apiName": "DA_RabadonsDeathcap",
-          "name": "死亡之帽",
-          "enName": "Rabadon's Deathcap",
-          "components": [
-            "rod",
             "rod"
           ],
           "isEmblem": false
@@ -8029,12 +8053,12 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_ArchangelsStaff",
-          "name": "大天使之杖",
-          "enName": "Archangel's Staff",
+          "apiName": "DA_HextechGunblade",
+          "name": "海克斯科技槍刃",
+          "enName": "Hextech Gunblade",
           "components": [
-            "rod",
-            "tear"
+            "sword",
+            "rod"
           ],
           "isEmblem": false
         },
@@ -8060,14 +8084,15 @@
         }
       ],
       "requiredComponents": {
-        "belt": 3,
-        "rod": 5,
-        "bow": 1,
+        "rod": 4,
         "tear": 4,
+        "belt": 3,
+        "bow": 1,
         "vest": 3,
         "cloak": 2,
         "pan": 1,
-        "glove": 3
+        "glove": 3,
+        "sword": 1
       },
       "emblems": [
         {
@@ -8219,8 +8244,8 @@
         "avgPlace": 4.37,
         "top4Rate": 51.7,
         "winRate": 13.0,
-        "pickRate": 0.4,
-        "games": 461355,
+        "pickRate": 0.41,
+        "games": 468831,
         "combinedAvgPlace": 4.37
       },
       "platformStats": {
@@ -8229,8 +8254,8 @@
           "avgPlace": 4.37,
           "top4Rate": 51.7,
           "winRate": 13.0,
-          "pickRate": 0.4,
-          "games": 461355
+          "pickRate": 0.41,
+          "games": 468831
         },
         "opgg": null,
         "tftacademy": {
@@ -8879,7 +8904,7 @@
         "top4Rate": 53.8,
         "winRate": 10.0,
         "pickRate": 0.3,
-        "games": 341074,
+        "games": 343781,
         "combinedAvgPlace": 4.45
       },
       "platformStats": {
@@ -8889,15 +8914,15 @@
           "top4Rate": 53.8,
           "winRate": 10.0,
           "pickRate": 0.3,
-          "games": 341074
+          "games": 343781
         },
         "opgg": {
           "name": "Juggernaut Vayne",
-          "avgPlace": 4.52,
-          "top4Rate": 51.0,
-          "winRate": 8.9,
+          "avgPlace": 4.51,
+          "top4Rate": 51.2,
+          "winRate": 9.0,
           "pickRate": 0.38,
-          "games": 238208
+          "games": 240930
         },
         "tftacademy": {
           "tier": "A",
@@ -9114,12 +9139,12 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_RedBuff",
-              "name": "紅Buff",
-              "enName": "Red Buff",
+              "apiName": "DA_LastWhisper",
+              "name": "最後耳語",
+              "enName": "Last Whisper",
               "components": [
                 "bow",
-                "bow"
+                "glove"
               ],
               "isEmblem": false
             }
@@ -9518,22 +9543,29 @@
       "playstyle": "速 8 營運",
       "stats": {
         "avgPlace": 4.4,
-        "top4Rate": 51.6,
+        "top4Rate": 51.5,
         "winRate": 14.7,
         "pickRate": 0.46,
-        "games": 521511,
-        "combinedAvgPlace": 4.4
+        "games": 525024,
+        "combinedAvgPlace": 4.45
       },
       "platformStats": {
         "metatft": {
           "tier": "A",
           "avgPlace": 4.4,
-          "top4Rate": 51.6,
+          "top4Rate": 51.5,
           "winRate": 14.7,
           "pickRate": 0.46,
-          "games": 521511
+          "games": 525024
         },
-        "opgg": null,
+        "opgg": {
+          "name": "Bodyguard Ahri",
+          "avgPlace": 4.5,
+          "top4Rate": 49.6,
+          "winRate": 13.9,
+          "pickRate": 0.51,
+          "games": 325633
+        },
         "tftacademy": {
           "tier": "A",
           "title": "Ahri Yuumi",
@@ -10134,9 +10166,9 @@
       "stats": {
         "avgPlace": 4.43,
         "top4Rate": 52.7,
-        "winRate": 6.0,
+        "winRate": 5.9,
         "pickRate": 0.01,
-        "games": 14903,
+        "games": 15041,
         "combinedAvgPlace": 4.43
       },
       "platformStats": {
@@ -10144,9 +10176,9 @@
           "tier": "A",
           "avgPlace": 4.43,
           "top4Rate": 52.7,
-          "winRate": 6.0,
+          "winRate": 5.9,
           "pickRate": 0.01,
-          "games": 14903
+          "games": 15041
         },
         "opgg": null,
         "tftacademy": {
@@ -10206,22 +10238,22 @@
           "threeStar": false,
           "items": [
             {
+              "apiName": "DA_Deathblade",
+              "name": "死神之刃",
+              "enName": "Deathblade",
+              "components": [
+                "sword",
+                "sword"
+              ],
+              "isEmblem": false
+            },
+            {
               "apiName": "DA_GuinsoosRageblade",
               "name": "鬼索的狂暴之刃",
               "enName": "Guinsoo's Rageblade",
               "components": [
                 "bow",
                 "rod"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_InfinityEdge",
-              "name": "無盡之刃",
-              "enName": "Infinity Edge",
-              "components": [
-                "sword",
-                "glove"
               ],
               "isEmblem": false
             },
@@ -10256,12 +10288,12 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_GargoyleStoneplate",
-              "name": "石像鬼磐核",
-              "enName": "Gargoyle Stoneplate",
+              "apiName": "DA_SpiritVisage",
+              "name": "振奮盔甲",
+              "enName": "Spirit Visage",
               "components": [
-                "vest",
-                "cloak"
+                "belt",
+                "tear"
               ],
               "isEmblem": false
             },
@@ -10494,22 +10526,22 @@
           "isEmblem": false
         },
         {
+          "apiName": "DA_Deathblade",
+          "name": "死神之刃",
+          "enName": "Deathblade",
+          "components": [
+            "sword",
+            "sword"
+          ],
+          "isEmblem": false
+        },
+        {
           "apiName": "DA_GuinsoosRageblade",
           "name": "鬼索的狂暴之刃",
           "enName": "Guinsoo's Rageblade",
           "components": [
             "bow",
             "rod"
-          ],
-          "isEmblem": false
-        },
-        {
-          "apiName": "DA_InfinityEdge",
-          "name": "無盡之刃",
-          "enName": "Infinity Edge",
-          "components": [
-            "sword",
-            "glove"
           ],
           "isEmblem": false
         },
@@ -10534,6 +10566,16 @@
           "isEmblem": false
         },
         {
+          "apiName": "DA_SpiritVisage",
+          "name": "振奮盔甲",
+          "enName": "Spirit Visage",
+          "components": [
+            "belt",
+            "tear"
+          ],
+          "isEmblem": false
+        },
+        {
           "apiName": "DA_WarmogsArmor",
           "name": "好戰者鎧甲",
           "enName": "Warmog's Armor",
@@ -10545,14 +10587,14 @@
         }
       ],
       "requiredComponents": {
-        "tear": 4,
-        "glove": 4,
+        "tear": 5,
+        "glove": 3,
         "rod": 3,
-        "belt": 3,
-        "sword": 2,
+        "belt": 4,
+        "sword": 3,
         "bow": 3,
-        "cloak": 3,
-        "vest": 2
+        "cloak": 2,
+        "vest": 1
       },
       "emblems": [],
       "augmentPriority": [
@@ -10768,13 +10810,13 @@
       "name": "海灘流行樂 札克",
       "enName": "Beach Pop Zac",
       "tier": "A",
-      "playstyle": "速 8 營運",
+      "playstyle": "賭狗陣容",
       "stats": {
         "avgPlace": 4.45,
         "top4Rate": 51.3,
         "winRate": 10.8,
         "pickRate": 0.08,
-        "games": 95735,
+        "games": 97023,
         "combinedAvgPlace": 4.51
       },
       "platformStats": {
@@ -10784,15 +10826,15 @@
           "top4Rate": 51.3,
           "winRate": 10.8,
           "pickRate": 0.08,
-          "games": 95735
+          "games": 97023
         },
         "opgg": {
           "name": "Beach Pop Taliyah/Graves",
           "avgPlace": 4.57,
-          "top4Rate": 49.1,
-          "winRate": 9.5,
+          "top4Rate": 49.0,
+          "winRate": 9.4,
           "pickRate": 0.09,
-          "games": 57314
+          "games": 59159
         },
         "tftacademy": {
           "tier": "A",
@@ -11348,28 +11390,21 @@
       "stats": {
         "avgPlace": 4.47,
         "top4Rate": 49.8,
-        "winRate": 16.1,
+        "winRate": 16.0,
         "pickRate": 0.04,
-        "games": 41834,
-        "combinedAvgPlace": 4.71
+        "games": 42546,
+        "combinedAvgPlace": 4.47
       },
       "platformStats": {
         "metatft": {
           "tier": "B",
           "avgPlace": 4.47,
           "top4Rate": 49.8,
-          "winRate": 16.1,
+          "winRate": 16.0,
           "pickRate": 0.04,
-          "games": 41834
+          "games": 42546
         },
-        "opgg": {
-          "name": "K/DA Kai'Sa",
-          "avgPlace": 4.94,
-          "top4Rate": 41.8,
-          "winRate": 10.7,
-          "pickRate": 0.01,
-          "games": 7257
-        },
+        "opgg": null,
         "tftacademy": {
           "tier": "A",
           "title": "Draven Kai'Sa",
@@ -11427,22 +11462,22 @@
           "threeStar": true,
           "items": [
             {
+              "apiName": "DA_DragonsClaw",
+              "name": "龍之爪",
+              "enName": "Dragon's Claw",
+              "components": [
+                "cloak",
+                "cloak"
+              ],
+              "isEmblem": false
+            },
+            {
               "apiName": "DA_GargoyleStoneplate",
               "name": "石像鬼磐核",
               "enName": "Gargoyle Stoneplate",
               "components": [
                 "vest",
                 "cloak"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_ProtectorsVow",
-              "name": "保衛者之誓",
-              "enName": "Protector's Vow",
-              "components": [
-                "vest",
-                "tear"
               ],
               "isEmblem": false
             },
@@ -11630,6 +11665,16 @@
           "isEmblem": false
         },
         {
+          "apiName": "DA_DragonsClaw",
+          "name": "龍之爪",
+          "enName": "Dragon's Claw",
+          "components": [
+            "cloak",
+            "cloak"
+          ],
+          "isEmblem": false
+        },
+        {
           "apiName": "DA_SpiritVisage",
           "name": "振奮盔甲",
           "enName": "Spirit Visage",
@@ -11701,9 +11746,9 @@
         }
       ],
       "requiredComponents": {
-        "tear": 5,
-        "cloak": 4,
-        "vest": 4,
+        "tear": 4,
+        "cloak": 6,
+        "vest": 3,
         "belt": 2,
         "sword": 3,
         "glove": 2,
@@ -11928,9 +11973,9 @@
         "avgPlace": 4.5,
         "top4Rate": 49.4,
         "winRate": 12.4,
-        "pickRate": 0.15,
-        "games": 166769,
-        "combinedAvgPlace": 4.58
+        "pickRate": 0.14,
+        "games": 166008,
+        "combinedAvgPlace": 4.56
       },
       "platformStats": {
         "metatft": {
@@ -11938,16 +11983,16 @@
           "avgPlace": 4.5,
           "top4Rate": 49.4,
           "winRate": 12.4,
-          "pickRate": 0.15,
-          "games": 166769
+          "pickRate": 0.14,
+          "games": 166008
         },
         "opgg": {
           "name": "Choreographer Ahri",
-          "avgPlace": 4.66,
-          "top4Rate": 46.6,
-          "winRate": 10.3,
+          "avgPlace": 4.63,
+          "top4Rate": 47.3,
+          "winRate": 10.6,
           "pickRate": 0.1,
-          "games": 62681
+          "games": 66193
         },
         "tftacademy": null
       },
@@ -12001,22 +12046,22 @@
           "threeStar": false,
           "items": [
             {
-              "apiName": "DA_Crownguard",
-              "name": "皇冠守衛",
-              "enName": "Crownguard",
-              "components": [
-                "rod",
-                "vest"
-              ],
-              "isEmblem": false
-            },
-            {
               "apiName": "DA_GargoyleStoneplate",
               "name": "石像鬼磐核",
               "enName": "Gargoyle Stoneplate",
               "components": [
                 "vest",
                 "cloak"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_SteraksGage",
+              "name": "史特拉克手套",
+              "enName": "Sterak's Gage",
+              "components": [
+                "sword",
+                "belt"
               ],
               "isEmblem": false
             },
@@ -12257,16 +12302,6 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_Crownguard",
-          "name": "皇冠守衛",
-          "enName": "Crownguard",
-          "components": [
-            "rod",
-            "vest"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_GargoyleStoneplate",
           "name": "石像鬼磐核",
           "enName": "Gargoyle Stoneplate",
@@ -12287,6 +12322,16 @@
           "isEmblem": false
         },
         {
+          "apiName": "DA_Crownguard",
+          "name": "皇冠守衛",
+          "enName": "Crownguard",
+          "components": [
+            "rod",
+            "vest"
+          ],
+          "isEmblem": false
+        },
+        {
           "apiName": "DA_WarmogsArmor",
           "name": "好戰者鎧甲",
           "enName": "Warmog's Armor",
@@ -12299,12 +12344,12 @@
       ],
       "requiredComponents": {
         "glove": 2,
-        "rod": 4,
+        "rod": 3,
         "tear": 3,
-        "sword": 3,
-        "belt": 5,
+        "sword": 4,
+        "belt": 6,
         "bow": 1,
-        "vest": 4,
+        "vest": 3,
         "cloak": 2
       },
       "emblems": [],
@@ -12532,7 +12577,7 @@
         "top4Rate": 50.8,
         "winRate": 6.0,
         "pickRate": 0.02,
-        "games": 21046,
+        "games": 21255,
         "combinedAvgPlace": 4.73
       },
       "platformStats": {
@@ -12542,15 +12587,15 @@
           "top4Rate": 50.8,
           "winRate": 6.0,
           "pickRate": 0.02,
-          "games": 21046
+          "games": 21255
         },
         "opgg": {
           "name": "Juggernaut Karthus",
           "avgPlace": 4.96,
-          "top4Rate": 41.4,
+          "top4Rate": 41.1,
           "winRate": 7.3,
           "pickRate": 0.01,
-          "games": 6866
+          "games": 7114
         },
         "tftacademy": {
           "tier": "A",
@@ -12649,32 +12694,32 @@
           "threeStar": true,
           "items": [
             {
-              "apiName": "DA_Crownguard",
-              "name": "皇冠守衛",
-              "enName": "Crownguard",
-              "components": [
-                "rod",
-                "vest"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_Evenshroud",
-              "name": "均等法衣",
-              "enName": "Evenshroud",
-              "components": [
-                "cloak",
-                "belt"
-              ],
-              "isEmblem": false
-            },
-            {
               "apiName": "DA_GargoyleStoneplate",
               "name": "石像鬼磐核",
               "enName": "Gargoyle Stoneplate",
               "components": [
                 "vest",
                 "cloak"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_SpiritVisage",
+              "name": "振奮盔甲",
+              "enName": "Spirit Visage",
+              "components": [
+                "belt",
+                "tear"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_SteadfastHeart",
+              "name": "堅定之心",
+              "enName": "Steadfast Heart",
+              "components": [
+                "vest",
+                "glove"
               ],
               "isEmblem": false
             }
@@ -12816,32 +12861,32 @@
       ],
       "coreItems": [
         {
-          "apiName": "DA_Crownguard",
-          "name": "皇冠守衛",
-          "enName": "Crownguard",
-          "components": [
-            "rod",
-            "vest"
-          ],
-          "isEmblem": false
-        },
-        {
-          "apiName": "DA_Evenshroud",
-          "name": "均等法衣",
-          "enName": "Evenshroud",
-          "components": [
-            "cloak",
-            "belt"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_GargoyleStoneplate",
           "name": "石像鬼磐核",
           "enName": "Gargoyle Stoneplate",
           "components": [
             "vest",
             "cloak"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_SpiritVisage",
+          "name": "振奮盔甲",
+          "enName": "Spirit Visage",
+          "components": [
+            "belt",
+            "tear"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_SteadfastHeart",
+          "name": "堅定之心",
+          "enName": "Steadfast Heart",
+          "components": [
+            "vest",
+            "glove"
           ],
           "isEmblem": false
         },
@@ -12906,16 +12951,6 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_SpiritVisage",
-          "name": "振奮盔甲",
-          "enName": "Spirit Visage",
-          "components": [
-            "belt",
-            "tear"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_WarmogsArmor",
           "name": "好戰者鎧甲",
           "enName": "Warmog's Armor",
@@ -12927,12 +12962,12 @@
         }
       ],
       "requiredComponents": {
-        "rod": 6,
         "vest": 3,
-        "cloak": 4,
+        "cloak": 3,
         "belt": 4,
-        "glove": 1,
-        "tear": 2,
+        "tear": 3,
+        "glove": 2,
+        "rod": 5,
         "sword": 2,
         "bow": 2
       },
@@ -13150,9 +13185,9 @@
       "stats": {
         "avgPlace": 4.52,
         "top4Rate": 49.0,
-        "winRate": 14.3,
+        "winRate": 14.2,
         "pickRate": 0.16,
-        "games": 178829,
+        "games": 180565,
         "combinedAvgPlace": 4.65
       },
       "platformStats": {
@@ -13160,17 +13195,17 @@
           "tier": "B",
           "avgPlace": 4.52,
           "top4Rate": 49.0,
-          "winRate": 14.3,
+          "winRate": 14.2,
           "pickRate": 0.16,
-          "games": 178829
+          "games": 180565
         },
         "opgg": {
           "name": "True Damage Senna",
-          "avgPlace": 4.79,
-          "top4Rate": 44.2,
+          "avgPlace": 4.78,
+          "top4Rate": 44.4,
           "winRate": 12.3,
-          "pickRate": 0.14,
-          "games": 87449
+          "pickRate": 0.15,
+          "games": 96729
         },
         "tftacademy": {
           "tier": "A",
@@ -13763,29 +13798,29 @@
       "tier": "B",
       "playstyle": "速 8 營運",
       "stats": {
-        "avgPlace": 4.53,
-        "top4Rate": 47.6,
+        "avgPlace": 4.54,
+        "top4Rate": 47.5,
         "winRate": 16.9,
         "pickRate": 0.25,
-        "games": 286832,
-        "combinedAvgPlace": 4.62
+        "games": 288757,
+        "combinedAvgPlace": 4.61
       },
       "platformStats": {
         "metatft": {
           "tier": "B",
-          "avgPlace": 4.53,
-          "top4Rate": 47.6,
+          "avgPlace": 4.54,
+          "top4Rate": 47.5,
           "winRate": 16.9,
           "pickRate": 0.25,
-          "games": 286832
+          "games": 288757
         },
         "opgg": {
           "name": "Gu Feng Xayah",
-          "avgPlace": 4.71,
-          "top4Rate": 44.8,
-          "winRate": 14.3,
-          "pickRate": 0.26,
-          "games": 161025
+          "avgPlace": 4.67,
+          "top4Rate": 45.3,
+          "winRate": 14.6,
+          "pickRate": 0.25,
+          "games": 159138
         },
         "tftacademy": null
       },
@@ -13836,16 +13871,6 @@
           "threeStar": false,
           "items": [
             {
-              "apiName": "DA_AdaptiveHelm",
-              "name": "適性神盔",
-              "enName": "Adaptive Helm",
-              "components": [
-                "tear",
-                "cloak"
-              ],
-              "isEmblem": false
-            },
-            {
               "apiName": "DA_Heavenscale19_HeavenlyPrayer",
               "name": "天祈之卷",
               "enName": "Scroll of Heavenly Prayer",
@@ -13859,6 +13884,16 @@
               "components": [
                 "belt",
                 "rod"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_SpearOfShojin",
+              "name": "精進之矛",
+              "enName": "Spear of Shojin",
+              "components": [
+                "tear",
+                "sword"
               ],
               "isEmblem": false
             }
@@ -14107,16 +14142,6 @@
       ],
       "coreItems": [
         {
-          "apiName": "DA_AdaptiveHelm",
-          "name": "適性神盔",
-          "enName": "Adaptive Helm",
-          "components": [
-            "tear",
-            "cloak"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_Heavenscale19_HeavenlyPrayer",
           "name": "天祈之卷",
           "enName": "Scroll of Heavenly Prayer",
@@ -14130,6 +14155,16 @@
           "components": [
             "belt",
             "rod"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_SpearOfShojin",
+          "name": "精進之矛",
+          "enName": "Spear of Shojin",
+          "components": [
+            "tear",
+            "sword"
           ],
           "isEmblem": false
         },
@@ -14184,16 +14219,6 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_SpearOfShojin",
-          "name": "精進之矛",
-          "enName": "Spear of Shojin",
-          "components": [
-            "tear",
-            "sword"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_StrikersFlail",
           "name": "打手連枷",
           "enName": "Striker's Flail",
@@ -14205,11 +14230,11 @@
         }
       ],
       "requiredComponents": {
-        "tear": 2,
-        "cloak": 3,
         "belt": 3,
         "rod": 2,
-        "sword": 4,
+        "tear": 2,
+        "sword": 5,
+        "cloak": 2,
         "vest": 2,
         "glove": 2
       },
@@ -14429,29 +14454,29 @@
       "tier": "B",
       "playstyle": "速 8 營運",
       "stats": {
-        "avgPlace": 4.54,
-        "top4Rate": 49.7,
-        "winRate": 12.0,
+        "avgPlace": 4.55,
+        "top4Rate": 49.4,
+        "winRate": 11.9,
         "pickRate": 0.04,
-        "games": 44394,
+        "games": 44973,
         "combinedAvgPlace": 4.55
       },
       "platformStats": {
         "metatft": {
           "tier": "B",
-          "avgPlace": 4.54,
-          "top4Rate": 49.7,
-          "winRate": 12.0,
+          "avgPlace": 4.55,
+          "top4Rate": 49.4,
+          "winRate": 11.9,
           "pickRate": 0.04,
-          "games": 44394
+          "games": 44973
         },
         "opgg": {
           "name": "Juggernaut Yuumi",
-          "avgPlace": 4.56,
-          "top4Rate": 49.1,
-          "winRate": 11.2,
+          "avgPlace": 4.55,
+          "top4Rate": 49.3,
+          "winRate": 11.3,
           "pickRate": 0.04,
-          "games": 22059
+          "games": 23287
         },
         "tftacademy": {
           "tier": "A",
@@ -14510,11 +14535,21 @@
           "threeStar": false,
           "items": [
             {
-              "apiName": "DA_JeweledGauntlet",
-              "name": "寶石手套",
-              "enName": "Jeweled Gauntlet",
+              "apiName": "DA_ArchangelsStaff",
+              "name": "大天使之杖",
+              "enName": "Archangel's Staff",
               "components": [
-                "glove",
+                "rod",
+                "tear"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_HextechGunblade",
+              "name": "海克斯科技槍刃",
+              "enName": "Hextech Gunblade",
+              "components": [
+                "sword",
                 "rod"
               ],
               "isEmblem": false
@@ -14526,16 +14561,6 @@
               "components": [
                 "tear",
                 "sword"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_StrikersFlail",
-              "name": "打手連枷",
-              "enName": "Striker's Flail",
-              "components": [
-                "belt",
-                "glove"
               ],
               "isEmblem": false
             }
@@ -14570,12 +14595,12 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_SpiritVisage",
-              "name": "振奮盔甲",
-              "enName": "Spirit Visage",
+              "apiName": "DA_GargoyleStoneplate",
+              "name": "石像鬼磐核",
+              "enName": "Gargoyle Stoneplate",
               "components": [
-                "belt",
-                "tear"
+                "vest",
+                "cloak"
               ],
               "isEmblem": false
             }
@@ -14590,22 +14615,22 @@
           "threeStar": false,
           "items": [
             {
-              "apiName": "DA_Crownguard",
-              "name": "皇冠守衛",
-              "enName": "Crownguard",
-              "components": [
-                "rod",
-                "vest"
-              ],
-              "isEmblem": false
-            },
-            {
               "apiName": "DA_GargoyleStoneplate",
               "name": "石像鬼磐核",
               "enName": "Gargoyle Stoneplate",
               "components": [
                 "vest",
                 "cloak"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_ProtectorsVow",
+              "name": "保衛者之誓",
+              "enName": "Protector's Vow",
+              "components": [
+                "vest",
+                "tear"
               ],
               "isEmblem": false
             },
@@ -14799,22 +14824,22 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_Crownguard",
-          "name": "皇冠守衛",
-          "enName": "Crownguard",
-          "components": [
-            "rod",
-            "vest"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_GargoyleStoneplate",
           "name": "石像鬼磐核",
           "enName": "Gargoyle Stoneplate",
           "components": [
             "vest",
             "cloak"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_ProtectorsVow",
+          "name": "保衛者之誓",
+          "enName": "Protector's Vow",
+          "components": [
+            "vest",
+            "tear"
           ],
           "isEmblem": false
         },
@@ -14829,11 +14854,21 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_JeweledGauntlet",
-          "name": "寶石手套",
-          "enName": "Jeweled Gauntlet",
+          "apiName": "DA_ArchangelsStaff",
+          "name": "大天使之杖",
+          "enName": "Archangel's Staff",
           "components": [
-            "glove",
+            "rod",
+            "tear"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_HextechGunblade",
+          "name": "海克斯科技槍刃",
+          "enName": "Hextech Gunblade",
+          "components": [
+            "sword",
             "rod"
           ],
           "isEmblem": false
@@ -14849,16 +14884,6 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_StrikersFlail",
-          "name": "打手連枷",
-          "enName": "Striker's Flail",
-          "components": [
-            "belt",
-            "glove"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_DragonsClaw",
           "name": "龍之爪",
           "enName": "Dragon's Claw",
@@ -14870,14 +14895,13 @@
         }
       ],
       "requiredComponents": {
-        "belt": 4,
+        "belt": 2,
         "rod": 5,
         "bow": 1,
-        "tear": 4,
-        "vest": 3,
-        "cloak": 4,
-        "glove": 2,
-        "sword": 1
+        "tear": 5,
+        "vest": 4,
+        "cloak": 5,
+        "sword": 2
       },
       "emblems": [],
       "augmentPriority": [
@@ -15096,7 +15120,7 @@
         "top4Rate": 48.8,
         "winRate": 7.5,
         "pickRate": 0.05,
-        "games": 54941,
+        "games": 55424,
         "combinedAvgPlace": 4.57
       },
       "platformStats": {
@@ -15106,7 +15130,7 @@
           "top4Rate": 48.8,
           "winRate": 7.5,
           "pickRate": 0.05,
-          "games": 54941
+          "games": 55424
         },
         "opgg": null,
         "tftacademy": {
@@ -15246,22 +15270,22 @@
           "threeStar": false,
           "items": [
             {
-              "apiName": "DA_Frontman19_Emblem",
-              "name": "主唱徽章",
-              "enName": "Frontman Emblem",
+              "apiName": "DA_Crownguard",
+              "name": "皇冠守衛",
+              "enName": "Crownguard",
               "components": [
-                "pan",
-                "belt"
+                "rod",
+                "vest"
               ],
-              "isEmblem": true
+              "isEmblem": false
             },
             {
-              "apiName": "DA_GargoyleStoneplate",
-              "name": "石像鬼磐核",
-              "enName": "Gargoyle Stoneplate",
+              "apiName": "DA_SpiritVisage",
+              "name": "振奮盔甲",
+              "enName": "Spirit Visage",
               "components": [
-                "vest",
-                "cloak"
+                "belt",
+                "tear"
               ],
               "isEmblem": false
             },
@@ -15324,12 +15348,12 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_InfinityEdge",
-              "name": "無盡之刃",
-              "enName": "Infinity Edge",
+              "apiName": "DA_SteraksGage",
+              "name": "史特拉克手套",
+              "enName": "Sterak's Gage",
               "components": [
                 "sword",
-                "glove"
+                "belt"
               ],
               "isEmblem": false
             }
@@ -15442,22 +15466,22 @@
           "isEmblem": true
         },
         {
-          "apiName": "DA_Frontman19_Emblem",
-          "name": "主唱徽章",
-          "enName": "Frontman Emblem",
+          "apiName": "DA_Crownguard",
+          "name": "皇冠守衛",
+          "enName": "Crownguard",
           "components": [
-            "pan",
-            "belt"
+            "rod",
+            "vest"
           ],
-          "isEmblem": true
+          "isEmblem": false
         },
         {
-          "apiName": "DA_GargoyleStoneplate",
-          "name": "石像鬼磐核",
-          "enName": "Gargoyle Stoneplate",
+          "apiName": "DA_SpiritVisage",
+          "name": "振奮盔甲",
+          "enName": "Spirit Visage",
           "components": [
-            "vest",
-            "cloak"
+            "belt",
+            "tear"
           ],
           "isEmblem": false
         },
@@ -15475,24 +15499,18 @@
       "requiredComponents": {
         "sword": 6,
         "vest": 3,
-        "tear": 2,
+        "tear": 3,
         "glove": 2,
-        "rod": 3,
+        "rod": 4,
         "bow": 2,
-        "pan": 2,
-        "belt": 3,
-        "cloak": 1
+        "pan": 1,
+        "belt": 3
       },
       "emblems": [
         {
           "apiName": "DA_Swiftstriker19_Emblem",
           "name": "迅捷先鋒徽章",
           "enName": "Swiftstriker Emblem"
-        },
-        {
-          "apiName": "DA_Frontman19_Emblem",
-          "name": "主唱徽章",
-          "enName": "Frontman Emblem"
         }
       ],
       "augmentPriority": [
@@ -15631,8 +15649,8 @@
         "top4Rate": 48.9,
         "winRate": 8.0,
         "pickRate": 0.02,
-        "games": 18688,
-        "combinedAvgPlace": 4.67
+        "games": 18827,
+        "combinedAvgPlace": 4.66
       },
       "platformStats": {
         "metatft": {
@@ -15641,15 +15659,15 @@
           "top4Rate": 48.9,
           "winRate": 8.0,
           "pickRate": 0.02,
-          "games": 18688
+          "games": 18827
         },
         "opgg": {
           "name": "Heartsteel Aphelios",
-          "avgPlace": 4.77,
-          "top4Rate": 44.7,
-          "winRate": 9.6,
-          "pickRate": 0.47,
-          "games": 295754
+          "avgPlace": 4.74,
+          "top4Rate": 45.1,
+          "winRate": 10.1,
+          "pickRate": 0.49,
+          "games": 313643
         },
         "tftacademy": {
           "tier": "A",
@@ -15708,12 +15726,12 @@
           "threeStar": false,
           "items": [
             {
-              "apiName": "DA_Crownguard",
-              "name": "皇冠守衛",
-              "enName": "Crownguard",
+              "apiName": "DA_Evenshroud",
+              "name": "均等法衣",
+              "enName": "Evenshroud",
               "components": [
-                "rod",
-                "vest"
+                "cloak",
+                "belt"
               ],
               "isEmblem": false
             },
@@ -15728,12 +15746,12 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_ProtectorsVow",
-              "name": "保衛者之誓",
-              "enName": "Protector's Vow",
+              "apiName": "DA_WarmogsArmor",
+              "name": "好戰者鎧甲",
+              "enName": "Warmog's Armor",
               "components": [
-                "vest",
-                "tear"
+                "belt",
+                "belt"
               ],
               "isEmblem": false
             }
@@ -15975,12 +15993,12 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_ProtectorsVow",
-          "name": "保衛者之誓",
-          "enName": "Protector's Vow",
+          "apiName": "DA_Evenshroud",
+          "name": "均等法衣",
+          "enName": "Evenshroud",
           "components": [
-            "vest",
-            "tear"
+            "cloak",
+            "belt"
           ],
           "isEmblem": false
         },
@@ -16007,13 +16025,13 @@
       ],
       "requiredComponents": {
         "bow": 2,
-        "rod": 3,
+        "rod": 2,
         "sword": 2,
         "glove": 4,
-        "cloak": 3,
-        "vest": 5,
-        "belt": 3,
-        "tear": 2
+        "cloak": 4,
+        "vest": 3,
+        "belt": 6,
+        "tear": 1
       },
       "emblems": [],
       "augmentPriority": [
@@ -16232,28 +16250,28 @@
       "playstyle": "HYPERPOP REROLL",
       "stats": {
         "avgPlace": 4.58,
-        "top4Rate": 47.9,
+        "top4Rate": 48.0,
         "winRate": 14.8,
         "pickRate": 0.23,
-        "games": 266703,
+        "games": 269082,
         "combinedAvgPlace": 4.6
       },
       "platformStats": {
         "metatft": {
           "tier": "B",
           "avgPlace": 4.58,
-          "top4Rate": 47.9,
+          "top4Rate": 48.0,
           "winRate": 14.8,
           "pickRate": 0.23,
-          "games": 266703
+          "games": 269082
         },
         "opgg": {
           "name": "Hyperpop Seraphine",
-          "avgPlace": 4.61,
-          "top4Rate": 47.4,
-          "winRate": 15.1,
-          "pickRate": 0.2,
-          "games": 126843
+          "avgPlace": 4.62,
+          "top4Rate": 47.1,
+          "winRate": 15.0,
+          "pickRate": 0.21,
+          "games": 132579
         },
         "tftacademy": {
           "tier": "A",
@@ -16282,22 +16300,22 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_RabadonsDeathcap",
-              "name": "死亡之帽",
-              "enName": "Rabadon's Deathcap",
-              "components": [
-                "rod",
-                "rod"
-              ],
-              "isEmblem": false
-            },
-            {
               "apiName": "DA_SpearOfShojin",
               "name": "精進之矛",
               "enName": "Spear of Shojin",
               "components": [
                 "tear",
                 "sword"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_StrikersFlail",
+              "name": "打手連枷",
+              "enName": "Striker's Flail",
+              "components": [
+                "belt",
+                "glove"
               ],
               "isEmblem": false
             }
@@ -16597,22 +16615,22 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_RabadonsDeathcap",
-          "name": "死亡之帽",
-          "enName": "Rabadon's Deathcap",
-          "components": [
-            "rod",
-            "rod"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_SpearOfShojin",
           "name": "精進之矛",
           "enName": "Spear of Shojin",
           "components": [
             "tear",
             "sword"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_StrikersFlail",
+          "name": "打手連枷",
+          "enName": "Striker's Flail",
+          "components": [
+            "belt",
+            "glove"
           ],
           "isEmblem": false
         },
@@ -16635,16 +16653,26 @@
             "rod"
           ],
           "isEmblem": false
+        },
+        {
+          "apiName": "DA_RabadonsDeathcap",
+          "name": "死亡之帽",
+          "enName": "Rabadon's Deathcap",
+          "components": [
+            "rod",
+            "rod"
+          ],
+          "isEmblem": false
         }
       ],
       "requiredComponents": {
         "vest": 2,
         "cloak": 2,
-        "belt": 2,
+        "belt": 3,
         "tear": 5,
-        "rod": 7,
+        "rod": 5,
         "bow": 3,
-        "glove": 1,
+        "glove": 2,
         "sword": 2
       },
       "emblems": [],
@@ -16860,22 +16888,29 @@
       "playstyle": "速 8 營運",
       "stats": {
         "avgPlace": 4.6,
-        "top4Rate": 48.2,
-        "winRate": 9.7,
+        "top4Rate": 48.1,
+        "winRate": 9.6,
         "pickRate": 0.17,
-        "games": 196200,
-        "combinedAvgPlace": 4.6
+        "games": 198330,
+        "combinedAvgPlace": 4.77
       },
       "platformStats": {
         "metatft": {
           "tier": "B",
           "avgPlace": 4.6,
-          "top4Rate": 48.2,
-          "winRate": 9.7,
+          "top4Rate": 48.1,
+          "winRate": 9.6,
           "pickRate": 0.17,
-          "games": 196200
+          "games": 198330
         },
-        "opgg": null,
+        "opgg": {
+          "name": "Pentakill Mordekaiser/Kayle",
+          "avgPlace": 4.94,
+          "top4Rate": 41.1,
+          "winRate": 8.6,
+          "pickRate": 0.12,
+          "games": 77655
+        },
         "tftacademy": {
           "tier": "A",
           "title": "Chordekaiser ",
@@ -16973,22 +17008,22 @@
           "threeStar": false,
           "items": [
             {
-              "apiName": "DA_BrambleVest",
-              "name": "刺藤胸甲",
-              "enName": "Bramble Vest",
+              "apiName": "DA_GargoyleStoneplate",
+              "name": "石像鬼磐核",
+              "enName": "Gargoyle Stoneplate",
               "components": [
                 "vest",
-                "vest"
+                "cloak"
               ],
               "isEmblem": false
             },
             {
-              "apiName": "DA_DragonsClaw",
-              "name": "龍之爪",
-              "enName": "Dragon's Claw",
+              "apiName": "DA_SpiritVisage",
+              "name": "振奮盔甲",
+              "enName": "Spirit Visage",
               "components": [
-                "cloak",
-                "cloak"
+                "belt",
+                "tear"
               ],
               "isEmblem": false
             },
@@ -17108,12 +17143,12 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_RedBuff",
-              "name": "紅Buff",
-              "enName": "Red Buff",
+              "apiName": "DA_LastWhisper",
+              "name": "最後耳語",
+              "enName": "Last Whisper",
               "components": [
                 "bow",
-                "bow"
+                "glove"
               ],
               "isEmblem": false
             }
@@ -17230,22 +17265,22 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_BrambleVest",
-          "name": "刺藤胸甲",
-          "enName": "Bramble Vest",
+          "apiName": "DA_GargoyleStoneplate",
+          "name": "石像鬼磐核",
+          "enName": "Gargoyle Stoneplate",
           "components": [
             "vest",
-            "vest"
+            "cloak"
           ],
           "isEmblem": false
         },
         {
-          "apiName": "DA_DragonsClaw",
-          "name": "龍之爪",
-          "enName": "Dragon's Claw",
+          "apiName": "DA_SpiritVisage",
+          "name": "振奮盔甲",
+          "enName": "Spirit Visage",
           "components": [
-            "cloak",
-            "cloak"
+            "belt",
+            "tear"
           ],
           "isEmblem": false
         },
@@ -17264,12 +17299,12 @@
         "glove": 1,
         "rod": 2,
         "bow": 5,
-        "tear": 1,
+        "tear": 2,
         "sword": 1,
-        "vest": 3,
+        "vest": 2,
         "pan": 1,
-        "cloak": 2,
-        "belt": 2
+        "cloak": 1,
+        "belt": 3
       },
       "emblems": [
         {
@@ -17432,29 +17467,22 @@
       "playstyle": "賭狗陣容",
       "stats": {
         "avgPlace": 4.6,
-        "top4Rate": 47.5,
-        "winRate": 12.7,
+        "top4Rate": 47.6,
+        "winRate": 12.6,
         "pickRate": 0.05,
-        "games": 62402,
-        "combinedAvgPlace": 4.77
+        "games": 62569,
+        "combinedAvgPlace": 4.6
       },
       "platformStats": {
         "metatft": {
           "tier": "B",
           "avgPlace": 4.6,
-          "top4Rate": 47.5,
-          "winRate": 12.7,
+          "top4Rate": 47.6,
+          "winRate": 12.6,
           "pickRate": 0.05,
-          "games": 62402
+          "games": 62569
         },
-        "opgg": {
-          "name": "K/DA Kai'Sa",
-          "avgPlace": 4.94,
-          "top4Rate": 41.8,
-          "winRate": 10.7,
-          "pickRate": 0.01,
-          "games": 7257
-        },
+        "opgg": null,
         "tftacademy": null
       },
       "units": [
@@ -17467,16 +17495,6 @@
           "threeStar": true,
           "items": [
             {
-              "apiName": "DA_Deathblade",
-              "name": "死神之刃",
-              "enName": "Deathblade",
-              "components": [
-                "sword",
-                "sword"
-              ],
-              "isEmblem": false
-            },
-            {
               "apiName": "DA_GuinsoosRageblade",
               "name": "鬼索的狂暴之刃",
               "enName": "Guinsoo's Rageblade",
@@ -17487,14 +17505,24 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_KrakensFury",
-              "name": "海妖之怒",
-              "enName": "Kraken's Fury",
+              "apiName": "DA_IllBeats19_Emblem",
+              "name": "ILLBEATS徽章",
+              "enName": "IllBeats Emblem",
               "components": [
-                "bow",
-                "cloak"
+                "spatula",
+                "belt"
               ],
-              "isEmblem": false
+              "isEmblem": true
+            },
+            {
+              "apiName": "DA_Swiftstriker19_Emblem",
+              "name": "迅捷先鋒徽章",
+              "enName": "Swiftstriker Emblem",
+              "components": [
+                "pan",
+                "bow"
+              ],
+              "isEmblem": true
             }
           ]
         },
@@ -17507,16 +17535,6 @@
           "threeStar": true,
           "items": [
             {
-              "apiName": "DA_Deathblade",
-              "name": "死神之刃",
-              "enName": "Deathblade",
-              "components": [
-                "sword",
-                "sword"
-              ],
-              "isEmblem": false
-            },
-            {
               "apiName": "DA_GuinsoosRageblade",
               "name": "鬼索的狂暴之刃",
               "enName": "Guinsoo's Rageblade",
@@ -17527,14 +17545,24 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_KrakensFury",
-              "name": "海妖之怒",
-              "enName": "Kraken's Fury",
+              "apiName": "DA_IllBeats19_Emblem",
+              "name": "ILLBEATS徽章",
+              "enName": "IllBeats Emblem",
               "components": [
-                "bow",
-                "cloak"
+                "spatula",
+                "belt"
               ],
-              "isEmblem": false
+              "isEmblem": true
+            },
+            {
+              "apiName": "DA_Swiftstriker19_Emblem",
+              "name": "迅捷先鋒徽章",
+              "enName": "Swiftstriker Emblem",
+              "components": [
+                "pan",
+                "bow"
+              ],
+              "isEmblem": true
             }
           ]
         },
@@ -17627,21 +17655,11 @@
           "threeStar": true,
           "items": [
             {
-              "apiName": "DA_GiantSlayer",
-              "name": "巨人殺手",
-              "enName": "Giant Slayer",
+              "apiName": "DA_InfinityEdge",
+              "name": "無盡之刃",
+              "enName": "Infinity Edge",
               "components": [
-                "bow",
-                "sword"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_LastWhisper",
-              "name": "最後耳語",
-              "enName": "Last Whisper",
-              "components": [
-                "bow",
+                "sword",
                 "glove"
               ],
               "isEmblem": false
@@ -17653,6 +17671,16 @@
               "components": [
                 "tear",
                 "sword"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_StrikersFlail",
+              "name": "打手連枷",
+              "enName": "Striker's Flail",
+              "components": [
+                "belt",
+                "glove"
               ],
               "isEmblem": false
             }
@@ -17667,21 +17695,11 @@
           "threeStar": true,
           "items": [
             {
-              "apiName": "DA_GiantSlayer",
-              "name": "巨人殺手",
-              "enName": "Giant Slayer",
+              "apiName": "DA_InfinityEdge",
+              "name": "無盡之刃",
+              "enName": "Infinity Edge",
               "components": [
-                "bow",
-                "sword"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_LastWhisper",
-              "name": "最後耳語",
-              "enName": "Last Whisper",
-              "components": [
-                "bow",
+                "sword",
                 "glove"
               ],
               "isEmblem": false
@@ -17693,6 +17711,16 @@
               "components": [
                 "tear",
                 "sword"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_StrikersFlail",
+              "name": "打手連枷",
+              "enName": "Striker's Flail",
+              "components": [
+                "belt",
+                "glove"
               ],
               "isEmblem": false
             }
@@ -17766,21 +17794,11 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_GiantSlayer",
-          "name": "巨人殺手",
-          "enName": "Giant Slayer",
+          "apiName": "DA_InfinityEdge",
+          "name": "無盡之刃",
+          "enName": "Infinity Edge",
           "components": [
-            "bow",
-            "sword"
-          ],
-          "isEmblem": false
-        },
-        {
-          "apiName": "DA_LastWhisper",
-          "name": "最後耳語",
-          "enName": "Last Whisper",
-          "components": [
-            "bow",
+            "sword",
             "glove"
           ],
           "isEmblem": false
@@ -17796,12 +17814,12 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_Deathblade",
-          "name": "死神之刃",
-          "enName": "Deathblade",
+          "apiName": "DA_StrikersFlail",
+          "name": "打手連枷",
+          "enName": "Striker's Flail",
           "components": [
-            "sword",
-            "sword"
+            "belt",
+            "glove"
           ],
           "isEmblem": false
         },
@@ -17816,31 +17834,54 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_KrakensFury",
-          "name": "海妖之怒",
-          "enName": "Kraken's Fury",
+          "apiName": "DA_IllBeats19_Emblem",
+          "name": "ILLBEATS徽章",
+          "enName": "IllBeats Emblem",
           "components": [
-            "bow",
-            "cloak"
+            "spatula",
+            "belt"
           ],
-          "isEmblem": false
+          "isEmblem": true
+        },
+        {
+          "apiName": "DA_Swiftstriker19_Emblem",
+          "name": "迅捷先鋒徽章",
+          "enName": "Swiftstriker Emblem",
+          "components": [
+            "pan",
+            "bow"
+          ],
+          "isEmblem": true
         }
       ],
       "requiredComponents": {
         "rod": 4,
         "vest": 4,
-        "cloak": 4,
-        "belt": 4,
-        "bow": 8,
-        "sword": 8,
-        "glove": 2,
-        "tear": 2
+        "cloak": 2,
+        "belt": 8,
+        "sword": 4,
+        "glove": 4,
+        "tear": 2,
+        "bow": 4,
+        "spatula": 2,
+        "pan": 2
       },
-      "emblems": [],
+      "emblems": [
+        {
+          "apiName": "DA_IllBeats19_Emblem",
+          "name": "ILLBEATS徽章",
+          "enName": "IllBeats Emblem"
+        },
+        {
+          "apiName": "DA_Swiftstriker19_Emblem",
+          "name": "迅捷先鋒徽章",
+          "enName": "Swiftstriker Emblem"
+        }
+      ],
       "augmentPriority": [
-        "econ",
-        "combat",
-        "items"
+        "emblem",
+        "items",
+        "combat"
       ],
       "augmentPrioritySource": "inferred",
       "tips": {
@@ -17851,6 +17892,48 @@
       },
       "recommendedAugments": {
         "prismatic": [
+          {
+            "apiName": "DA_19_IllBeatsCrown",
+            "name": "Illbeats之冠",
+            "enName": "Illbeats Crown",
+            "category": "emblem",
+            "rounds": [
+              "2-1"
+            ],
+            "desc": "獲得1枚Illbeats徽章、1把暴風之劍及1個達瑞文。"
+          },
+          {
+            "apiName": "DA_19_KDACrown",
+            "name": "K/DA之冠",
+            "enName": "K/DA Crown",
+            "category": "emblem",
+            "rounds": [
+              "2-1"
+            ],
+            "desc": "獲得1枚K/DA徽章、1把巨型魔棒、1個妮可及1個古拉格斯。"
+          },
+          {
+            "apiName": "DA_19_IllBeatsCirclet",
+            "name": "Illbeats之環",
+            "enName": "Illbeats Circlet",
+            "category": "items",
+            "rounds": [
+              "3-2",
+              "4-2"
+            ],
+            "desc": "獲得1枚Illbeats徽章、1個女神之淚及1個達瑞文。"
+          },
+          {
+            "apiName": "DA_19_KDACirclet",
+            "name": "K/DA之環",
+            "enName": "K/DA Circlet",
+            "category": "items",
+            "rounds": [
+              "3-2",
+              "4-2"
+            ],
+            "desc": "獲得1枚K/DA徽章、1把巨型魔棒及1個凱莎。"
+          },
           {
             "apiName": "DA_19_KDAPrismaticTour",
             "name": "K/DA 稜鏡巡演",
@@ -17870,48 +17953,6 @@
               "3-2"
             ],
             "desc": "獲得K/DA稜鏡任務、名K/DA英雄、1個初級英雄複製裝置及次免費重抽。\r\n\r\nK/DA英雄總星等達到！"
-          },
-          {
-            "apiName": "DA_19_IllBeatsCrown",
-            "name": "Illbeats之冠",
-            "enName": "Illbeats Crown",
-            "category": "emblem",
-            "rounds": [
-              "2-1"
-            ],
-            "desc": "獲得1枚Illbeats徽章、1把暴風之劍及1個達瑞文。"
-          },
-          {
-            "apiName": "DA_19_IllBeatsCirclet",
-            "name": "Illbeats之環",
-            "enName": "Illbeats Circlet",
-            "category": "items",
-            "rounds": [
-              "3-2",
-              "4-2"
-            ],
-            "desc": "獲得1枚Illbeats徽章、1個女神之淚及1個達瑞文。"
-          },
-          {
-            "apiName": "DA_19_KDACrown",
-            "name": "K/DA之冠",
-            "enName": "K/DA Crown",
-            "category": "emblem",
-            "rounds": [
-              "2-1"
-            ],
-            "desc": "獲得1枚K/DA徽章、1把巨型魔棒、1個妮可及1個古拉格斯。"
-          },
-          {
-            "apiName": "DA_19_KDACirclet",
-            "name": "K/DA之環",
-            "enName": "K/DA Circlet",
-            "category": "items",
-            "rounds": [
-              "3-2",
-              "4-2"
-            ],
-            "desc": "獲得1枚K/DA徽章、1把巨型魔棒及1個凱莎。"
           }
         ],
         "gold": [
@@ -17937,108 +17978,28 @@
               "4-2"
             ],
             "desc": "戰鬥開始時，我方最強大且沒有道具的名K/DA英雄，會暫時獲得一個推薦道具及生命。獲得1個妮可及1個莉莉亞。"
-          },
-          {
-            "apiName": "DA_Glitterbomb19_RerollExe",
-            "name": "reroll.exe",
-            "enName": "reroll.exe",
-            "category": "econ",
-            "rounds": [
-              "2-1"
-            ],
-            "desc": "包括此階段在內的所有階段開始時，獲得次免費重抽，且每有點超流行熱潮，額外加1次。獲得1個2星希格斯。"
-          },
-          {
-            "apiName": "DA_GoodFOURtune",
-            "name": "「四四」如意",
-            "enName": "Good FOURtune",
-            "category": "econ",
-            "rounds": [
-              "4-2"
-            ],
-            "desc": "開啟一輪有2星4費英雄的商店。只能購買1個英雄。獲得金錢。"
-          },
-          {
-            "apiName": "DA_GainGold",
-            "name": "下載知識II",
-            "enName": "Knowledge Download II",
-            "category": "econ",
-            "rounds": [
-              "4-2"
-            ],
-            "desc": "獲得經驗值。"
-          },
-          {
-            "apiName": "DA_GildedSteel",
-            "name": "不破金鋼",
-            "enName": "Gilded Steel",
-            "category": "econ",
-            "rounds": [
-              "4-2"
-            ],
-            "desc": "獲得2個5費英雄。部署至少一個5費英雄後，我方1至4費英雄增加續戰力。\r\n\r\n2025《K.O.競技場》Tactician's Crown"
           }
         ],
         "silver": [
           {
-            "apiName": "DA_ThreeFourTime",
-            "name": "3/4拍",
-            "enName": "3/4 Time",
-            "category": "econ",
+            "apiName": "DA_BranchingOut",
+            "name": "斜槓英雄",
+            "enName": "Branching Out",
+            "category": "emblem",
             "rounds": [
               "2-1"
             ],
-            "desc": "獲得金錢、玩家生命和次重抽，並在回合後隨機獲得1名費英雄。"
+            "desc": "獲得1枚隨機徽章。"
           },
           {
-            "apiName": "DA_FourFourTime",
-            "name": "4/4拍",
-            "enName": "4/4 Time",
-            "category": "econ",
+            "apiName": "DA_BranchingOutPlus",
+            "name": "斜槓英雄+",
+            "enName": "Branching Out+",
+            "category": "emblem",
             "rounds": [
               "3-2"
             ],
-            "desc": "獲得金錢、玩家生命和次重抽機會，並在回合後隨機獲得1名費英雄。"
-          },
-          {
-            "apiName": "DA_OneTwosThree",
-            "name": "一、二、三",
-            "enName": "One Twos Three",
-            "category": "econ",
-            "rounds": [
-              "2-1"
-            ],
-            "desc": "獲得2名1費英雄、2名2費英雄及1名3費英雄。"
-          },
-          {
-            "apiName": "DA_OneTwoFive",
-            "name": "一、二、五！",
-            "enName": "One, Two, Five!",
-            "category": "econ",
-            "rounds": [
-              "4-2"
-            ],
-            "desc": "獲得1個隨機組件、2金錢及1名隨機5費英雄。"
-          },
-          {
-            "apiName": "DA_SlightlyMagicRoll",
-            "name": "一點點重抽魔法",
-            "enName": "Slightly Magic Roll",
-            "category": "econ",
-            "rounds": [
-              "2-1"
-            ],
-            "desc": "擲一顆骰子。根據擲出點數獲得獎勵。\r\n\r\n{Augment.Variant.SlightlyMagicRoll.Reward}"
-          },
-          {
-            "apiName": "DA_KnowledgeDownload",
-            "name": "下載知識",
-            "enName": "Knowledge Download",
-            "category": "econ",
-            "rounds": [
-              "4-2"
-            ],
-            "desc": "獲得經驗值。"
+            "desc": "獲得1枚隨機徽章及1台重鑄器。"
           }
         ]
       }
@@ -18051,21 +18012,21 @@
       "tier": "B",
       "playstyle": "賭狗陣容",
       "stats": {
-        "avgPlace": 4.62,
-        "top4Rate": 48.3,
-        "winRate": 5.0,
+        "avgPlace": 4.61,
+        "top4Rate": 48.5,
+        "winRate": 5.1,
         "pickRate": 0.03,
-        "games": 31184,
-        "combinedAvgPlace": 4.62
+        "games": 31498,
+        "combinedAvgPlace": 4.61
       },
       "platformStats": {
         "metatft": {
           "tier": "B",
-          "avgPlace": 4.62,
-          "top4Rate": 48.3,
-          "winRate": 5.0,
+          "avgPlace": 4.61,
+          "top4Rate": 48.5,
+          "winRate": 5.1,
           "pickRate": 0.03,
-          "games": 31184
+          "games": 31498
         },
         "opgg": null,
         "tftacademy": {
@@ -18135,22 +18096,22 @@
               "isEmblem": false
             },
             {
+              "apiName": "DA_GargoyleStoneplate",
+              "name": "石像鬼磐核",
+              "enName": "Gargoyle Stoneplate",
+              "components": [
+                "vest",
+                "cloak"
+              ],
+              "isEmblem": false
+            },
+            {
               "apiName": "DA_SpiritVisage",
               "name": "振奮盔甲",
               "enName": "Spirit Visage",
               "components": [
                 "belt",
                 "tear"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_SunfireCape",
-              "name": "日炎斗篷",
-              "enName": "Sunfire Cape",
-              "components": [
-                "vest",
-                "belt"
               ],
               "isEmblem": false
             }
@@ -18205,16 +18166,6 @@
           "threeStar": true,
           "items": [
             {
-              "apiName": "DA_BlueBuff",
-              "name": "藍Buff",
-              "enName": "Blue Buff",
-              "components": [
-                "tear",
-                "tear"
-              ],
-              "isEmblem": false
-            },
-            {
               "apiName": "DA_GiantSlayer",
               "name": "巨人殺手",
               "enName": "Giant Slayer",
@@ -18231,6 +18182,16 @@
               "components": [
                 "glove",
                 "rod"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_SpearOfShojin",
+              "name": "精進之矛",
+              "enName": "Spear of Shojin",
+              "components": [
+                "tear",
+                "sword"
               ],
               "isEmblem": false
             }
@@ -18338,16 +18299,6 @@
       ],
       "coreItems": [
         {
-          "apiName": "DA_BlueBuff",
-          "name": "藍Buff",
-          "enName": "Blue Buff",
-          "components": [
-            "tear",
-            "tear"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_GiantSlayer",
           "name": "巨人殺手",
           "enName": "Giant Slayer",
@@ -18368,22 +18319,22 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_Morellonomicon",
-          "name": "黑魔禁書",
-          "enName": "Morellonomicon",
-          "components": [
-            "belt",
-            "rod"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_SpearOfShojin",
           "name": "精進之矛",
           "enName": "Spear of Shojin",
           "components": [
             "tear",
             "sword"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_Morellonomicon",
+          "name": "黑魔禁書",
+          "enName": "Morellonomicon",
+          "components": [
+            "belt",
+            "rod"
           ],
           "isEmblem": false
         },
@@ -18418,16 +18369,6 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_SunfireCape",
-          "name": "日炎斗篷",
-          "enName": "Sunfire Cape",
-          "components": [
-            "vest",
-            "belt"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_DragonsClaw",
           "name": "龍之爪",
           "enName": "Dragon's Claw",
@@ -18449,14 +18390,14 @@
         }
       ],
       "requiredComponents": {
-        "tear": 5,
         "bow": 2,
-        "sword": 2,
+        "sword": 3,
         "glove": 1,
         "rod": 2,
-        "belt": 5,
+        "tear": 4,
+        "belt": 4,
         "vest": 3,
-        "cloak": 4
+        "cloak": 5
       },
       "emblems": [],
       "augmentPriority": [
@@ -18678,29 +18619,29 @@
       "tier": "B",
       "playstyle": "賭狗陣容",
       "stats": {
-        "avgPlace": 4.63,
-        "top4Rate": 47.7,
-        "winRate": 11.0,
+        "avgPlace": 4.65,
+        "top4Rate": 47.4,
+        "winRate": 10.8,
         "pickRate": 0.05,
-        "games": 57311,
-        "combinedAvgPlace": 4.67
+        "games": 58308,
+        "combinedAvgPlace": 4.69
       },
       "platformStats": {
         "metatft": {
           "tier": "B",
-          "avgPlace": 4.63,
-          "top4Rate": 47.7,
-          "winRate": 11.0,
+          "avgPlace": 4.65,
+          "top4Rate": 47.4,
+          "winRate": 10.8,
           "pickRate": 0.05,
-          "games": 57311
+          "games": 58308
         },
         "opgg": {
           "name": "Arcanist Bard",
-          "avgPlace": 4.71,
-          "top4Rate": 46.8,
-          "winRate": 10.3,
+          "avgPlace": 4.72,
+          "top4Rate": 46.3,
+          "winRate": 10.1,
           "pickRate": 0.03,
-          "games": 18176
+          "games": 18677
         },
         "tftacademy": {
           "tier": "A",
@@ -18779,12 +18720,12 @@
               "isEmblem": false
             },
             {
-              "apiName": "DA_SteadfastHeart",
-              "name": "堅定之心",
-              "enName": "Steadfast Heart",
+              "apiName": "DA_WarmogsArmor",
+              "name": "好戰者鎧甲",
+              "enName": "Warmog's Armor",
               "components": [
-                "vest",
-                "glove"
+                "belt",
+                "belt"
               ],
               "isEmblem": false
             }
@@ -18799,12 +18740,22 @@
           "threeStar": true,
           "items": [
             {
-              "apiName": "DA_RedBuff",
-              "name": "紅Buff",
-              "enName": "Red Buff",
+              "apiName": "DA_JeweledGauntlet",
+              "name": "寶石手套",
+              "enName": "Jeweled Gauntlet",
               "components": [
-                "bow",
-                "bow"
+                "glove",
+                "rod"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_RabadonsDeathcap",
+              "name": "死亡之帽",
+              "enName": "Rabadon's Deathcap",
+              "components": [
+                "rod",
+                "rod"
               ],
               "isEmblem": false
             },
@@ -18815,16 +18766,6 @@
               "components": [
                 "tear",
                 "sword"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_VoidStaff",
-              "name": "虛空之杖",
-              "enName": "Void Staff",
-              "components": [
-                "bow",
-                "tear"
               ],
               "isEmblem": false
             }
@@ -18839,32 +18780,32 @@
           "threeStar": true,
           "items": [
             {
-              "apiName": "DA_Crownguard",
-              "name": "皇冠守衛",
-              "enName": "Crownguard",
-              "components": [
-                "rod",
-                "vest"
-              ],
-              "isEmblem": false
-            },
-            {
-              "apiName": "DA_DragonsClaw",
-              "name": "龍之爪",
-              "enName": "Dragon's Claw",
-              "components": [
-                "cloak",
-                "cloak"
-              ],
-              "isEmblem": false
-            },
-            {
               "apiName": "DA_GargoyleStoneplate",
               "name": "石像鬼磐核",
               "enName": "Gargoyle Stoneplate",
               "components": [
                 "vest",
                 "cloak"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_SpiritVisage",
+              "name": "振奮盔甲",
+              "enName": "Spirit Visage",
+              "components": [
+                "belt",
+                "tear"
+              ],
+              "isEmblem": false
+            },
+            {
+              "apiName": "DA_SteadfastHeart",
+              "name": "堅定之心",
+              "enName": "Steadfast Heart",
+              "components": [
+                "vest",
+                "glove"
               ],
               "isEmblem": false
             }
@@ -18950,26 +18891,6 @@
       ],
       "coreItems": [
         {
-          "apiName": "DA_Crownguard",
-          "name": "皇冠守衛",
-          "enName": "Crownguard",
-          "components": [
-            "rod",
-            "vest"
-          ],
-          "isEmblem": false
-        },
-        {
-          "apiName": "DA_DragonsClaw",
-          "name": "龍之爪",
-          "enName": "Dragon's Claw",
-          "components": [
-            "cloak",
-            "cloak"
-          ],
-          "isEmblem": false
-        },
-        {
           "apiName": "DA_GargoyleStoneplate",
           "name": "石像鬼磐核",
           "enName": "Gargoyle Stoneplate",
@@ -18980,31 +18901,11 @@
           "isEmblem": false
         },
         {
-          "apiName": "DA_RedBuff",
-          "name": "紅Buff",
-          "enName": "Red Buff",
+          "apiName": "DA_SpiritVisage",
+          "name": "振奮盔甲",
+          "enName": "Spirit Visage",
           "components": [
-            "bow",
-            "bow"
-          ],
-          "isEmblem": false
-        },
-        {
-          "apiName": "DA_SpearOfShojin",
-          "name": "精進之矛",
-          "enName": "Spear of Shojin",
-          "components": [
-            "tear",
-            "sword"
-          ],
-          "isEmblem": false
-        },
-        {
-          "apiName": "DA_VoidStaff",
-          "name": "虛空之杖",
-          "enName": "Void Staff",
-          "components": [
-            "bow",
+            "belt",
             "tear"
           ],
           "isEmblem": false
@@ -19028,16 +18929,77 @@
             "rod"
           ],
           "isEmblem": false
+        },
+        {
+          "apiName": "DA_RabadonsDeathcap",
+          "name": "死亡之帽",
+          "enName": "Rabadon's Deathcap",
+          "components": [
+            "rod",
+            "rod"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_SpearOfShojin",
+          "name": "精進之矛",
+          "enName": "Spear of Shojin",
+          "components": [
+            "tear",
+            "sword"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_Crownguard",
+          "name": "皇冠守衛",
+          "enName": "Crownguard",
+          "components": [
+            "rod",
+            "vest"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_WarmogsArmor",
+          "name": "好戰者鎧甲",
+          "enName": "Warmog's Armor",
+          "components": [
+            "belt",
+            "belt"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_RedBuff",
+          "name": "紅Buff",
+          "enName": "Red Buff",
+          "components": [
+            "bow",
+            "bow"
+          ],
+          "isEmblem": false
+        },
+        {
+          "apiName": "DA_VoidStaff",
+          "name": "虛空之杖",
+          "enName": "Void Staff",
+          "components": [
+            "bow",
+            "tear"
+          ],
+          "isEmblem": false
         }
       ],
       "requiredComponents": {
-        "rod": 3,
-        "vest": 5,
-        "cloak": 4,
-        "bow": 6,
+        "vest": 4,
+        "cloak": 2,
+        "belt": 3,
         "tear": 3,
+        "glove": 3,
+        "rod": 5,
         "sword": 1,
-        "glove": 2
+        "bow": 3
       },
       "emblems": [],
       "augmentPriority": [
